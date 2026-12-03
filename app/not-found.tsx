@@ -10,7 +10,7 @@ error: command not found`}
         </pre>
         <h1 className="text-6xl font-bold text-text-main mb-4">404</h1>
         <p className="text-text-dim mb-8">This skill doesn&apos;t exist yet.</p>
-        <Link
+        <Link prefetch={false}
           href="/"
           className="text-accent hover:text-accent-dim transition-colors text-sm"
         >

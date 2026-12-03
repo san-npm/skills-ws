@@ -123,7 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WebMcpTools />
         <nav className="sticky top-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border">
           <div className="max-w-[900px] mx-auto px-6 flex items-center justify-between h-12">
-            <Link
+            <Link prefetch={false}
               href="/"
               className="text-sm font-semibold text-text-main hover:text-accent transition-colors font-sans"
             >
@@ -131,7 +131,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <div className="flex gap-5">
               {navLinks.map((link) => (
-                <Link
+                <Link prefetch={false}
                   key={link.href}
                   href={link.href}
                   className="text-[13px] text-text-dim hover:text-accent transition-colors font-sans"

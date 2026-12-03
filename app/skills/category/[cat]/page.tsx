@@ -112,9 +112,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   return (
     <div className="max-w-[900px] mx-auto px-6 py-16">
       <nav aria-label="Breadcrumb" className="mb-8 text-[12px] text-text-muted">
-        <Link href="/" className="hover:text-accent transition-colors">Home</Link>
+        <Link prefetch={false} href="/" className="hover:text-accent transition-colors">Home</Link>
         <span className="mx-2">›</span>
-        <Link href="/" className="hover:text-accent transition-colors">Skills</Link>
+        <Link prefetch={false} href="/" className="hover:text-accent transition-colors">Skills</Link>
         <span className="mx-2">›</span>
         <span className="text-text-dim">{display}</span>
       </nav>
@@ -135,7 +135,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       <div className="grid gap-3">
         {skills.map((s) => (
-          <Link
+          <Link prefetch={false}
             key={s.name}
             href={`/skills/${s.name}`}
             className="bg-bg-card border border-border rounded-xl px-6 py-5 grid grid-cols-[1fr_auto] items-start gap-4 transition-all hover:border-border-hover hover:bg-bg-hover hover:-translate-y-px no-underline text-inherit"
@@ -156,7 +156,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       </div>
 
       <div className="text-center mt-12">
-        <Link href="/" className="text-text-muted text-sm hover:text-accent transition-colors">
+        <Link prefetch={false} href="/" className="text-text-muted text-sm hover:text-accent transition-colors">
           ← All {getSkills().length} skills
         </Link>
       </div>
