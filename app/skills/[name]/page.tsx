@@ -196,11 +196,11 @@ export default async function SkillPage({ params }: { params: Promise<{ name: st
   return (
     <div className="max-w-[700px] mx-auto px-6 py-16">
       <nav aria-label="Breadcrumb" className="mb-8 text-[12px] text-text-muted">
-        <Link href="/" className="hover:text-accent transition-colors">Home</Link>
+        <Link prefetch={false} href="/" className="hover:text-accent transition-colors">Home</Link>
         <span className="mx-2">›</span>
-        <Link href="/" className="hover:text-accent transition-colors">Skills</Link>
+        <Link prefetch={false} href="/" className="hover:text-accent transition-colors">Skills</Link>
         <span className="mx-2">›</span>
-        <Link href={`/skills/category/${skill.category}`} className="hover:text-accent transition-colors capitalize">
+        <Link prefetch={false} href={`/skills/category/${skill.category}`} className="hover:text-accent transition-colors capitalize">
           {categoryDisplayName(skill.category)}
         </Link>
         <span className="mx-2">›</span>
@@ -216,7 +216,7 @@ export default async function SkillPage({ params }: { params: Promise<{ name: st
             {description}
           </p>
           <div className="flex items-center gap-3 flex-wrap">
-            <Link
+            <Link prefetch={false}
               href={`/skills/category/${skill.category}`}
               className={`text-[11px] uppercase tracking-wide font-medium px-2.5 py-1 rounded ${colors.text} ${colors.bg} hover:opacity-80 transition-opacity`}
             >
@@ -288,7 +288,7 @@ export default async function SkillPage({ params }: { params: Promise<{ name: st
           <ul className="grid gap-2 sm:grid-cols-2">
             {related.map((r) => (
               <li key={r.name}>
-                <Link
+                <Link prefetch={false}
                   href={`/skills/${r.name}`}
                   className="block bg-bg-card border border-border rounded-lg px-4 py-3 hover:border-accent transition-colors"
                 >
@@ -306,7 +306,7 @@ export default async function SkillPage({ params }: { params: Promise<{ name: st
       )}
 
       <div className="text-center mt-12">
-        <Link href="/" className="text-text-muted text-sm hover:text-accent transition-colors">
+        <Link prefetch={false} href="/" className="text-text-muted text-sm hover:text-accent transition-colors">
           ← All {getSkills().length} skills
         </Link>
       </div>

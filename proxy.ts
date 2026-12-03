@@ -49,5 +49,12 @@ export function proxy(req: NextRequest) {
 
 export const config = {
   // Skip static asset paths and Markdown targets to avoid rewrite loops.
-  matcher: ['/((?!_next|index\\.md|.*\\..*).*)'],
+  // The has condition keeps HTML, RSC and prefetch requests from invoking the function at all.
+  // ponytail: case-sensitive match on text/markdown; widen the regex if an agent sends other casing.
+  matcher: [
+    {
+      source: '/((?!_next|index\\.md|.*\\..*).*)',
+      has: [{ type: 'header', key: 'accept', value: '.*text/markdown.*' }],
+    },
+  ],
 };

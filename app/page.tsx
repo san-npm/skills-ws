@@ -134,7 +134,7 @@ export default function Home() {
             const count = skills.filter((s) => s.category === cat).length;
             return (
               <li key={cat}>
-                <Link
+                <Link prefetch={false}
                   href={`/skills/category/${cat}`}
                   className="inline-flex items-center gap-2 text-[13px] text-text-dim bg-bg-card border border-border rounded-md px-3 py-1.5 hover:border-accent hover:text-accent transition-colors capitalize"
                 >

@@ -89,7 +89,7 @@ export default function SkillsGrid({
           </div>
         ) : (
           filtered.map((skill, i) => (
-            <Link
+            <Link prefetch={false}
               key={skill.name}
               href={`/skills/${skill.name}`}
               className="bg-bg-card border border-border rounded-xl px-6 py-5 grid grid-cols-[1fr_auto] items-start gap-4 transition-all hover:border-border-hover hover:bg-bg-hover hover:-translate-y-px no-underline text-inherit animate-fade-in"
