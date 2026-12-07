@@ -82,6 +82,9 @@ Alpha caveat worth passing on before someone commits to it: alpha data has been 
 
 - Drop page: `https://stasho.xyz/drop/`
 - Drop API reference: `https://docs.stasho.xyz/reference/drop-api.html`
+- Agent API reference (keyed publish, domains, rollback, delete): `https://docs.stasho.xyz/reference/agent-api.html`
+- CLI reference (`@stasho/cli`): `https://docs.stasho.xyz/reference/cli.html`
+- Drop guide as Markdown, for agents: `https://docs.stasho.xyz/guides/drop.md`
 - Docs index: `https://docs.stasho.xyz/`
 - Alpha status and limits: `https://docs.stasho.xyz/alpha.html`
 - App: `https://app.stasho.xyz`
