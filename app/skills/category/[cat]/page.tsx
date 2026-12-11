@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
+import NpmReleaseLink from "@/components/NpmReleaseLink";
 import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getSkills, getCategories, categoryColors } from "@/lib/skills";
+import { getSkills, getCategories, getCatalogVersion, categoryColors } from "@/lib/skills";
 import { skillDisplayName, categoryDisplayName } from "@/lib/display";
 
 const BASE_URL = "https://www.skills.ws";
@@ -126,6 +127,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <span className={`text-[11px] uppercase tracking-wide font-medium px-2.5 py-1 rounded ${colors.text} ${colors.bg}`}>
             {skills.length} skills
           </span>
+          <NpmReleaseLink version={getCatalogVersion()} />
         </div>
         <p className="text-text-dim font-sans leading-relaxed text-[15px]">
           {description}
@@ -140,11 +142,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             className="bg-bg-card border border-border rounded-xl px-6 py-5 grid grid-cols-[1fr_auto] items-start gap-4 transition-all hover:border-border-hover hover:bg-bg-hover hover:-translate-y-px no-underline text-inherit"
           >
             <div className="min-w-0">
-              <div className="flex items-center gap-3 mb-1.5">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1.5">
                 <span className="text-base font-semibold text-text-main font-sans">
                   {skillDisplayName(s.name)}
                 </span>
-                <span className="text-[11px] text-text-muted font-mono">v{s.version}</span>
+                <span className="text-[11px] text-text-muted font-mono whitespace-nowrap">Skill v{s.version}</span>
               </div>
               <p className="text-[13px] text-text-dim leading-relaxed font-sans">
                 {s.description}

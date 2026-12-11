@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getSkills, getSkill, categoryColors } from "@/lib/skills";
+import { getSkills, getSkill, getCatalogVersion, categoryColors } from "@/lib/skills";
 import {
   skillDisplayName,
   categoryDisplayName,
   serpDescription,
 } from "@/lib/display";
+import NpmReleaseLink from "@/components/NpmReleaseLink";
 import InstallBox from "@/components/InstallBox";
 import SkillContent from "@/components/SkillContent";
 
@@ -89,6 +90,7 @@ export default async function SkillPage({ params }: { params: Promise<{ name: st
   const display = skillDisplayName(skill.name);
   const url = `${BASE_URL}/skills/${skill.name}`;
   const description = skill.description;
+  const packageVersion = getCatalogVersion();
   const colors = categoryColors[skill.category] ?? {
     text: "text-text-main",
     bg: "bg-border/10",
@@ -128,7 +130,7 @@ export default async function SkillPage({ params }: { params: Promise<{ name: st
       softwareVersion: skill.version,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       url,
-      downloadUrl: "https://www.npmjs.com/package/skills-ws",
+      downloadUrl: `https://www.npmjs.com/package/skills-ws/v/${packageVersion}`,
       installUrl: url,
       softwareRequirements:
         "Node.js 18+ and an AI coding assistant supporting SKILL.md (Claude Code, OpenClaw, Cursor, Codex, or GitHub Copilot)",
@@ -183,7 +185,8 @@ export default async function SkillPage({ params }: { params: Promise<{ name: st
             >
               {skill.category}
             </Link>
-            <span className="text-[11px] text-text-muted">v{skill.version}</span>
+            <span className="text-[11px] text-text-muted">Skill v{skill.version}</span>
+            <NpmReleaseLink version={packageVersion} />
             <span className="text-[11px] text-text-muted">
               Updated{" "}
               <time dateTime={skill.revised} itemProp="dateModified">
@@ -194,7 +197,7 @@ export default async function SkillPage({ params }: { params: Promise<{ name: st
         </header>
 
         <div className="mb-8">
-          <InstallBox command={`npx skills-ws install ${skill.name}`} />
+          <InstallBox command={`npx skills-ws@${packageVersion} install ${skill.name}`} />
         </div>
 
         <div className="mb-8">
