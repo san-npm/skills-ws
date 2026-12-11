@@ -1,4 +1,4 @@
 interface:
   display_name: "Mvp Launcher"
-  short_description: "Ship MVPs fast: validation frameworks, scoping, build-vs-buy, re"
+  short_description: "Validate an idea, scope an MVP and plan its launch"
   default_prompt: "Use $mvp-launcher to help with this request."

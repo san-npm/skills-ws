@@ -1,6 +1,6 @@
 ---
 name: local-seo
-description: "Local SEO across Google Business Profile, Apple Business Connect, Bing Places, citations, reviews, location pages, map-pack and AI-Overview local visibility. Use when working on multi-location SEO, single-location optimization, or local pack ranking."
+description: "Local SEO across Google Business Profile, Apple Business, Bing Places, citations, reviews, location pages, map-pack and AI-Overview local visibility. Use when working on multi-location SEO, single-location optimization, or local pack ranking."
 ---
 
 # Local SEO
@@ -32,14 +32,9 @@ description: "Local SEO across Google Business Profile, Apple Business Connect, 
 - **Q&A** — seed and answer common questions proactively; anyone can answer, so own the narrative before competitors or trolls do.
 - **Products/Services** — populate the catalog; services feed category relevance and the menu/justification snippets in the pack.
 
-### Ranking factors (what actually moves the local pack)
-Google's local ranking is **relevance + distance + prominence**. Practical levers, roughly in order of impact:
-1. **Primary category** — the single biggest on-profile lever. Match it to your money keyword; use the most specific option (e.g. `Personal injury attorney`, not `Lawyer`).
-2. **Reviews** — count, velocity, recency, rating, and keyword/service mentions in review text.
-3. **Proximity** to the searcher — you cannot change your address, but it dominates results, so target service-area + nearby-city pages on your site to win the broader organic local results that surround the pack.
-4. **On-page/website signals** — your site's organic strength, location-page relevance, and `LocalBusiness` schema feed the pack.
-5. **Citations & links** — consistent NAP across authoritative directories + locally relevant backlinks (chamber of commerce, local press, sponsorships).
-6. **Behavioral** — clicks-to-call, direction requests, website clicks, photo views.
+### Local ranking and measurement
+
+Google identifies relevance, distance and prominence as the main factors. Choose accurate categories, keep the address and hours current, and respond to genuine reviews. Use calls, directions requests and website clicks to measure how people interact with the listing. [Google’s local ranking guide](https://support.google.com/business/answer/7091)
 
 ### GBP suspension risk & reinstatement
 Suspensions (soft = edits revert; hard = listing removed) are common and often triggered by edits. Avoid:
@@ -52,21 +47,9 @@ Suspensions (soft = edits revert; hard = listing removed) are common and often t
 
 **Reinstatement:** appeal via the Business Profile Help → "reinstatement request" form. Have ready: photos of signage/storefront, a utility bill or lease in the business name at the address, business license/registration, and (for SABs) proof of service area. Document the legitimate operation; vague appeals are auto-rejected. As policies change, confirm current rules at the [Google Business Profile guidelines](https://support.google.com/business/answer/3038177).
 
-## Apple Business Connect (ABC)
+## Apple Business
 
-Apple's free, self-serve listing manager — launched **Jan 11, 2023** — covers business presence across **Apple Maps, Siri, Wallet, Messages, Spotlight**, and other Apple surfaces. Independent from GBP; you must claim separately.
-
-### Setup
-1. Sign in at `businessconnect.apple.com` with the Apple ID you want to associate with the business
-2. Search for the business location → claim → Apple verifies (typically by phone call, postcard, or document upload)
-3. Fill the place card: categories, hours, photos, logo, action button (call / website / order / book)
-4. Add **Showcases** — time-bound promotions, menu items, seasonal offers — these surface on the Maps place card
-
-### Why it matters
-- Apple Maps drives the default "directions" experience on >1B iOS devices
-- Siri uses ABC data to answer "is X open?" and "directions to nearest Y"
-- Wallet shows logo + place card data on Apple Pay receipts
-- iOS Spotlight (system-wide search) pulls from the same listing
+Apple moved Business Connect’s brand and location tools into Apple Business in April 2026. Sign in at [Apple Business](https://business.apple.com/) with a role that can manage locations. Choose the brand, add or claim the location, and follow the verification or transfer steps Apple shows. Maintain hours and photos on the Maps place card. Add a Showcase for current promotions and use location insights to review customer actions. [Apple’s location guide](https://support.apple.com/guide/business/abcb98816a34/web)
 
 ## Bing Places for Business (Microsoft + AI search)
 
@@ -76,12 +59,12 @@ Bing Places powers Bing Maps and contributes to Microsoft's web index, which has
 1. Sign in at `bing.com/forbusiness` with a Microsoft account (the old `bingplaces.com` domain redirects there)
 2. **Fastest path: import from GBP** — Bing offers one-click import of any verified Google Business Profile
 3. Verify via phone, mail, or email
-4. Keep NAP identical to GBP and ABC
+4. Keep NAP identical to GBP and Apple Business
 
 ## Local visibility in AI search (Google AI Overviews, ChatGPT, Perplexity, Copilot)
 
 AI answers about local businesses are assembled from **many** signals, not one listing. As of mid-2026 the picture is still shifting (retrieval mixes — e.g. ChatGPT Search now leans on OpenAI's own crawl alongside licensed/Bing signals, and Google AI Overviews/AI Mode draw on the live web index plus the Knowledge Graph), so optimize breadth rather than betting on a single surface. Treat exact per-product sourcing as unstable — verify current behavior against each vendor's docs rather than this list:
-- **Your verified map profiles** — GBP, Apple Business Connect, Bing Places (consistent NAP, categories, hours, reviews).
+- **Your verified map profiles** — GBP, Apple Business, Bing Places (consistent NAP, categories, hours, reviews).
 - **Crawlable location pages on your own site** with `LocalBusiness` JSON-LD, clear NAP, service areas, hours, and unique local content (AI engines cite and quote site text directly).
 - **Prominent third-party directories & review platforms** for your vertical (Yelp, TripAdvisor, Healthgrades, Avvo, etc.) — these are frequently quoted in AI answers.
 - **Reviews and ratings** across platforms — volume, recency, and sentiment feed both ranking and the summaries AI tools generate.
@@ -110,7 +93,7 @@ A citation = any mention of your NAP online. Priority order: **(1) the structure
 - **Use a service to push aggregators:** Yext, BrightLocal Citation Builder, Whitespark, or Moz Local. Pay-to-syndicate is the fastest clean-NAP path; alternatively submit manually to the named aggregators.
 
 ### Tier 2 — major general directories
-- **Global / US:** Apple Maps (via ABC), Bing Places, Google Business Profile, Yelp, Facebook, Foursquare, Yellow Pages (YP.com), Better Business Bureau (BBB), Nextdoor, Tripadvisor (hospitality), MapQuest.
+- **Global / US:** Apple Maps (via Apple Business), Bing Places, Google Business Profile, Yelp, Facebook, Foursquare, Yellow Pages (YP.com), Better Business Bureau (BBB), Nextdoor, Tripadvisor (hospitality), MapQuest.
 - **UK:** Yell, Thomson Local, FreeIndex, Scoot, Cylex, 192.com.
 - **Canada:** Yellow Pages Canada (YP.ca), Canada411, n49.
 - **Australia:** Yellow Pages AU, True Local, Hotfrog, StartLocal.
@@ -175,10 +158,10 @@ Add LocalBusiness schema to every location page. Minimal example (extend with `R
 ### Building entity confidence with schema
 There is no single "strongest" signal. Entity disambiguation comes from a **coherent bundle** that all agrees with your map profiles and citations:
 - A **stable `@id`** (a canonical URI you reuse everywhere you reference the entity — e.g. `https://example.com/#org` for the brand, `…/locations/austin#business` per location) so engines resolve every mention to the same node.
-- Accurate **`name`, `address` (PostalAddress), `telephone`, `geo`, `openingHoursSpecification`**, and **`areaServed`** for SABs — matching GBP/ABC/Bing exactly.
+- Accurate **`name`, `address` (PostalAddress), `telephone`, `geo`, `openingHoursSpecification`**, and **`areaServed`** for SABs — matching GBP/Apple Business/Bing exactly.
 - **`sameAs`** pointing to your authoritative profiles (Google/Apple/Bing map URLs, Wikipedia/Wikidata if you have entries, major directory and social profiles). This *helps* corroborate identity but is one signal among many — don't over-weight it.
 - **Review data** via `aggregateRating`/`review` (only mark up reviews genuinely shown on the page).
-- **`priceRange`** (the `$`–`$$$$` string above) is still valid for LocalBusiness, but Google increasingly prefers explicit pricing on `Offer`/`Product`/`Service` nodes where you have it; keep `priceRange` as a coarse hint, not your only price signal. Check current field support in the [LocalBusiness structured-data docs](https://developers.google.com/search/docs/appearance/structured-data/local-business) (as of Jun 2026).
+- **`priceRange`** describes the relative price range of a business, such as a currency-symbol range or an actual numerical range. Mark up a specific product offer separately when it appears on the page. [Google LocalBusiness properties](https://developers.google.com/search/docs/appearance/structured-data/local-business)
 
 **Pick the most specific type.** `LocalBusiness` has subtypes — use them: `Restaurant`, `Dentist`, `Attorney`/`LegalService`, `MedicalBusiness`, `AutoRepair`, `HomeAndConstructionBusiness`, `Plumber`, `HealthAndBeautyBusiness`, `Store`, `LodgingBusiness`. Some unlock type-specific properties:
 
@@ -227,7 +210,7 @@ For a multi-location brand, also publish one **`Organization`** node sitewide (l
 
 ## Review Management
 
-- Ask happy customers for reviews (email 1 week after purchase/service)
+- Invite customers with a genuine experience to leave an honest review. Apply a consistent invitation rule across customers. Google Maps prohibits incentives and selective solicitation of positive reviews. [Review policy](https://support.google.com/contributionpolicy/answer/7400114)
 - Respond to negative reviews: acknowledge, apologize, offer resolution offline
 - Never buy fake reviews (Google penalizes heavily)
 - Display reviews on your website (with Review schema)
@@ -249,7 +232,7 @@ Scaling past ~2 locations needs architecture, not copy-paste.
 - **Canonicalization.** Each location page self-canonicals. Watch for duplicate pages from faceted/tracking params — canonical to the clean URL. Never canonical many locations to one "main" page (you'll de-index the rest).
 - **Avoid duplicate/thin pages.** If two locations are near-identical, differentiate the content or you risk a thin-content filter. One indexable page per real location only.
 - **Duplicate listings.** Audit GBP/Bing/Apple for duplicate or stale listings per address; merge or remove. Duplicates split reviews and rankings.
-- **Bulk verification & management.** For 10+ locations, request **chain/bulk verification** in Google Business Profile (a single agency/brand account managing many listings) and manage via the API or a platform (Yext, Uberall, BrightLocal, SOCi) rather than per-listing manual edits. Apple Business Connect and Bing Places support bulk upload via spreadsheet/feed.
+- **Bulk verification & management.** For 10+ locations, request **chain/bulk verification** in Google Business Profile (a single agency/brand account managing many listings) and manage via the API or a platform (Yext, Uberall, BrightLocal, SOCi) rather than per-listing manual edits. Check the location import options and eligibility in the Apple Business and Bing Places accounts.
 - **UTM & call tracking conventions.** Standardize website-button UTMs per listing (e.g. `?utm_source=gbp&utm_medium=organic&utm_campaign=<location-slug>`) so you can attribute traffic per location. If using call tracking, use a **dynamic number insertion / forwarding number that displays your real local NAP number to crawlers and GBP** — putting a different raw tracking number in the GBP profile fragments NAP; the canonical local number must stay primary.
 - **Review-response SLA.** Define and enforce a target (e.g. respond to every review within 24-48h, escalate ≤2-star within 4 business hours). At scale, route via a platform with templates + local approval so responses stay personal, not robotic.
 - **Reporting.** Track per-location pack rankings, GBP insights (calls, direction requests, website clicks), and organic location-page performance separately; a brand average hides locations that are tanking.

@@ -41,6 +41,11 @@ const frames = fs
   .sort()
   .map(f => fs.readFileSync(`./frames/${f}`, "utf8"));
 
+if (!frames.length || !process.stdout.isTTY || process.env.TERM === "dumb" || process.env.NO_ANIMATION) {
+  console.log("Application ready");
+  process.exit(0);
+}
+
 let current = 0;
 let running = true;
 
@@ -52,7 +57,7 @@ function render() {
   current = (current + 1) % frames.length;
 }
 
-// 75ms = ~13fps — safe for most terminals
+// 75ms between frames
 const interval = setInterval(render, 75);
 
 // Graceful cleanup
@@ -152,7 +157,7 @@ Terminals have **no `aria-live` equivalent** — a screen reader reads stdout li
 | Opt-in / opt-out | Animate only behind intent (`--banner`/`--animate`), and always honor `--no-banner`. Never auto-play in CI or pipes. |
 | Static alternative | Before animating, print one plain line (e.g. `skills.ws — CLI v1.2.0`). This is what a screen reader and a logfile actually read; the animation is decoration layered on top. |
 | Don't re-announce | Never rewrite the *text content* every frame. Either animate inside the alternate screen buffer (which most SR setups skip) or only repaint changed cells (see §4) so unchanged glyphs aren't re-emitted. |
-| Reduced motion | There is **no standardized terminal "reduce motion" signal.** Disable animation when stdout is not a TTY, when `NO_COLOR` is set (users who set it generally want quiet output), when `TERM=dumb`, and via your own opt-out flag/config. On the **web** use the real standard: `@media (prefers-reduced-motion: reduce)`. |
+| Reduced motion | There is **no standardized terminal "reduce motion" signal.** Disable animation when stdout is not a TTY, when `NO_COLOR` is set (an optional project convention for motion), when `TERM=dumb`, and via your own opt-out flag/config. On the **web** use the real standard: `@media (prefers-reduced-motion: reduce)`. |
 | Graceful degradation | Static ASCII art fallback (no escapes) whenever animation is disabled by any check above. |
 | Color-independent | Art must read by shape, not color — verify it's recognizable in `NO_COLOR=1` mode. |
 
@@ -165,7 +170,7 @@ function shouldAnimate({ flags = {} } = {}) {
   if (!process.stdout.isTTY) return false;     // piped, redirected, or CI
   if (process.env.CI) return false;            // build logs
   if (process.env.TERM === "dumb") return false;
-  if (process.env.NO_COLOR) return false;      // user wants quiet output
+  if (process.env.NO_COLOR) return false;      // project convention; NO_COLOR itself only controls color
   if (process.env.NO_ANIMATION) return false;  // de-facto convention
   if (process.env.REDUCE_MOTION) return false; // some apps export this; non-standard
   return true;

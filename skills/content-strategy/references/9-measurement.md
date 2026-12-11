@@ -15,7 +15,7 @@ Track classic organic **and** AI-search visibility. Separate the two — a page 
 |---|---|---|
 | Are we ranking / trending? | Search Console | Clicks, impressions, avg position by page & query; 16-month window for trend |
 | Engagement & conversion | GA4 | Engaged sessions, key events (your conversion_event per page), conversions, attribution |
-| Are we cited by AI engines? | Manual §3 prompts + AI-visibility tooling | Log cited/mentioned/absent per money query, per engine, monthly |
+| Are we appearing in AI answers? | [Google Search Console](https://support.google.com/webmasters/answer/16984139) and the Bing Webmaster Tools AI Performance report | Record Google clicks and impressions, and Bing citations. For other engines, log the time, prompt and observed result as a sample. |
 | Indexation health | Search Console | URL Inspection / Pages report; non-indexed reasons |
 
 ### GSC quick pull (CLI, for a recurring report)

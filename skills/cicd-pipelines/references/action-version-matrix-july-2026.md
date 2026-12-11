@@ -1,11 +1,11 @@
-## Action Version Matrix (July 2026)
+## Action versions and upgrade notes
 
-Pin to these majors (or the exact SHA for the major). All listed majors run on the **Node 24** runtime. GitHub switched the Actions runtime default to Node 24 on **2026-06-16**, so any action still on Node 20 warns (the `ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true` opt-out lasts only until Node 20 is removed in fall 2026); bump them.
+Use these release lines to locate the source commit for each action. Pin production workflows to the verified full commit SHA. Check the runner requirements and input changes in the corresponding upstream release.
 
 | Action | Pin | Notes |
 |---|---|---|
 | `actions/checkout` | `@v7` | v7 blocks checking out fork PR heads under `pull_request_target`/`workflow_run`. |
-| `actions/setup-node` | `@v6` | |
+| `actions/setup-node` | `@v7` | Review package-manager caching for jobs with publishing credentials. |
 | `actions/cache` | `@v6` | v6 = ESM migration; v5 still receives releases. |
 | `actions/upload-artifact` | `@v7` | v7 adds non-zip uploads (`compression-level`/`archive`). **Not symmetric** with download. |
 | `actions/download-artifact` | `@v8` | Pairs with upload v7; major numbers differ — don't assume they match. |
@@ -22,6 +22,6 @@ Pin to these majors (or the exact SHA for the major). All listed majors run on t
 | `anchore/sbom-action` | `@v0.24` | 0.x — pin the exact minor, no stable major yet. |
 | `aquasecurity/trivy-action` | `@v0.36` | 0.x — pin the exact minor. |
 | `step-security/harden-runner` | `@v2` | Egress filtering / runtime monitoring. |
-| `changesets/action` | `@v1` (v1.9+) | |
+| `changesets/action` | `@v2` | Uses the GitHub API by default. Review renamed inputs before upgrading a v1 workflow. |
 
 > These move fast. The durable source of truth is each action's `releases` page; verify before pinning a SHA for production.

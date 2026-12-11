@@ -32,7 +32,7 @@ Read only the references needed for the current request:
 - **1. Setup**: [references/1-setup.md](references/1-setup.md)
 - **2. Subscription Lifecycle**: [references/2-subscription-lifecycle.md](references/2-subscription-lifecycle.md)
 - **3. Usage-Based Billing (Billing Meters)**: [references/3-usage-based-billing-billing-meters.md](references/3-usage-based-billing-billing-meters.md)
-- **4. Webhook Handler — Production Grade**: [references/4-webhook-handler-production-grade.md](references/4-webhook-handler-production-grade.md)
+- **4. Signed webhooks and durable event processing**: [references/4-webhook-handler-production-grade.md](references/4-webhook-handler-production-grade.md)
 - **5. Customer Portal**: [references/5-customer-portal.md](references/5-customer-portal.md)
 - **6. Stripe Tax for EU VAT**: [references/6-stripe-tax-for-eu-vat.md](references/6-stripe-tax-for-eu-vat.md)
 - **7. Adaptive Pricing**: [references/7-adaptive-pricing.md](references/7-adaptive-pricing.md)

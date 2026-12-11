@@ -51,9 +51,11 @@ sh "$installer_1"
 rm -f "$installer_1"
 # WARNING: Passing --auth-key on the command line exposes it in the process list.
 # For production, write the key to a file and use --auth-key=file:/path/to/key
-echo "$TAILSCALE_AUTH_KEY" > /tmp/ts-authkey && chmod 600 /tmp/ts-authkey
-sudo tailscale up --auth-key="file:/tmp/ts-authkey" --hostname="$node_name"
-rm -f /tmp/ts-authkey
+key_file=$(mktemp) || exit 1
+trap 'rm -f "$key_file"' EXIT
+printf '%s' "$TAILSCALE_AUTH_KEY" > "$key_file" || exit 1
+sudo tailscale up --auth-key="file:$key_file" --hostname="$node_name" || exit 1
+rm -f "$key_file"
 
 # Enable IP forwarding for subnet routing
 echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.conf

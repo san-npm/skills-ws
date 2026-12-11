@@ -5,21 +5,17 @@ import JsonLd from "@/components/JsonLd";
 const skillCount = getSkills().length;
 
 export const metadata: Metadata = {
-  title: "npx skills — CLI Reference for skills-ws",
-  description: `npx skills (skills-ws) installs ${skillCount} agent skills for AI coding assistants from the command line. Run npx skills-ws install all to install every skill, or npx skills-ws install name for a single one. Works with Claude Code, OpenClaw, Cursor, Codex, and GitHub Copilot.`,
+  title: "npx skills-ws — CLI Reference for skills-ws",
+  description: `npx skills-ws installs ${skillCount} agent skills for AI coding assistants from the command line. Run npx skills-ws install all to install every skill, or npx skills-ws install name for a single one. Works with Claude Code, OpenClaw, Cursor, Codex, and GitHub Copilot.`,
   keywords: [
-    "npx skills",
     "npx skills-ws",
-    "npx skills list",
-    "npx skills add",
-    "npx skill",
     "skills-ws CLI",
     "install agent skills",
     "SKILL.md installer",
     "AI skills command line",
   ],
   openGraph: {
-    title: "npx skills — CLI Reference",
+    title: "npx skills-ws — CLI Reference",
     description: `Install and manage ${skillCount} agent skills from the command line with npx skills-ws.`,
     url: "https://www.skills.ws/cli",
     type: "article",
@@ -28,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "npx skills — CLI Reference",
+    title: "npx skills-ws — CLI Reference",
     description: `Install ${skillCount} agent skills with npx skills-ws.`,
     images: ["https://www.skills.ws/og.png"],
   },
@@ -44,60 +40,12 @@ const breadcrumbSchema = {
   ],
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What is npx skills?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "npx skills (officially npx skills-ws) is a command that installs agent skills for AI coding assistants — Claude Code, OpenClaw, Cursor, Codex, and GitHub Copilot. Skills are SKILL.md files that teach an AI agent a specific domain (SEO, design, conversion, security, EU compliance, etc.).",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do I install all skills with npx skills?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Run npx skills-ws install all inside your project directory. The CLI auto-detects your agent and installs every skill to the correct directory (.claude/skills/, .cursor/skills/, .agents/skills/, or the OpenClaw workspace skills/ directory).",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do I install one specific skill with npx skills?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Run npx skills-ws install seo-geo (replace seo-geo with any skill name from the catalog at skills.ws/skills.json) to install just that skill.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do I list installed skills?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Skills install as SKILL.md files in your agent's skills directory. Check .claude/skills/ for Claude Code, the workspace skills/ directory (or ~/.openclaw/skills/) for OpenClaw, .cursor/skills/ for Cursor, or .agents/skills/ for Codex. Use ls or your file explorer to list them.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is the correct command npx skills or npx skills-ws?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The package name is skills-ws, so the canonical command is npx skills-ws. People often shorten it to npx skills in conversation — either way, npx skills-ws is the form that resolves on npm.",
-      },
-    },
-  ],
-};
-
 const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
   name: "How to use the skills-ws CLI",
   description:
     "Use npx skills-ws to install one or all agent skills for AI coding assistants directly from your terminal.",
-  totalTime: "PT1M",
   tool: [{ "@type": "HowToTool", name: "Node.js 18 or later with npx" }],
   step: [
     {
@@ -126,9 +74,9 @@ export default function CliPage() {
 
   return (
     <div className="max-w-[700px] mx-auto px-6 py-16">
-      <h1 className="text-2xl font-bold font-sans text-text-main mb-3">npx skills — CLI Reference</h1>
+      <h1 className="text-2xl font-bold font-sans text-text-main mb-3">npx skills-ws — CLI Reference</h1>
       <p className="text-[15px] text-text-dim font-sans leading-relaxed mb-10">
-        <strong className="text-text-main">npx skills</strong> (officially <code className="bg-bg border border-border rounded px-1.5 py-0.5 text-[13px] font-mono text-accent">npx skills-ws</code>) installs agent skills for AI coding assistants —
+        <strong className="text-text-main">npx skills-ws</strong> installs agent skills for AI coding assistants —
         Claude Code, OpenClaw, Cursor, Codex, and GitHub Copilot. Run <code className="bg-bg border border-border rounded px-1.5 py-0.5 text-[13px] font-mono text-accent">install all</code> inside any project to install all {skillCount} skills, or <code className="bg-bg border border-border rounded px-1.5 py-0.5 text-[13px] font-mono text-accent">install name</code> for one.
       </p>
 
@@ -139,7 +87,7 @@ export default function CliPage() {
           <span className="text-text-main">npx skills-ws install all</span>
         </div>
         <p className="text-[14px] text-text-dim font-sans leading-relaxed">
-          Installs all {skillCount} skills into your project. Works with any SKILL.md-compatible agent. Running <code className="bg-bg border border-border rounded px-1.5 py-0.5 text-[13px] font-mono text-accent">npx skills-ws</code> with no arguments opens an interactive picker instead.
+          Copies all {skillCount} skills into the detected skills directory. Works with any SKILL.md-compatible agent. Running <code className="bg-bg border border-border rounded px-1.5 py-0.5 text-[13px] font-mono text-accent">npx skills-ws</code> with no arguments opens an interactive picker instead.
         </p>
       </section>
 
@@ -157,7 +105,7 @@ export default function CliPage() {
       <section className="mb-10">
         <h2 className="text-lg font-semibold text-text-main font-sans mb-3">What gets installed</h2>
         <p className="text-[14px] text-text-dim font-sans leading-relaxed mb-3">
-          Skills are added to your project directory. The exact location depends on your agent:
+          The CLI checks project and user directories for supported agents and falls back to ~/.agents/skills.
         </p>
         <div className="bg-bg border border-border rounded-lg p-5 font-mono text-[13px] text-text-dim space-y-1">
           <div><span className="text-text-muted">Claude Code:</span> <span className="text-text-main">.claude/skills/</span></div>
@@ -199,18 +147,17 @@ Understand the site context before auditing:
       </section>
 
       <section className="mb-10">
-        <h2 className="text-lg font-semibold text-text-main font-sans mb-3">Common command variations</h2>
+        <h2 className="text-lg font-semibold text-text-main font-sans mb-3">CLI commands</h2>
         <p className="text-[14px] text-text-dim font-sans leading-relaxed mb-4">
-          People type the install command many ways. They all resolve to the same thing — <code className="bg-bg border border-border rounded px-1.5 py-0.5 text-[13px] font-mono text-accent">skills-ws</code> on npm.
+          These commands use the package <code className="bg-bg border border-border rounded px-1.5 py-0.5 text-[13px] font-mono text-accent">skills-ws</code> on npm.
         </p>
         <div className="space-y-2 text-[13px] font-mono">
           {[
             ["npx skills-ws", "Canonical form. Opens the interactive picker."],
             ["npx skills-ws install all", "Install the full catalog."],
-            ["npx skills", "Common shorthand — resolves to skills-ws on npm."],
+            ["npx skills-ws list", "List available skills."],
             ["npx skills-ws install seo-geo", "Install one specific skill."],
             ["npx skills-ws@latest", "Force the latest version on npm."],
-            ["npx skill", "Singular typo — same package."],
           ].map(([cmd, note]) => (
             <div key={cmd} className="bg-bg border border-border rounded-lg px-4 py-2.5">
               <div><span className="text-accent select-none">$ </span><span className="text-text-main">{cmd}</span></div>
@@ -248,7 +195,6 @@ Understand the site context before auditing:
       </section>
       <JsonLd schema={breadcrumbSchema} />
       <JsonLd schema={howToSchema} />
-      <JsonLd schema={faqSchema} />
     </div>
   );
 }

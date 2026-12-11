@@ -42,7 +42,7 @@ Quote = BaseFee(format, platform, tier)
 | **Category / geography** | Varies widely | Finance, beauty, B2B/dev, and large-market creators (US/UK/DACH) command premiums; emerging markets lower |
 | **Performance bonus** | Add-on, paid on verified results | Tie to *attributable* outcomes (code redemptions, qualified leads), not vanity reach |
 
-**Sanity-check, don't anchor, on benchmarks.** If you want a reference number, pull a current rate-card study (e.g., influencer-platform annual reports) rather than memorizing one — figures move yearly. As of Jun 2026, sanity-check live ranges against published benchmarks such as Influencer Marketing Hub's rate report (influencermarketinghub.com) and your platform's marketplace, then negotiate from the creator's own quote.
+Get an itemized quote from the creator covering deliverables, production, usage rights, exclusivity, term and geography. Compare quotes on the same rights and scope. Record the quote date and currency.
 
 ## Identification & Vetting
 
@@ -209,7 +209,7 @@ CAMPAIGN BRIEF — [Brand] × [Creator]
 
 ## Compliance & Disclosure
 
-> Not legal advice. Disclosure obligations are advertising/consumer-protection law (plus platform rules) — **distinct from data-privacy law (GDPR)**, which only applies to how you process personal data (lists, pixels, contact info). Confirm current rules with counsel; the items below reflect the position as of Jun 2026.
+Check disclosure where the audience sees the endorsement, including short videos, captions and live content. The FTC covers material connections in US endorsements and the UK ASA guide explains how to identify ads. Check the rules that apply in each market. [FTC Endorsement Guides](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) and [ASA influencer guidance](https://www.asa.org.uk/resource/influencers-guide.html)
 
 **Who is liable:** Advertisers/brands are responsible for their influencer programs — under the FTC's **2023 update to the Endorsement Guides (16 CFR Part 255)**, brands, ad agencies, and **intermediaries (talent managers, influencer platforms)** can all face liability for deceptive or undisclosed endorsements, not just the creator. Build disclosure into the contract (warranty + hold-back) and *monitor* posts; don't rely on a single brief.
 

@@ -1,6 +1,6 @@
 ---
 name: popup-cro
-description: "Popup, modal, slide-in, and banner conversion optimization — exit intent, lead capture, cookie consent, mobile-friendly (Google interstitial-safe). Use when user mentions popup, modal, overlay, slide-in, exit intent, lead-capture, or announcement banner."
+description: "Popup, modal, slide-in, and banner conversion optimization — exit intent, lead capture, cookie consent, mobile layouts and Google intrusive-interstitial guidance. Use when user mentions popup, modal, overlay, slide-in, exit intent, lead-capture, or announcement banner."
 ---
 # Popup CRO — Expert Playbook
 

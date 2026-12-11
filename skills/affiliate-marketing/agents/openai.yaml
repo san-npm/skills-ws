@@ -1,4 +1,4 @@
 interface:
   display_name: "Affiliate Marketing"
-  short_description: "Affiliate/partner program design, commission economics, fraud-re"
+  short_description: "Design partner programs, track referrals and manage payouts"
   default_prompt: "Use $affiliate-marketing to help with this request."

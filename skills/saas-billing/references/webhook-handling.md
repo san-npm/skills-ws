@@ -83,39 +83,28 @@ Stripe may send the same event **multiple times**. Your handler MUST be idempote
 
 ```js
 async function processWebhookEvent(event) {
-  // Atomically insert-or-skip to avoid TOCTOU race between SELECT and INSERT.
-  // If two identical events arrive concurrently, only one will proceed.
-  const result = await db.query(
-    `INSERT INTO processed_events (stripe_event_id, event_type, processed_at)
-     VALUES ($1, $2, NOW())
-     ON CONFLICT (stripe_event_id) DO NOTHING
-     RETURNING id`,
-    [event.id, event.type]
+  // A committed row is the work item. A duplicate delivery leaves it intact.
+  await db.query(
+    `INSERT INTO processed_events (stripe_event_id, event_type, payload)
+     VALUES ($1, $2, $3::jsonb) ON CONFLICT (stripe_event_id) DO NOTHING`,
+    [event.id, event.type, JSON.stringify(event)]
   );
-
-  if (result.rows.length === 0) {
-    console.log(`Event ${event.id} already processed, skipping.`);
-    return;
-  }
-
-  // Process the event
-  await handleEvent(event);
 }
 ```
 
-**Database schema for idempotency:**
-
 ```sql
 CREATE TABLE processed_events (
-  id SERIAL PRIMARY KEY,
-  stripe_event_id VARCHAR(255) UNIQUE NOT NULL,
-  event_type VARCHAR(100) NOT NULL,
-  processed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  stripe_event_id TEXT PRIMARY KEY,
+  event_type TEXT NOT NULL,
+  payload JSONB NOT NULL,
+  received_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  processed_at TIMESTAMPTZ
 );
-
--- Clean up old events periodically (keep 90 days)
-CREATE INDEX idx_processed_events_date ON processed_events (processed_at);
+CREATE INDEX pending_stripe_events ON processed_events (received_at)
+WHERE processed_at IS NULL;
 ```
+
+Run the handlers below in a worker. For each pending row, lock the job and serialize updates to the affected subscription. Commit local state changes, any outbox records and processed_at together. Retrieve current subscription state before applying changes because delivery order can differ from creation order. External deliveries need durable idempotency keys. Restrict access to stored event data and enforce a retention period. [Stripe webhooks](https://docs.stripe.com/webhooks)
 
 ### Essential Webhook Events
 
@@ -125,7 +114,8 @@ async function handleEvent(event) {
 
   switch (event.type) {
     // ─── Checkout ──────────────────────────────────────────
-    case 'checkout.session.completed': {
+    case 'checkout.session.completed':
+    case 'checkout.session.async_payment_succeeded': {
       await handleCheckoutCompleted(data);
       break;
     }
@@ -186,7 +176,7 @@ async function handleEvent(event) {
 // must be read from the subscription items.
 
 // ─── checkout.session.completed ────────────────────────────
-// This is your PRIMARY provisioning trigger.
+// Reconcile subscription state or fulfill a paid Checkout Session once.
 async function handleCheckoutCompleted(session) {
   if (session.mode === 'subscription') {
     const subscription = await stripe.subscriptions.retrieve(
@@ -209,7 +199,8 @@ async function handleCheckoutCompleted(session) {
       ? subscription.items.data[0]
       : subscription.items.data.find((it) => it.price.recurring?.usage_type !== 'metered')
         || subscription.items.data[0];
-    const tier = baseItem.price.product?.metadata?.tier || 'pro';
+    const tier = baseItem?.price.product?.metadata?.tier;
+    if (!tier || !['active', 'trialing'].includes(subscription.status)) return;
 
     // Provision access
     await db.query(
@@ -237,7 +228,8 @@ async function handleCheckoutCompleted(session) {
   }
 
   if (session.mode === 'payment') {
-    // One-time payment — fulfill the order
+    // The fulfillment store must enforce a unique constraint on session.id.
+    if (session.payment_status !== 'paid') return;
     const userId = session.metadata?.user_id;
     await fulfillOneTimePayment(userId, session);
   }

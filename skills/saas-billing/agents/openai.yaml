@@ -1,4 +1,4 @@
 interface:
   display_name: "Saas Billing"
-  short_description: "Express/Node SaaS billing with Stripe"
+  short_description: "Implement Stripe subscriptions and billing webhooks in Node.js"
   default_prompt: "Use $saas-billing to help with this request."

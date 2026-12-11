@@ -25,7 +25,7 @@
 | Denmark | 25% | — (no reduced rates) | — | DKK 50,000 (~€6,700) |
 | Estonia | 22% | 9% | — | €40,000 |
 | Finland | 25.5% | 14%, 10% | — | €20,000 |
-| France | 20% | 10%, 5.5% | 2.1% | €85,800 (goods) / €34,400 (services) |
+| France | 20% | 10%, 5.5% | 2.1% | [€85,000 goods / €37,500 general services](https://entreprendre.service-public.gouv.fr/vosdroits/F21746), ordinary prior-year limits |
 | Germany | 19% | 7% | — | €22,000 |
 | Greece | 24% | 13%, 6% | — | €10,000 |
 | Hungary | 27% | 18%, 5% | — | HUF 12M (~€31,000) |
@@ -36,7 +36,7 @@
 | Luxembourg | 17% | 14%, 8% | 3% | €35,000 |
 | Malta | 18% | 7%, 5% | — | €35,000 (activity-dependent) |
 | Netherlands | 21% | 9% | — | €20,000 (KOR scheme) |
-| Poland | 23% | 8%, 5% | — | PLN 200,000 (~€46,000) |
+| Poland | 23% | 8%, 5% | — | [PLN 240,000](https://podatki.gov.pl/podatki-firmowe/vat/poradniki-i-informatory/zwolnienie-podmiotowe-od-podatku-vat) from 2026 |
 | Portugal | 23% | 13%, 6% | — | €13,500 |
 | Romania | 19% | 9%, 5% | — | RON 300,000 (~€60,000) |
 | Slovakia | 23% | 19%, 5% | — | €50,000 |

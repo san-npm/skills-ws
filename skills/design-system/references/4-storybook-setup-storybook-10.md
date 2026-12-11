@@ -1,27 +1,26 @@
 ## Contents
 
-- 4. Storybook Setup (Storybook 10)
+- 4. Storybook setup and upgrades
 - Installation
 - Configuration
 - Writing Stories
 
-## 4. Storybook Setup (Storybook 10)
+## 4. Storybook setup and upgrades
 
-Storybook 10 (stable Oct 2025; ESM-only, Node 20.19+ or 22.12+) keeps the big 9.x shifts in place:
+Storybook 11 requires Node.js 22.12 or later and TypeScript 5.9 or later. For React with Vite, check Vite 6.3 or later. Component tests with the Vitest addon require Vitest 4 or later. [Storybook 11 migration guide](https://storybook.js.org/docs/releases/migration-guide)
 
-- **`addon-essentials`, `addon-docs`, `addon-controls`, `addon-interactions`, `addon-viewport`, `addon-backgrounds` are folded into the core.** Do not list them in `addons` anymore — `init` strips them. Autodocs and controls work out of the box.
+- Storybook includes controls and several former Essentials features in core. Install and register `@storybook/addon-docs` for Autodocs. [Autodocs setup](https://storybook.js.org/docs/writing-docs/autodocs)
 - **Component testing moved to Vitest.** The old `@storybook/test-runner` (Jest + Playwright) is superseded by **`@storybook/addon-vitest`**, which runs every story as a real Vitest browser-mode test. `play` functions become assertions; failures fail `vitest`/CI.
 - **`@storybook/test` is deprecated** in favor of importing `within`, `userEvent`, `expect`, `waitFor` from `storybook/test`.
-- Bundle is another ~29% lighter than v9; ESM-only and a Vite-based framework are expected.
 
 ### Installation
 
 ```bash
 # Fresh install (detects React + Vite, scaffolds addon-vitest + a11y)
-npx storybook@latest init
+npm create storybook@11
 
-# Upgrading an existing 7/8 project — runs codemods (removes merged addons, migrates test-runner)
-npx storybook@latest upgrade
+# Upgrade a project already on Storybook 10. For older projects, migrate to 10 first.
+npx storybook@11 upgrade
 ```
 
 The init flow asks to set up component testing; accept it to get `@storybook/addon-vitest`, a `vitest.config.ts` project, and `.storybook/vitest.setup.ts` wired automatically.
@@ -34,8 +33,7 @@ import type { StorybookConfig } from '@storybook/react-vite';
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
-  // Only NON-core addons go here in SB10. essentials/docs/controls are built in.
-  addons: ['@storybook/addon-a11y', '@storybook/addon-vitest'],
+  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
   framework: '@storybook/react-vite',
 };
 export default config;
@@ -60,9 +58,11 @@ export default preview;
 
 ### Writing Stories
 
+For new stories, Storybook 11 recommends CSF 4. The example below uses CSF 3 for projects that retain that format.
+
 ```tsx
 // components/button/button.stories.tsx
-// SB10: import the typed helpers from the framework package, not '@storybook/react'.
+// Import the typed helpers from the framework package, not '@storybook/react'.
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from './button';
 

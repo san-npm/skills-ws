@@ -48,7 +48,7 @@ jobs:
         with:
           fetch-depth: 0     # full history — semantic-release diffs all tags
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -57,7 +57,6 @@ jobs:
       - run: npm run build --if-present
       - run: npx semantic-release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # npm granular access token (write tokens max 90 days) or, preferably,
           # OIDC trusted publishing: classic automation tokens were revoked 2025-12-09.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -101,7 +100,7 @@ jobs:
           persist-credentials: false
       - uses: pnpm/action-setup@v6
         with: { version: 11 }   # or omit version to use the packageManager field from package.json
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
@@ -109,15 +108,14 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
           # If changesets exist -> publish. Otherwise -> open/refresh the Version PR.
-          publish: pnpm changeset publish
-          version: pnpm changeset version
-          commit: "chore: release packages"
-          title: "chore: release packages"
+          publish-script: pnpm changeset publish
+          version-script: pnpm changeset version
+          commit-message: "chore: release packages"
+          pr-title: "chore: release packages"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # npm granular access token (write tokens max 90 days) or, preferably,
           # OIDC trusted publishing: classic automation tokens were revoked 2025-12-09.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

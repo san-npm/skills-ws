@@ -1,4 +1,4 @@
 interface:
   display_name: "Social Media Growth"
-  short_description: "Organic growth on LinkedIn, X, Instagram, TikTok, and YouTube"
+  short_description: "Plan social campaigns, publishing and audience measurement"
   default_prompt: "Use $social-media-growth to help with this request."

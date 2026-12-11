@@ -1,4 +1,4 @@
 interface:
   display_name: "Web Performance"
-  short_description: "Core Web Vitals (LCP/INP/CLS) optimization, bundle analysis, cac"
+  short_description: "Measure and improve Core Web Vitals"
   default_prompt: "Use $web-performance to help with this request."

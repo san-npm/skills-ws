@@ -163,8 +163,7 @@ async function main() {
   for (const s of canonical.skills) {
     const fresh = skillMap.get(s.name);
     if (!fresh) {
-      console.warn(`orphan in catalog with no SKILL.md: ${s.name}`);
-      skills.push(s);
+      console.warn(`Removing catalog entry without a skill directory: ${s.name}`);
       continue;
     }
     if (s.description !== fresh.description || s.content !== fresh.content) {

@@ -25,8 +25,8 @@ export const logger = pino({
   },
   serializers: {
     err: pino.stdSerializers.err,
-    req: pino.stdSerializers.req,
-    res: pino.stdSerializers.res,
+    req: req => ({ method: req.method }),
+    res: res => ({ statusCode: res.statusCode }),
   },
   // Stamp every line with the active trace/span so logs link to traces.
   // This is what the Loki `derivedFields` regex (`"trace_id":"(\w+)"`) and the
@@ -61,7 +61,7 @@ import { randomUUID } from 'crypto';
 import { createRequestLogger } from './logger';
 
 app.use((req, res, next) => {
-  const requestId = req.headers['x-request-id'] as string || randomUUID();
+  const requestId = randomUUID();
   req.log = createRequestLogger(requestId, req.user?.id);
   res.setHeader('x-request-id', requestId);
 
@@ -70,7 +70,7 @@ app.use((req, res, next) => {
     const duration = performance.now() - start;
     req.log.info({
       method: req.method,
-      url: req.originalUrl,
+      route: req.route?.path, // use the route template, which omits query values
       statusCode: res.statusCode,
       duration: Math.round(duration),
       contentLength: res.getHeader('content-length'),

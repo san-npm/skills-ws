@@ -46,13 +46,13 @@ const faqs: { q: string; a: string | React.ReactElement; schemaA: string }[] = [
   },
   {
     q: "Who built these skills?",
-    a: <>All skills are built in-house by <a href="https://openletz.com" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Commit Media</a>. No third-party code, no community contributions mixed in. Every skill is written, tested, and maintained by us.</>,
-    schemaA: "All skills are built in-house by Commit Media. No third-party code, no community contributions mixed in. Every skill is written, tested, and maintained by us.",
+    a: "Commit Media maintains the public skills.ws catalog on GitHub.",
+    schemaA: "Commit Media maintains the public skills.ws catalog on GitHub.",
   },
   {
     q: "Are the skills secure?",
-    a: "Yes. Skills are markdown instruction files, reviewed and security-scanned before each release (hidden-Unicode injection, secrets, and dangerous-pattern checks). The npm package has zero runtime dependencies and the CLI only copies files, it never executes skill content. One skill (polymarket-trading) bundles an optional helper script under scripts/ that agents run only with your approval; it reads credentials from your environment or keychain, never from hardcoded values. All source is public on GitHub.",
-    schemaA: "Yes. Skills are markdown instruction files, reviewed and security-scanned before each release (hidden-Unicode injection, secrets, and dangerous-pattern checks). The npm package has zero runtime dependencies and the CLI only copies files, it never executes skill content. One skill (polymarket-trading) bundles an optional helper script under scripts/ that agents run only with your approval; it reads credentials from your environment or keychain, never from hardcoded values. All source is public on GitHub.",
+    a: "The npm installer copies skill files using Node.js built-ins. Review the instructions and optional scripts before granting an agent access to files, accounts or credentials.",
+    schemaA: "The npm installer copies skill files using Node.js built-ins. Review the instructions and optional scripts before granting an agent access to files, accounts or credentials.",
   },
   {
     q: "Which AI assistants are supported?",

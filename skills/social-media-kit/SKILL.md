@@ -38,49 +38,17 @@ Output of this skill = a single deliverable doc (see §8) the client can copy-pa
 
 ## 1) Platform specs (verify against live limits — platforms change these often)
 
-Limits and durations below are accurate **as of June 2026** but every platform ships changes frequently; treat the verify-links as source of truth before a client-facing deliverable. Never hard-code a number you can't confirm — if unsure, write "check current limit at <official help URL>".
+Prepare each asset for the specific account, post format and device preview. Record the publisher’s current limit when it affects the deliverable.
 
-### LinkedIn (B2B default)
-- **Post text:** up to **3,000 characters** for personal + company posts (the old ~1,300-char cap is long gone). Only the first **~140–210 chars** show before the "…see more" fold on most viewports — front-load the hook.
-- **Formats:** text, single image, **document/carousel (PDF, up to ~300 pages but use 5–12)**, native video, polls, newsletters/articles, LinkedIn Live.
-- **Native video:** lands better than off-platform links; vertical 9:16 increasingly favored for the mobile feed. Confirm current max length at linkedin.com help.
-- **Links:** an outbound link in the post body can suppress reach; common practice is to put the link in the **first comment** and reference it ("link in comments") — test this, it is a heuristic, not a guarantee.
-- **Hashtags:** **3–5**, mixing one broad (#Marketing) with niche (#B2BSaaS). More than ~5 looks spammy and does not help.
-- **Best-performing:** specific lessons learned, contrarian-but-defensible takes, single-chart data insights, build-in-public updates, document carousels.
-- **Structure:** Hook line (≤210 chars) → whitespace → story/insight (short paragraphs, 1–2 lines each) → concrete takeaway → one CTA or question.
-
-### X / Twitter
-- **Single post:** **280 characters** on a free account; **X Premium** subscribers can post **long-form up to ~25,000 characters** (do not assume the audience has Premium — author for 280 unless told otherwise, and put the payoff before any "show more" fold).
-- **Threads:** still the workhorse for depth. **5–9 posts** is a healthier default than the old "10–15" — each post must stand alone and earn the next.
-- **Media:** up to 4 images per post; native video and GIFs; video length depends on account tier (verify at help.x.com).
-- **Hashtags:** **0–2.** On X, hashtags rarely add reach and can look dated; prefer plain keywords the search/algorithm already indexes.
-- **Thread structure:** Hook post (promise a payoff) → numbered or logically-stepped points → a summary/recap post → CTA (follow / link / "RT the top"). Repost the hook once after ~24h if it performed.
-
-### Instagram
-- **Carousels:** up to **20 slides** (the old 10-slide cap was raised) — 6–10 is the practical sweet spot. Carousels can re-show to people who didn't engage, so they're strong for reach.
-- **Reels:** the headline format. Standard Reels run up to **90 seconds**, but Instagram has expanded longer Reels (3-minute Reels have been rolling out, and IG has tested up to ~10 min) — **verify the current max in-app before promising a length**, since it varies by account and rollout. Hook in the **first 1–2 seconds**, deliver value by 0:15, CTA at the end + on-screen text (most watch muted).
-- **Aspect ratio:** **9:16** vertical for Reels and the main feed crop; keep text inside safe zones away from UI overlays.
-- **Stories:** up to 60 seconds per slide (longer videos auto-split into 60s chunks; feed shares still preview at 15s), ephemeral, great for polls/stickers/link sticker (link sticker is available to all accounts now).
-- **Hashtags:** **3–5** topical tags now outperform the old "stuff 30 tags." Mix mid-size (10k–500k posts) with a couple of niche/branded. Hashtag reach has declined industry-wide — treat them as discovery garnish, not the engine.
-- **Captions:** up to 2,200 chars; first ~125 show before truncation.
-
-### TikTok
-- **Length:** 15s–10min supported; **21–34s** is a common high-completion-rate window for value content, but test — completion rate and rewatches matter more than raw length.
-- **Hook:** first **1–2 seconds** must stop the scroll (motion, pattern interrupt, bold claim, or text question).
-- **Structure:** Hook → quick context → payoff/value → soft CTA. Use on-screen captions; design for sound-on but legible muted.
-- **Sound:** trending audio can boost distribution, but **see §7 — commercial/brand accounts must use the Commercial Music Library or licensed audio**, not the consumer trending-sounds catalog.
-- **Hashtags/keywords:** 3–5 specific tags; TikTok is also a search engine — put keywords in the caption and spoken/on-screen text.
-
-### YouTube Shorts
-- **Length:** up to **3 minutes** (raised from 60s). Vertical 9:16.
-- **Use:** repurpose Reels/TikToks, but Shorts viewers skew toward "how/why" search intent — lead with the question being answered. Shorts feed into long-form channel discovery, so add an end-screen pointing to a full video where relevant.
-- **Hashtags:** 1–3 in the description; the title carries more weight (it's search-driven).
-
-### Threads
-- **Post:** **500 characters**, up to 10 images or a single video. Casual, conversational, reply-driven; reach favors posts that start conversations. Cross-posting raw X threads underperforms — adapt tone to be more discursive.
-
-### Bluesky
-- **Post:** **300 characters**; image alt-text supported and encouraged. Chronological-ish feeds + custom feeds; hashtags work for discovery. Good for tech/dev/builder audiences; lower volume, higher signal.
+| Platform | Draft and verify |
+|---|---|
+| LinkedIn | Standard post text supports 3,000 characters. Put the key point in the opening line and preview any document or video attachment. [Post and share updates](https://www.linkedin.com/help/linkedin/answer/a528176) |
+| X | Draft a standard post within 280 weighted characters. Use a longer post only when the publishing account supports it. [Post types](https://help.x.com/en/using-x/types-of-posts) |
+| Instagram | Choose Reel, carousel or Story for the message. Preview crop, caption truncation, duration, music rights and safe areas in the destination account before preparing final exports. |
+| TikTok | Specify the opening, demonstration, payoff, captions, audio rights and call to action. Confirm available duration for the intended recording or upload method in the account. |
+| YouTube Shorts | For standard channels, square or vertical videos up to three minutes uploaded from October 15, 2024 can be categorized as Shorts. Check music restrictions for a Short over one minute. [YouTube Shorts guidance](https://support.google.com/youtube/answer/15424877) |
+| Threads | Check text, media type and attachment options for the posting surface. Use the relevant publishing documentation for integrations. [Threads posts](https://developers.facebook.com/documentation/threads/posts) |
+| Bluesky | Use the client’s grapheme-aware counter. Add descriptive alt text for images and preview link cards. [Post creation guide](https://bsky.network/docs/tutorials/creating-a-post/) |
 
 > Author **once per platform**, not once for all. A LinkedIn post pasted to X reads as a press release; an X thread pasted to Threads reads cold. Repurpose the *idea*, rewrite the *post*.
 
@@ -214,7 +182,7 @@ Social posts carry real legal/platform-policy exposure. This is general guidance
 - **Paid / sponsored / affiliate disclosure (FTC + equivalents):** any material connection (payment, free product, affiliate commission, employee posting about own employer) must be **clearly and conspicuously** disclosed. Use a plain, unavoidable tag — **#ad** or **#sponsored** placed *before the "…more" fold*, plus the platform's built-in "Paid partnership" / branded-content tool. "#sp", "#ambassador", or a buried hashtag is **not** sufficient. Outside the US, follow local rules (e.g., UK ASA/CMA, EU UCPD) — they're similarly strict. See `influencer-marketing` for creator-side contract language.
 - **Music & audio licensing:** **brand/business accounts cannot freely use the consumer trending-sounds catalogs.** Use each platform's **Commercial Music Library / licensed catalog** (TikTok Commercial Music Library, IG/Meta's licensed tracks for business, YouTube Audio Library) or your own/licensed audio. Unlicensed popular music gets posts **muted or taken down** and can trigger rights claims. Same caution for stock images, fonts, and footage — confirm the license covers commercial social use.
 - **Giveaways / contests / sweepstakes:** must post **official rules** (eligibility, start/end dates, entry method, odds/no-purchase-necessary where required, sponsor identity). Each platform has promotion guidelines (e.g., release the platform from liability, don't require inaccurate tagging). Sweepstakes/contests are **regulated** and vary by state/country — check local law; some jurisdictions require registration/bonding. Get sign-off before launching one.
-- **Testimonials & results claims:** endorsements must reflect **truthful, typical** experience; non-typical results need a disclaimer. Keep **written consent** on file before reposting a customer's words/face/UGC. Don't fabricate or incentivize reviews without disclosure.
+- **Testimonials and results claims.** Use endorsements with permission and document material connections. For exceptional results, disclose the generally expected outcome with supporting evidence. Collect honest reviews under the platform’s incentive rules. [FTC guidance](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)
 - **Regulated / sensitive claims (health, finance, crypto, supplements, legal):** avoid unsubstantiated efficacy, earnings, or investment claims; many are governed by sector regulators (FDA/FTC, SEC/FCA, etc.) and platform ad policies. Add required risk/disclosure language; route to compliance/legal. For crypto/DeFi, never imply guaranteed returns.
 - **Privacy & data:** don't post customer PII, internal data, minors' images without guardian consent, or anything under NDA. Geotags can leak sensitive locations.
 - **Platform content & community policies:** each platform bans certain content/claims and restricts engagement-bait ("comment X to get the link" can be throttled or penalized depending on platform). Check the platform's current community + advertising policies for the niche before scheduling.
@@ -229,7 +197,7 @@ Social posts carry real legal/platform-policy exposure. This is general guidance
 | Affiliate link | "#ad" or clear "I earn a commission" near the link |
 | Employee/founder promoting own brand | State the affiliation in-post |
 | Giveaway | Official rules link + "no purchase necessary" where applicable |
-| Customer testimonial | Written consent on file + typicality note if results atypical |
+| Customer testimonial | Permission and evidence for the expected result stated in the post |
 
 ---
 

@@ -33,7 +33,7 @@ async function reconcile() {
 reconcile().catch((e) => { console.error(e); process.exit(1); });
 ```
 
-To re-drive missed events instead of polling state, list events and replay them through the same handler: `stripe.events.list({ type: 'customer.subscription.*' })` (Stripe retains events for 30 days) — the `ProcessedWebhook` claim in §4 makes replay safe and idempotent.
+To recover a missed delivery, list recent Stripe events using explicit supported event types, then insert them into the same durable webhook inbox. Stripe exposes events through this API for 30 days. Reconcile resource state separately for older gaps. [Stripe Events API](https://docs.stripe.com/api/events/list)
 
 ### Test Clocks (simulate renewals, trials, dunning)
 

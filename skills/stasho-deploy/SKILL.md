@@ -1,6 +1,6 @@
 ---
 name: stasho-deploy
-description: "Use when you have built a static site (or any folder with an index.html) and need to put it online, publish a build to IPFS, get a shareable URL for a demo or preview, hand a user an ownership link for a site you generated, or set up push-to-deploy, a custom domain, or a rollback for a static project. Drives Stasho (stasho.xyz): drag-or-POST a folder, get a live HTTPS URL and a content-addressed CID in seconds, no account and no API key for the anonymous path."
+description: "Use when you have built a static site (or any folder with an index.html) and need to put it online, publish a build to IPFS, get a shareable URL for a demo or preview, hand a user an ownership link for a site you generated, or set up push-to-deploy, a custom domain, or a rollback for a static project. Stasho accepts a built folder as an anonymous drop and returns an HTTPS URL and a content-addressed CID. A scoped agent key can publish updates to a claimed site."
 ---
 
 # Stasho Deploy
@@ -12,7 +12,7 @@ Stasho publishes static sites to IPFS. Two paths, and they are separate products
 | **Drop** (`POST /api/drop`) | none | An agent that just built a site and wants to hand the user a live URL in one request |
 | **Repo project** (dashboard) | wallet or email + GitHub | Push-to-deploy, build settings, env vars, rollback |
 
-Every publish is content-addressed: the response carries a CID, and any IPFS-compatible host can serve those exact bytes. That is what the user keeps if they never sign up.
+The CID identifies the exact build. A gateway can serve it while a node retains the content. A claimed site needs funded storage credits or an independent pin for continued availability. [Stasho storage terms](https://docs.stasho.xyz/alpha.md)
 
 Stasho is in alpha. Limits below are operational values, not a contract.
 
@@ -48,10 +48,10 @@ curl -sS --fail-with-body -w '\nHTTP %{http_code}\n' \
 ### Rules that decide whether this works
 
 1. **`index.html` at the zip root.** Zip the *contents* of the build directory, not the directory itself. `zip -r ../site.zip ./dist` produces `dist/index.html` and gets a 400. Check with `unzip -l site.zip | head`.
-2. **Everything you drop is public, immediately and permanently.** No auth gate, and other IPFS nodes can keep a copy after Stasho drops its record. Never publish `.env`, keys, tokens, private client work, or an unfiltered build directory. Look at the file list before you zip.
-3. **Hand the user BOTH links, and say what each one does.** `url` is live. `claimUrl` is the only way to keep the site: unclaimed drops go away 4 hours after publish. Claiming is free and turns the drop into a project with a page, a custom domain, updates by re-dropping, and instant rollback.
+2. **Every drop is public, and third parties can retain copies.** No auth gate, and other IPFS nodes can keep a copy after Stasho drops its record. Never publish `.env`, keys, tokens, private client work, or an unfiltered build directory. Look at the file list before you zip.
+3. **Hand the user BOTH links, and say what each one does.** `url` is live. `claimUrl` is the private link to claim the Stasho project. Unclaimed drops expire after four hours. Claiming is free and turns the drop into a project with a page, a custom domain, authenticated updates, and project rollback.
 4. **The claim link is a bearer credential.** Its token rides the URL fragment (it never reaches a server), so whoever holds the link can claim the site. Give it to the user directly. Do not post it in a public channel, an issue, or a commit.
-5. **No updates over the API.** There is no authenticated endpoint for re-publishing yet. A new drop is a new URL and a new claim window. Updating a claimed site happens from its project page in the browser.
+5. **A second drop is not an update.** Another unkeyed `POST /api/drop` makes a separate site with a new URL and a new claim window. To update a claimed site, ask the user for an agent key with the `publish` scope (project **Settings**, under **Agent access**; shown once, `stasho_ak_…`). Have them set it as `STASHO_AGENT_KEY`, never paste it in chat. Then `npx @stasho/cli publish ./dist --site $PROJECT_ID`, or `curl -H "Authorization: Bearer $STASHO_AGENT_KEY" -F artifact=@site.zip https://api.stasho.xyz/api/agent/sites/$PROJECT_ID/publish`. The site id is the part after `/projects/` in the project page's URL. Keys with other scopes also attach a domain, roll back, or delete: see the Agent API reference in [reference.md](reference.md). Without a key, the user re-drops from the project page in the browser.
 
 ### Response handling
 
@@ -102,7 +102,7 @@ Custom domains, DNS records, domain statuses, and the recovery path: see [refere
 After a drop, report four things, in the user's language:
 
 - the live URL,
-- the claim link, with the deadline as a wall-clock time (`expiresAt` is ms epoch) and what claiming unlocks (free, keeps the site, custom domain, updates),
+- the claim link, with the deadline as a wall-clock time (`expiresAt` is ms epoch) and what claiming unlocks (project ownership, custom domain, authenticated updates),
 - the CID, described as the portable fingerprint that any IPFS host can serve,
 - that the files are public.
 

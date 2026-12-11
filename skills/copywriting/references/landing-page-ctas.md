@@ -3,7 +3,6 @@
 - After benefits: Reinforcement
 - After testimonials: Social proof boost
 - Multiple times without overwhelming
-```
 
 **What to test, and in what order.** Run ONE change per test (an "element" test), not a redesign, or you can't attribute the lift. Sequence tests by expected effect size — biggest lever first:
 
@@ -15,6 +14,6 @@
 | 4 | Visual | Color/contrast, size, filled vs outlined | Real but usually small; only worth it on high-traffic pages |
 | 5 | Urgency (handle with care) | "Ends Friday", "3 seats left" — only if the scarcity is *real* | Fake countdowns/scarcity are deceptive and FTC-actionable (see Claims & Compliance) |
 
-Don't call a winner on raw conversion-rate difference. Pre-compute the sample size you need, run to it, then check significance — see [Copy Testing & Optimization](#copy-testing--optimization) for the formulas.
+Don't call a winner on raw conversion-rate difference. Pre-compute the sample size you need, run to it, then check significance — see [Copy Testing & Optimization](copy-testing-optimization.md) for the formulas.
 
 ---

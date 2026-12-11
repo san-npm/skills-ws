@@ -39,5 +39,4 @@ Health/Wellness Voice:
 ```
 
 **Voice Calibration Checklist:**
-```markdown
 # Voice Consistency Audit

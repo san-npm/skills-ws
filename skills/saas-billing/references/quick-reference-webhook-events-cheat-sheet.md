@@ -2,7 +2,8 @@
 
 | Event | When | Action |
 |-------|------|--------|
-| `checkout.session.completed` | Customer completes Checkout | **Provision access** |
+| `checkout.session.completed` | Customer completes Checkout | Check current subscription entitlement or payment status before fulfillment. |
+| `checkout.session.async_payment_succeeded` | A delayed payment succeeds | Fulfill once per paid session ID. |
 | `customer.subscription.created` | Subscription created | Store subscription ID |
 | `customer.subscription.updated` | Plan change, pause, trial end | Update plan/status |
 | `customer.subscription.deleted` | Subscription fully canceled | **Revoke access** |

@@ -5,7 +5,7 @@
 | Schema type | Rich-result status (as of Jun 2026) | Use for |
 |-------------|-------------------------------------|---------|
 | `BreadcrumbList` | Broadly shown | Every page |
-| `ItemList` / `Product` | Shown (Product needs price/availability) | Directory & listing pages |
+| `ItemList` / `Product` | Google product snippets require `name` and at least one of `review`, `aggregateRating` or `offers`. A generic list does not qualify as a product. | Mark up a page about a specific product for product snippets. [Product snippet requirements](https://developers.google.com/search/docs/appearance/structured-data/product-snippet) |
 | `LocalBusiness` | Shown for genuine businesses | Location/provider pages |
 | `Review` / `AggregateRating` | Shown, but **only for content the page is genuinely about**; self-serving/site-wide ratings are ineligible | Provider/product pages with real reviews |
 | `FAQPage` | **Removed entirely: not shown in Google Search since May 7, 2026** (was gov/health only from Aug 2023; Google deleted the feature docs Jun 2026) | Keep only as on-page UX; do NOT add at scale expecting SERP real estate |

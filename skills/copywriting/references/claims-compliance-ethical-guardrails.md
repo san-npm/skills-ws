@@ -10,7 +10,7 @@
 
 ## Claims, Compliance & Ethical Guardrails
 
-Persuasive copy that can't be backed up is a legal and brand liability, not a clever move. Apply these as hard gates in the [QA checklist](#copywriting-workflow-agent-runbook). This is general guidance, not legal advice — for regulated categories (health, finance, supplements, legal) have counsel review before publishing, and confirm current rules, since enforcement guidance evolves.
+Persuasive copy that can't be backed up is a legal and brand liability, not a clever move. Apply these as hard gates in the [QA checklist](copywriting-workflow-agent-runbook.md). This is general guidance, not legal advice — for regulated categories (health, finance, supplements, legal) have counsel review before publishing, and confirm current rules, since enforcement guidance evolves.
 
 > As of Jun 2026, verify the current text of these rules at their sources: FTC endorsement/advertising guidance (https://www.ftc.gov/business-guidance/advertising-marketing), CAN-SPAM (https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business), and GDPR/ePrivacy for EU/UK audiences (https://gdpr.eu). Rules differ by jurisdiction; the buyer's location governs.
 
@@ -19,7 +19,7 @@ Persuasive copy that can't be backed up is a legal and brand liability, not a cl
 Every objective or quantified claim must be **true and provable before it ships.** If you don't have the proof, you don't make the claim.
 
 - **Numeric / performance claims** ("300% more leads", "2× revenue", "save 10 hours/week") require real, documented evidence (a study, your own measured data, or aggregated customer results). Never invent a statistic to make a headline land. If the agent lacks a source, write the benefit qualitatively ("dramatically more leads" → "more qualified leads, faster") or insert a `[SOURCE NEEDED: ___]` placeholder for the user to fill — do not fabricate.
-- **Typical vs. exceptional results.** If a result is a best case, label it ("Results vary; this customer's outcome is not typical") and prefer presenting typical results. Cherry-picked outliers presented as the norm are deceptive.
+- **Exceptional results.** Substantiate that the depicted result is representative or clearly disclose what consumers generally achieve under the circumstances, supported by evidence. A generic “results vary” disclaimer is insufficient. [FTC guidance](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)
 - **Comparative claims** ("faster than X", "the only tool that…") need a defensible basis and must be current.
 - **Superlatives** ("best", "#1", "world-leading") invite challenge — qualify them ("rated #1 for ease of use by [source, year]") or drop them.
 

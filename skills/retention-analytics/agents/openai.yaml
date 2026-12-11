@@ -1,4 +1,4 @@
 interface:
   display_name: "Retention Analytics"
-  short_description: "Churn analysis, cohort retention (classic/rolling/bracket + reve"
+  short_description: "Measure cohort retention, revenue churn and account health"
   default_prompt: "Use $retention-analytics to help with this request."

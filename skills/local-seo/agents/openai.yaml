@@ -1,4 +1,4 @@
 interface:
   display_name: "Local SEO"
-  short_description: "Local SEO across Google Business Profile, Apple Business Connect"
+  short_description: "Manage local business listings, reviews and location pages"
   default_prompt: "Use $local-seo to help with this request."

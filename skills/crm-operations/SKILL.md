@@ -249,7 +249,7 @@ Use **Active lists** for dynamic segments (auto-update) and **Static lists** for
 
 **Fields & naming:** custom fields get an auto `__c` suffix and an **immutable API name**; labels are editable. Use **Record Types** + **Page Layouts** (or Dynamic Forms) to show the right fields per process/segment.
 
-**Automation — Flow-first (2026).** Salesforce has **retired Workflow Rules and Process Builder**; build new automation in **Flow** (record-triggered for create/update, scheduled for time-based, screen flows for guided UI). Use **Validation Rules** for required-field-at-stage enforcement, and **Assignment Rules** (native Lead Assignment Rules) or a Flow for routing.
+**Automation — Flow-first (2026).** Salesforce ended support for Workflow Rules and Process Builder on 31 December 2025. Existing active automations continue to run. Inventory them before migration and build new automation in **Flow** (record-triggered for create/update, scheduled for time-based, screen flows for guided UI). Use **Validation Rules** for required-field-at-stage enforcement, and **Assignment Rules** (native Lead Assignment Rules) or a Flow for routing. [Salesforce end-of-support notice](https://help.salesforce.com/s/articleView?id=000389396&language=en_US&type=1)
 
 **Validation rule — block stage advance without required fields** (Opportunity, runs on save):
 ```

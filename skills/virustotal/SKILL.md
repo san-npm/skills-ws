@@ -16,10 +16,10 @@ Submitting a **file or URL** (`vt scan file`, `vt scan url`, `client.scan_file/s
 Hard rules:
 
 - **Do NOT upload** proprietary source, customer data, signed internal binaries, credentials, private keys, internal/staging URLs, or live incident artifacts **without explicit owner approval**.
-- **Hash-first.** Before uploading a file, look it up by hash (`vt file <sha256>`). A hash lookup discloses *nothing* about the file's contents — only whether VT has seen that exact hash. Upload only when the hash is unknown *and* you're authorized to disclose the sample.
+- **Hash-first.** Before uploading a file, look it up by hash (`vt file <sha256>`). A lookup sends the file fingerprint to the service without uploading the file bytes. A known hash can identify the file. Upload only when the hash is unknown *and* you're authorized to disclose the sample.
 - **URLs leak too.** A URL with a session token or PII in the query string discloses those values. Strip secrets, or look up the domain/host reputation instead of submitting the full URL.
 - For sensitive samples, use **Private Scanning** (VT Enterprise / Google Threat Intelligence) — files are analyzed in isolation and **not shared** with the community or vendors. See the Private Scanning section.
-- **Public-API licensing limit:** the free/public API "must not be used in commercial products or services" or in business workflows that don't contribute new files. Commercial/automated use requires a Premium/Enterprise key.
+- **Public-API licensing limit:** the free/public API "must not be used in commercial products or services" or in business workflows that don't contribute new files. Confirm permitted use against the account license before integrating the API into a business workflow.
 
 ## Prerequisites
 
@@ -41,7 +41,7 @@ vt init --apikey "$VT_API_KEY"
 
 ### Rate limits & quotas (verify current numbers)
 
-Public (free) API as of Jun 2026: **4 requests/minute, 500/day**, plus a monthly cap. Quotas are enforced on three axes (per-minute, daily, monthly); daily quota resets at **00:00 UTC**, monthly on the 1st at 00:00 UTC. Premium/Enterprise keys raise all three and unlock Intelligence search, sandbox feeds, LiveHunt/Retrohunt, and Private Scanning. Confirm your tier's exact limits at https://docs.virustotal.com/reference/public-vs-premium-api (limits change).
+VirusTotal documents public API limits of four requests per minute and 500 per day. Check the account’s quota and licensed features before enabling scheduled lookups, Intelligence searches or Private Scanning. Premium request rates and daily quotas depend on the plan. [Public and Premium API comparison](https://docs.virustotal.com/reference/public-vs-premium-api)
 
 The CLI does not auto-throttle — add your own backoff in loops (see Batch Scanning) and handle HTTP 429 (`QuotaExceededError` in `vt-py`).
 
@@ -318,7 +318,7 @@ Build/visualize an investigation graph linking files, URLs, domains, IPs, and ac
 
 ### Private Scanning (no community/vendor sharing)
 
-For confidential samples, the **Private Scanning** API analyzes files in isolation; results are visible only to you and are **not** shared with the community, partners, or AV vendors. Endpoints live under `/private/...`:
+For confidential samples, Private Scanning restricts access to your organization's users and has a configurable retention period. Its isolated file analysis does not provide the public multi-antivirus verdicts. Confirm that your license includes private scanning before submitting. [VirusTotal Private Scanning](https://docs.virustotal.com/docs/private-scanning) Endpoints live under `/private/...`:
 
 ```python
 with vt.Client(API_KEY) as client:                 # requires an entitled Enterprise key

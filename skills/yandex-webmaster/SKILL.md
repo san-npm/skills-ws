@@ -7,7 +7,7 @@ description: "Yandex Webmaster setup, Yandex-specific SEO, regional/geo targetin
 
 Yandex is the dominant engine in Russia and a major one across the CIS, Belarus, Kazakhstan, and parts of Central Asia. Its ranking model differs enough from Google that a Google-only SEO plan underperforms there. This skill covers the Yandex Webmaster console, the Webmaster API v4, and the Yandex-specific ranking levers (geo, commercial factors, behavioral signals, SQI). For the Google side of a multi-engine site, pair this with the `search-console` skill — don't duplicate Google work here; this file is the delta for Yandex.
 
-> Console UI labels and API field names below are current as of Jun 2026. Yandex revises both periodically — verify exact menu paths at the official help (`yandex.com/support/webmaster/en/`) and API contracts at `yandex.com/dev/webmaster/doc/en/`.
+Use the [Yandex Webmaster documentation](https://yandex.com/support/webmaster/en/) and the [Webmaster API reference](https://yandex.com/dev/webmaster/doc/en/) for current interface labels and response fields.
 
 ## Quick orientation: Yandex vs Google
 
@@ -18,14 +18,14 @@ Yandex is the dominant engine in Russia and a major one across the CIS, Belarus,
 | Commercial factors | Implicit quality cues | **Explicit** ranking factors for commercial queries (prices, contacts, delivery, assortment) |
 | User behavior | Moderate signal | **Heavy** signal — CTR in SERP, dwell time, pogo-sticking, last-click satisfaction |
 | Regional targeting | IP + hreflang heuristics | **Explicit** region assignment per site/subdomain + Yandex Business listing |
-| Site quality | No public number | **SQI** (Site Quality Index / ИКС) shown in Webmaster, recalculated ~monthly |
+| Site quality | No public number | **SQI** (Site Quality Index / ИКС) shown in Webmaster and refreshed periodically |
 | Ecosystem | Standalone | Maps, Business, Market, Dzen feed presence factor into trust |
 
 Practical implication: in Yandex you optimize the *page-in-SERP experience* (title/snippet CTR, fast satisfying landing) and the *commercial completeness* of pages, not just on-page text and links.
 
 ## 1. Add a site & verify ownership
 
-Add the site in Yandex Webmaster, then verify management rights using one of the **three current methods** (as of Jun 2026):
+Add the site in Yandex Webmaster, then verify management rights using a method offered for the site. [Yandex verification instructions](https://yandex.com/support/webmaster/en/service/rights)
 
 | Method | How | Notes |
 |--------|-----|-------|
@@ -42,7 +42,7 @@ Verification is per **host** (a `protocol://domain:port` triple). `https://examp
 - **Sitemap:** Indexing → Sitemap files → add the sitemap URL. Yandex supports standard XML sitemaps and sitemap index files; keep `<lastmod>` accurate (Yandex uses it for recrawl prioritization).
 - **Main mirror (canonical host):** Indexing → Site relocation / Main mirror — pick `www` vs non-`www` and `http` vs `https`. Set this once; flapping it resets accumulated signals. Back it with a 301 from the non-canonical host and a self-referential `rel=canonical`.
 - **robots.txt:** Yandex obeys `Disallow`/`Allow` and historically supported a `Clean-param:` directive to collapse tracking/GET parameters and a `Host:` directive (now superseded by the Main-mirror setting + 301s). Prefer the GET-parameters tool (below) over `Clean-param` for new setups.
-- **GET parameters configuration:** Indexing → GET parameters — declare which URL parameters (e.g. `utm_*`, `sort`, `sessionid`) should be ignored so parameterized URLs aren't crawled as duplicates. This replaces a lot of old `Clean-param` guesswork. (Menu path/availability as of Jun 2026; confirm at `yandex.com/support/webmaster/en/`.)
+- For parameters that leave content unchanged, configure [Yandex Clean-param](https://yandex.com/support/webmaster/en/robot-workings/clean-param). Keep parameters that change product selection or page content crawlable.
 - **Crawl rate:** Indexing → Crawl rate — leave on "Trust Yandex" unless the bot overloads the origin.
 - **Regional targeting:** see §4.
 
@@ -93,13 +93,9 @@ Note: multi-region assignment through the old Yandex Catalog no longer applies (
 
 ## 6. SQI — Site Quality Index (ИКС)
 
-**SQI (Site Quality Index; Russian ИКС — Индекс качества сайта)** is Yandex's public site-quality number, shown in Webmaster. It **replaced the old Citation Index (тИЦ / TCI) in 2018** — if a source talks about "тИЦ" or "Index of Citation," it's outdated. SQI is `int32` in the API (`sqi`) and recalculated roughly **monthly**.
+**SQI (Site Quality Index; Russian ИКС — Индекс качества сайта)** is Yandex's public site-quality number, shown in Webmaster. It **replaced the old Citation Index (тИЦ / TCI) in 2018** — if a source talks about "тИЦ" or "Index of Citation," it's outdated. SQI is `int32` in the API (`sqi`) and updated periodically.
 
-**What feeds SQI (per Yandex, 2024–2026 emphasis):**
-- Audience size and loyalty (returning users, brand/navigational demand for your name).
-- User satisfaction / behavioral quality (dwell, task completion, low pogo-sticking).
-- Trust signals — content quality, technical health, natural (editorial) links.
-- Presence and consistency across the Yandex ecosystem (Maps/Business, Market, Dzen).
+Yandex describes SQI as an indication of site usefulness and convenience. Monitor the trend in Webmaster and investigate changes alongside actual traffic and task completion. [Yandex SQI documentation](https://yandex.ru/support/webmaster/en/site-quality-index)
 
 **Reality check:** SQI reflects systemic quality and **cannot be moved by one-off tricks**. Buying links or faking engagement to lift SQI does not work and risks penalties (see §10). Track the *trend*, not the absolute number, and treat it as a lagging health metric.
 
@@ -213,7 +209,7 @@ Other useful host-scoped resources (same `…/hosts/{host_id}/<suffix>` pattern)
 - **Punycode/IDN:** `.рф` and Cyrillic domains appear in the API as both `ascii_host_url` (punycode `xn--…`) and `unicode_host_url`. Match `host_id` by the value Yandex returns.
 - **Duplicate handling:** Yandex is strict about near-duplicates and mirrors. Set the main mirror, 301 alternates, declare GET parameters, and ensure regional pages differ materially (§4).
 - **Data residency / reachability (152-ФЗ):** Russian personal-data law requires personal data of Russian citizens to be stored on servers located in Russia. If you collect RU user data, account for this; also ensure your origin is reliably reachable from Russia (latency/blocklists affect both UX and the speed/behavioral signals Yandex weighs). This is a legal matter — **confirm specifics with qualified counsel**, not this skill.
-- **Sanctions/operational caveat (as of Jun 2026):** sanctions and platform restrictions affect access to Yandex ad/analytics products, payment rails, and account onboarding for some entities and jurisdictions. Verify current availability and compliance for your organization before investing in the channel; do not assume Google-equivalent access.
+- Before budgeting for paid services, confirm account eligibility, billing support and legal requirements for the advertiser’s jurisdiction.
 
 ## 10. Safety — what NOT to do (Yandex penalizes hard)
 

@@ -8,7 +8,6 @@
 ✓ Cultural references and examples relevant
 ✓ Pain points and aspirations accurately reflected
 ✓ Communication preferences respected
-```
 
 ### Voice Adaptation by Channel
 

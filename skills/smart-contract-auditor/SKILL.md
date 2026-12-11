@@ -1,20 +1,12 @@
 ---
 name: smart-contract-auditor
-description: "EVM/Solidity security auditing: static analysis (Slither, Aderyn, Mythril), fuzzing/formal verification (Foundry, Echidna, Medusa, Halmos), proxy/upgrade safety, DeFi attack patterns, gas, and audit reporting. Use when auditing Solidity contracts, hunting reentrancy/oracle/proxy/access-control bugs, or writing an audit report or PoC."
+description: "EVM/Solidity security auditing: static analysis (Slither, Aderyn, Mythril), fuzzing/formal verification (Foundry, Echidna, Medusa, Halmos), proxy/upgrade safety, DeFi accounting, access control, and audit reporting. Use to review Solidity contracts, verify fixes, or define contract invariants."
 ---
 # Smart Contract Auditor
 
 > Sibling skills: for entry-point enumeration use `entry-point-analyzer`; for differential PR review use `differential-review`; for property-based fuzzing depth see `property-based-testing`.
 
-**Pin the compiler to the project, never to this doc.** Every `--solv` / symbolic-exec command below uses `$SOLC` as a placeholder. Read the real version from the project before running any tool:
-```bash
-# Foundry projects
-SOLC=$(grep -E '^\s*solc(_version)?' foundry.toml | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
-# Hardhat projects: check the `solidity:` block in hardhat.config.{js,ts}
-# Fallback: read the pragma of the file under audit
-SOLC=$(grep -oE 'pragma solidity[^;]*[0-9]+\.[0-9]+\.[0-9]+' src/Vault.sol | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | tail -1)
-echo "Auditing against solc $SOLC"
-```
+Use the exact compiler build, optimizer settings, EVM target, dependencies and remappings recorded in the build metadata of the contract under review. A pragma range describes compatibility. It cannot identify the compiler that produced a deployed artifact. For a Foundry project inspect `forge config` and the matching build info. Use the resolved compiler version for analyzer options such as `--solv`.
 
 ## Safety gate
 

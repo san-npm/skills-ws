@@ -83,7 +83,7 @@ Fully-loaded CAC = (Ad spend + Sales salaries + Marketing salaries + Tools + Age
 **Correlational attribution (first/last/DDA) tells you *paths*, not *causation*. Use it for directional reads and budget pacing, but settle real channel value with incrementality (§3a).**
 
 **How to actually use attribution:**
-1. Pick one **last-non-direct multi-touch** model (or platform DDA) as your day-to-day pacing view — consistency beats theoretical purity.
+1. Pick one **last non-direct click** model (or a data-driven attribution model) as your day-to-day pacing view — consistency beats theoretical purity.
 2. Run **first-touch in parallel** to credit awareness/demand-gen channels the conversion model starves. Disagreement = a candidate for an incrementality test, not a verdict.
 3. **Reconcile every model against the CRM/finance source of truth** (closed-won, net of refunds). De-dupe platform-reported conversions; never sum them.
 4. For anything you spend real money to scale, **validate with §3a incrementality** before reallocating budget.
@@ -120,7 +120,7 @@ Browser/device privacy has broken naive pixel tracking. Plan acquisition measure
 - **Data clean rooms:** For deduplicated cross-platform reach/conversion analysis without sharing raw user data (e.g., Google Ads Data Hub, Amazon Marketing Cloud, Meta Advanced Analytics). Use when you need cross-channel overlap/dedup at scale.
 - **Deduplication:** A single sale is claimed by multiple platforms. Use a deterministic event ID across pixel + CAPI to dedup, and always net platform totals back to one CRM source of truth.
 
-> Practical default for a new program: GA4 + server-side GTM + CAPI/Enhanced Conversions on every paid channel + Consent Mode v2 + self-reported attribution at signup + CRM closed-won as the arbiter. Exact setup steps and quotas change frequently — verify against the official docs (Google Ads/GA4, Meta Business, LinkedIn Marketing) as of Jun 2026.
+Choose a measurement stack for the channels in use. Map CRM outcomes to acquisition events, then implement the provider integrations needed for the decision. For Google tags, obtain consent where required and transmit the visitor’s choices before advertising data collection. [Google consent mode](https://developers.google.com/tag-platform/security/concepts/consent-mode)
 
 ### 4. LTV:CAC Analysis
 
@@ -209,7 +209,7 @@ Using revenue instead of gross-margin-adjusted contribution overstates payback s
 
 ### 8. Channel Playbooks (2026)
 
-Each playbook lists **required inputs → launch checks → failure modes**. Platform UIs/quotas shift constantly — verify specifics against official docs (Google Ads/GA4, Meta Business, LinkedIn Marketing) as of Jun 2026.
+For each channel, record the inputs, launch checks and failure modes below. Confirm inventory, permissions and event definitions in the intended account before allocating budget.
 
 **Google Ads — Performance Max (PMax) & Search**
 - *Inputs:* conversion tracking with values (not just count), Enhanced Conversions on, a clean audience-signal/asset set, accurate product feed (if retail), brand-exclusion list.

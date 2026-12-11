@@ -1,4 +1,4 @@
 interface:
   display_name: "MCP Server Builder"
-  short_description: "Build production MCP servers: tool/resource/prompt schemas (Zod/"
+  short_description: "Build MCP servers with tools, resources and prompts"
   default_prompt: "Use $mcp-server-builder to help with this request."

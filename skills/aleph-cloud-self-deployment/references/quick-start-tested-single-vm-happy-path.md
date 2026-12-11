@@ -15,7 +15,7 @@ aleph --version
 
 # 2. Create or import an account, then check balance
 aleph account create                      # interactive; or import an existing key:
-# aleph account create --private-key "0xYOUR_PRIVATE_KEY"   # or --private-key-file PATH
+# aleph account create --private-key-file /path/to/protected/key
 aleph account address                      # your public address (fund it on the right chain)
 aleph account balance                      # ALEPH balance / available credits
 

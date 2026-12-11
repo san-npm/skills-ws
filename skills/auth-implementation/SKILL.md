@@ -4,7 +4,7 @@ description: "Secure authentication & authorization — OAuth 2.1/OIDC with PKCE
 ---
 # Authentication & Authorization
 
-Security-critical patterns for AuthN/AuthZ in 2026. Code here is meant to be copied, so it is written to be correct and safe by default: every secret stored hashed, every token rotation atomic, every redirect-based flow CSRF-protected via `state`/PKCE. Vendor endpoints and library APIs drift — when a value here is dated, the inline note tells you where to re-verify.
+The examples cover session storage, credential verification and redirect-based authorization. Hash passwords and opaque tokens used only for comparison. Protect credentials that must be recovered for use with access controls and encryption. Match the OAuth flow to the issuer metadata and review the [OAuth security best current practice](https://www.rfc-editor.org/rfc/rfc9700.html).
 
 **Threat-model defaults**: assume the browser is hostile (XSS can read anything JS can), assume tokens leak, assume requests are replayed and races happen. Prefer short-lived access tokens + server-held session/refresh state. For SPAs, prefer a **BFF (Backend-for-Frontend)** holding tokens server-side over putting access tokens in `localStorage`.
 

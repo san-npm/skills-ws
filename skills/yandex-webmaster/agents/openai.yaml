@@ -1,4 +1,4 @@
 interface:
   display_name: "Yandex Webmaster"
-  short_description: "Yandex Webmaster setup, Yandex-specific SEO, regional/geo target"
+  short_description: "Manage Yandex indexing, regional settings and site reports"
   default_prompt: "Use $yandex-webmaster to help with this request."

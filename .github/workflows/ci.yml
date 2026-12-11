@@ -6,21 +6,22 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        # Next.js 16 requires Node 20.9+. The published CLI bin still
-        # works on Node >=18 per npm-package.json engines field, but the
-        # framework toolchain we need at CI time does not.
-        node-version: [20, 22]
+        # Exercise the supported Node LTS releases for the website.
+        node-version: [22, 24]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
 
@@ -37,3 +38,7 @@ jobs:
       - name: Build
         run: npm run build
         if: matrix.node-version == 22
+
+      - name: Check published catalog copies
+        if: matrix.node-version == 22
+        run: git diff --exit-code -- skills.json public/skills.json public/llms.txt public/llms-full.txt

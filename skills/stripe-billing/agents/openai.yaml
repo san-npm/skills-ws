@@ -1,4 +1,4 @@
 interface:
   display_name: "Stripe Billing"
-  short_description: "Production Stripe billing on Next"
+  short_description: "Integrate Stripe billing and webhooks with Next.js"
   default_prompt: "Use $stripe-billing to help with this request."

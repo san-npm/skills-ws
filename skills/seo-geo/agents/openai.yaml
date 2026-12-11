@@ -1,4 +1,4 @@
 interface:
   display_name: "SEO Geo"
-  short_description: "SEO + GEO (Generative Engine Optimization): technical audits, sc"
+  short_description: "Audit search visibility, indexing and generative AI discovery"
   default_prompt: "Use $seo-geo to help with this request."

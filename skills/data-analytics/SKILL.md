@@ -83,34 +83,33 @@ When using AI-assisted BI ("ask your data" / text-to-SQL in Snowflake Cortex, Da
 **Funnel analysis (ordered, with conversion window).** A common bug is checking only *whether* each event fired in a window — that lets a purchase that happened *before* signup count as "converted." A correct funnel derives the **first timestamp per stage** and enforces **monotonically increasing timestamps** within a **conversion window** (here 7 days). Segment by acquisition channel so you can compare drop-off.
 
 ```sql
-WITH stages AS (
-  SELECT
-    s.user_id,
-    s.channel,
-    MIN(CASE WHEN e.event = 'signup'               THEN e.created_at END) AS t_signup,
-    MIN(CASE WHEN e.event = 'onboarding_complete'  THEN e.created_at END) AS t_onboard,
-    MIN(CASE WHEN e.event = 'first_value_action'   THEN e.created_at END) AS t_activate,
-    MIN(CASE WHEN e.event = 'purchase'             THEN e.created_at END) AS t_purchase
-  FROM events e
-  JOIN (                                               -- channel lives on first session
-    SELECT DISTINCT ON (user_id) user_id, channel
-    FROM sessions
-    ORDER BY user_id, started_at
-  ) s ON s.user_id = e.user_id  -- Postgres/DuckDB; elsewhere use a ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY started_at) = 1 subquery
-  WHERE e.created_at >= CURRENT_DATE - INTERVAL '90 days'
-  GROUP BY s.user_id, s.channel
-),
-funnel AS (
-  SELECT
-    user_id,
-    channel,
-    t_signup IS NOT NULL                                                   AS signed_up,
-    -- each step must occur AFTER the prior step and WITHIN 7 days of signup:
-    (t_onboard  >= t_signup   AND t_onboard  <= t_signup + INTERVAL '7 days') AS onboarded,
-    (t_activate >= t_onboard  AND t_activate <= t_signup + INTERVAL '7 days') AS activated,
-    (t_purchase >= t_activate AND t_purchase <= t_signup + INTERVAL '7 days') AS converted
-  FROM stages
-  WHERE t_signup IS NOT NULL
+WITH signups AS (
+  SELECT user_id, MIN(created_at) AS t_signup
+  FROM events WHERE event = 'signup'
+  GROUP BY user_id
+), funnel AS (
+  SELECT s.user_id, channel.channel,
+         onboard.ts IS NOT NULL AS onboarded,
+         activation.ts IS NOT NULL AS activated,
+         purchase.ts IS NOT NULL AS converted
+  FROM signups s
+  LEFT JOIN LATERAL (
+    SELECT channel FROM sessions WHERE user_id = s.user_id
+    ORDER BY started_at, channel LIMIT 1
+  ) channel ON TRUE
+  CROSS JOIN LATERAL (
+    SELECT MIN(created_at) AS ts FROM events WHERE user_id = s.user_id AND event = 'onboarding_complete'
+    AND created_at BETWEEN s.t_signup AND s.t_signup + INTERVAL '7 days'
+  ) onboard
+  CROSS JOIN LATERAL (
+    SELECT MIN(created_at) AS ts FROM events WHERE user_id = s.user_id AND event = 'first_value_action'
+    AND created_at BETWEEN onboard.ts AND s.t_signup + INTERVAL '7 days'
+  ) activation
+  CROSS JOIN LATERAL (
+    SELECT MIN(created_at) AS ts FROM events WHERE user_id = s.user_id AND event = 'purchase'
+    AND created_at BETWEEN activation.ts AND s.t_signup + INTERVAL '7 days'
+  ) purchase
+  WHERE s.t_signup BETWEEN CURRENT_TIMESTAMP - INTERVAL '90 days' AND CURRENT_TIMESTAMP - INTERVAL '7 days'
 )
 SELECT
   channel,
@@ -128,7 +127,7 @@ GROUP BY channel
 ORDER BY signups DESC;
 ```
 
-Notes: `FILTER (WHERE …)` is standard SQL (Postgres, BigQuery, Snowflake, DuckDB); on engines without it use `SUM(CASE WHEN … THEN 1 ELSE 0 END)`. The cumulative `onboarded AND activated AND converted` guards enforce that a later stage only counts if all prior stages happened — this is what makes drop-off percentages trustworthy. For multi-path products, replace the fixed event list with a sessionized event sequence and `LAG()` to detect the *first* time the ordered pattern completes.
+This example uses PostgreSQL syntax. For conditional counts, BigQuery uses `COUNTIF` and Snowflake uses `COUNT_IF`. The cumulative `onboarded AND activated AND converted` guards enforce that a later stage only counts if all prior stages happened — this is what makes drop-off percentages trustworthy. For multi-path products, replace the fixed event list with a sessionized event sequence and `LAG()` to detect the *first* time the ordered pattern completes.
 
 **Cohort retention (week index + retention %).** The naive version returns raw counts for a few cherry-picked weeks and omits week 0, so you can't read it as a triangle. Compute a **week index** (`activity_week - cohort_week`), include **week 0** (the cohort baseline = 100%), divide by cohort size to get **retention %**, and filter out tiny cohorts that produce noisy percentages. Truncate timestamps in a fixed timezone so users don't drift across week boundaries.
 

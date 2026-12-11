@@ -53,7 +53,7 @@ selector1._domainkey.yourdomain.com → CNAME → provided-by-esp.dkim.example.c
 selector1._domainkey.yourdomain.com  TXT  "v=DKIM1; k=rsa; p=MIGfMA0GCS..."
 
 ; Key points:
-; - 2048-bit keys minimum
+; - 2048-bit keys recommended when supported (Gmail minimum: 1024 bits)
 ; - Rotate keys annually
 ; - Each ESP needs its own DKIM selector
 ```
@@ -80,9 +80,9 @@ _dmarc.yourdomain.com  TXT  "v=DMARC1; p=reject; rua=mailto:dmarc@yourdomain.com
 
 ### 2026 Bulk-Sender Compliance (Google / Yahoo / Microsoft / Apple)
 
-Google and Yahoo's bulk-sender rules took effect Feb 2024 and enforcement has only tightened since (Microsoft/Outlook.com began phasing in equivalent requirements for high-volume senders in 2025). **"Bulk sender" = roughly 5,000+ messages/day to a given provider's domains**, but treat these as table-stakes hygiene for ANY commercial sending — failing them lands you in spam regardless of volume.
+[Gmail](https://support.google.com/a/answer/14229414) counts mail from the same primary domain to personal Gmail accounts in a 24-hour period, with bulk status at about 5,000 messages. [Yahoo](https://senders.yahooinc.com/faqs/) assesses sending volume and does not publish a numerical threshold. [Outlook.com](https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730) requires SPF, DKIM and DMARC for domains sending more than 5,000 messages per day and rejects mail that fails its authentication requirements. Microsoft recommends a visible, functional unsubscribe link.
 
-**Mandatory for bulk senders (all of these, not pick-one):**
+**Gmail and Yahoo bulk marketing or subscription mail**
 
 | Requirement | What it means in practice |
 |---|---|

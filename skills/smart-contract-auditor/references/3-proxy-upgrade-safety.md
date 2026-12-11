@@ -36,9 +36,8 @@ contract VaultV1 is Initializable, UUPSUpgradeable, OwnableUpgradeable {
     /// @custom:oz-upgrades-unsafe-allow constructor
     constructor() { _disableInitializers(); }
 
-    function initialize(uint256 _fee) external initializer {
-        __Ownable_init(msg.sender);
-        __UUPSUpgradeable_init();
+    function initialize(address initialOwner, uint256 _fee) external initializer {
+        __Ownable_init(initialOwner);
         fee = _fee;
     }
 
@@ -68,7 +67,7 @@ Audit: gap size must shrink by exactly the number of slots newly added fields co
 struct VaultStorage { uint256 fee; mapping(address => uint256) balances; }
 
 // slot = keccak256(abi.encode(uint256(keccak256("myapp.storage.Vault")) - 1)) & ~bytes32(uint256(0xff))
-bytes32 private constant VAULT_STORAGE = 0x...; // precomputed
+bytes32 private constant VAULT_STORAGE = 0x590a9a5de9ed35bc0349b8615141727573f4e89701ca33d602fbe9de39aaa900;
 function _vault() private pure returns (VaultStorage storage $) {
     assembly { $.slot := VAULT_STORAGE }
 }

@@ -219,7 +219,14 @@ less "$installer_3"  # Review before execution; verify the release checksum/sign
 sh "$installer_3"
 # file: pattern keeps the auth key out of the process list (see Tailscale section)
 rm -f "$installer_3"
-[[ -n "${TAILSCALE_AUTH_KEY:-}" ]] && { printf '%s' "$TAILSCALE_AUTH_KEY" > /tmp/ts && chmod 600 /tmp/ts && tailscale up --auth-key="file:/tmp/ts" --hostname="$NODE_ID"; rm -f /tmp/ts; }
+if [[ -n "${TAILSCALE_AUTH_KEY:-}" ]]; then
+  (
+    key_file=$(mktemp) || exit 1
+    trap 'rm -f "$key_file"' EXIT
+    printf '%s' "$TAILSCALE_AUTH_KEY" > "$key_file" || exit 1
+    tailscale up --auth-key="file:$key_file" --hostname="$NODE_ID"
+  ) || exit 1
+fi
 installer_4="$(mktemp)"
 curl -fsSL https://openclaw.ai/install.sh -o "$installer_4"
 less "$installer_4"  # Review before execution; verify the release checksum/signature when published.

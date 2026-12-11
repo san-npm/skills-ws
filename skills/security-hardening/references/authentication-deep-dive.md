@@ -15,8 +15,8 @@
 | Recommended | Legacy systems | New projects |
 | Memory-hard | No | Yes (resistant to GPU/ASIC attacks) |
 | Configurable | Cost factor only | Memory, time, parallelism |
-| OWASP recommendation | Acceptable | Preferred |
-| Max password length | 72 bytes | Unlimited |
+| OWASP recommendation | Legacy fallback | Preferred |
+| Input handling | Check the 72-byte limit, including multi-byte encodings | Set a documented application input limit |
 
 ```javascript
 // Argon2id — recommended for new projects
@@ -29,9 +29,9 @@ const hash = await argon2.hash(password, {
   parallelism: 4,     // 4 threads
 });
 
-// bcrypt — still acceptable
+// Legacy bcrypt example (in a separate migration path)
 import bcrypt from 'bcrypt';
-const hash = await bcrypt.hash(password, 12); // cost factor 12
+const legacyHash = await bcrypt.hash(password, 12); // cost factor 12
 ```
 
 ### JWT Pitfalls

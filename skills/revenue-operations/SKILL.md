@@ -141,7 +141,7 @@ Track both **accuracy** (|forecast − actual| / actual) and **bias** (signed, t
 
 **Monthly revenue review (60 min):**
 - Funnel conversion rates vs targets
-- Pipeline coverage (3x target = healthy)
+- Pipeline coverage relative to segment win rate and time remaining in the period
 - Win rate trends by segment, source, rep
 - Churn and expansion ARR
 - Forecast vs actual analysis
@@ -263,7 +263,7 @@ Handoff format: Internal doc + joint call (AE + CS + customer)
 
 ### 7. RevOps Metrics Dashboard
 
-| Metric | Cadence | Target |
+| Metric | Cadence | Illustrative planning assumption |
 |--------|---------|--------|
 | Pipeline coverage ratio | Weekly | 3-4x quarterly target |
 | Win rate | Monthly | 20-30% |
@@ -278,7 +278,7 @@ Handoff format: Internal doc + joint call (AE + CS + customer)
 
 | Metric | Formula | Watch-outs |
 |--------|---------|-----------|
-| Pipeline coverage | `open weighted-or-raw pipeline closing this period / quota for the period` | State whether it's raw or weighted; 3–4× is a rough target only if win rate ≈ 25–33%. Coverage you can't *create in time* is fiction. |
+| Pipeline coverage | `open weighted-or-raw pipeline closing this period / quota for the period` | For unweighted pipeline, a 25–33% value-weighted win rate implies roughly 3–4× coverage. Compare expected revenue from probability-weighted pipeline directly with the remaining quota. Coverage you can't *create in time* is fiction. |
 | Stage conversion | `# reaching stage N+1 / # entering stage N` (cohort-based) | Cohort by *entry period*, not a point-in-time snapshot, or open deals distort it. Segment by ACV/source. |
 | Win rate | `closed-won / (closed-won + closed-lost)` | Decide if "no decision/disqualified" counts as a loss — it changes the number a lot. |
 | Sales-cycle length | `median(close_date − opportunity_created_at)` for closed-won | Use **median**, not mean (a few mega-deals skew the mean); segment by ACV. |

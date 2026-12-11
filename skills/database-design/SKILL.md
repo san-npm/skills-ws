@@ -5,7 +5,7 @@ description: "Relational schema design and data modeling — normalization, deno
 
 # Database Design
 
-Design-time decisions for relational schemas: how to model data, where to denormalize, which index to reach for, and how to evolve a live schema without downtime. Examples target PostgreSQL 18 (the current stable major branch as of Jun 2026; PG 19 is in beta, ~Sep 2026 — verify at postgresql.org/support/versioning). The migration/locking semantics below hold for PG 12+.
+Design-time decisions for relational schemas: how to model data, where to denormalize, which index to reach for, and how to evolve a live schema without downtime. Examples target PostgreSQL 18. Check the [PostgreSQL support table](https://www.postgresql.org/support/versioning/) and test migrations on the deployed major version. The migration/locking semantics below hold for PG 12+.
 
 > For the *operational* deep dives — `EXPLAIN ANALYZE` internals, partitioning automation, pgvector, PgBouncer tuning, replication, backup/PITR runbooks, config tuning — see the sibling skill `postgres-mastery`. This skill covers the modeling and migration design that comes *before* those.
 
@@ -165,8 +165,8 @@ const users2 = await prisma.user.findMany({
 ```
 
 ```typescript
-// Drizzle (drizzle-orm 0.45.x stable as of Jun 2026; a 1.0 beta is in flight, so pin your
-// version and check the relational-query API in the v1 migration notes). Two idioms — pick by shape:
+// The nested query below uses the v0 relational API. Check the installed major and
+// relationship definitions before choosing a relational query or an explicit SQL join.
 
 // (a) Relational query API — batches like Prisma's default, returns a nested object graph:
 const usersWithPosts = await db.query.users.findMany({

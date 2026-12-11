@@ -9,7 +9,7 @@
 
 ### package.json
 
-> Version ranges below are the **mid-2026 tested set** (see the matrix at the top). Run `npm outdated` and check each package's releases page before pinning — Telegram's SDK and Bot API move quickly.
+> Version ranges below are the example dependency ranges (see the matrix at the top). Run `npm outdated` and check each package's releases page before pinning — Telegram's SDK and Bot API move quickly.
 
 ```json
 {

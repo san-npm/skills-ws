@@ -12,7 +12,6 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  id-token: write
   contents: read
 
 jobs:
@@ -20,11 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
-        # Use a current LTS. Node 24 is Active LTS (through Oct 2026); Node 22
-        # moved to Maintenance LTS in Oct 2025 (security fixes to Apr 2027);
-        # Node 20 is end of life (Apr 2026), do not use. Match this to the
-        # runtime in your Dockerfile.
+      - uses: actions/setup-node@v7
+        # Match the supported Node LTS used by the application's Dockerfile.
         with: { node-version: 24, cache: npm }
       - run: npm ci && npm test && npm run lint && npm run typecheck
 
@@ -32,6 +28,9 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     environment: production
+    permissions:
+      id-token: write
+      contents: read
     steps:
       - uses: actions/checkout@v7
 

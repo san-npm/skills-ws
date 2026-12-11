@@ -1,3 +1,5 @@
+These wire and SDK examples target the 2025-11-25 protocol. For stateless requests and capability discovery, use the [2026-07-28 specification](https://modelcontextprotocol.io/specification/2026-07-28/changelog).
+
 ## Contents
 
 - 12. Testing with Claude Desktop & Claude Code
@@ -50,7 +52,7 @@
 
 ### Testing Checklist
 
-`protocolVersion` is a dated string negotiated at `initialize`. Use a **current** value — as of Jun 2026 the spec revision is **`2025-11-25`** (prior: `2025-06-18`, `2025-03-26`); the server echoes the highest it supports. The old `2024-11-05` is the pre-Streamable-HTTP value — don't hardcode it for new servers. Verify the latest at https://modelcontextprotocol.io/specification.
+These CLI checks exercise the legacy 2025-11-25 handshake against an SDK that supports that revision. Run the current-protocol discovery check separately when testing a dual-version server.
 
 ```bash
 # 1. Test the stdio server directly (one-shot initialize)
@@ -89,7 +91,7 @@ done
 # Should see 429 after the free-tier per-minute limit (default 10)
 
 # 4. Test with an API key (pro tier — should NOT 429 at the free-tier limit)
-curl -s http://localhost:3100/mcp -H "X-API-Key: your-test-key" \
+curl -s http://localhost:3100/mcp -H "X-API-Key: ${MCP_TEST_API_KEY:?set a local test key}" \
   -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"t","version":"1"}}}'
 

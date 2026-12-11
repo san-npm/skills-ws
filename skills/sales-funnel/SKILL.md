@@ -160,7 +160,7 @@ Each blueprint lists the **stages (as events)**, the **key step metric to watch*
 If you can't measure a step, you can't optimize it. Define events once, fire them consistently across web/product, and map them to CRM lifecycle stages (§7). **All of the below is subject to consent (§10).**
 
 ### 6.1 GA4 (recommended events)
-GA4 is the standard since Universal Analytics was sunset (UA stopped processing data on 1 Jul 2023; standard properties' historical data was removed thereafter). Use GA4's recommended event names for ecommerce so reports work out of the box.
+Use the recommended GA4 events and their documented parameters so ecommerce and lead events populate the intended reports. [GA4 recommended events](https://support.google.com/analytics/answer/9267735)
 
 ```js
 // Fire these only after Consent Mode/CMP grants analytics_storage (see §10.1);
@@ -179,10 +179,10 @@ gtag('event', 'purchase',      { transaction_id: 'T123', currency: 'USD', value:
                                  tax: 4.0, shipping: 5.0, items: [/* ... */] });
 
 // Lead gen
-gtag('event', 'generate_lead', { lead_source: 'gated_report', value: 0 });
+gtag('event', 'generate_lead', { lead_source: 'gated_report' });
 ```
 
-**Server-side caveat**: GA4's recommended path for resilient measurement is the **Measurement Protocol via server-side tagging** (a server-side GTM container, e.g. on Cloud Run). It survives ad-blockers and ITP/Safari cookie capping better than client-side gtag — **but it is not a consent bypass**. Server-side hits still require a lawful basis/consent for the user, and you must still honor Consent Mode signals server-side. Send a stable `client_id`/`user_id` and never PII in event params. As of Jun 2026, verify event names and Consent Mode behavior at https://developers.google.com/analytics and https://support.google.com/analytics.
+**Server-side events.** GA4 Measurement Protocol supplements event collection from a tag or Firebase SDK. It can send an eligible server event directly to GA4. A server-side GTM container is a separate deployment choice. Respect consent and data minimization, use the matching client or app instance identifier, and exclude directly identifying data from event parameters. [Measurement Protocol](https://developers.google.com/analytics/devguides/collection/protocol/ga4) and [server-side tagging](https://developers.google.com/tag-platform/tag-manager/server-side/intro)
 
 ### 6.2 Segment / RudderStack (warehouse-first CDP)
 Use the standard spec so every downstream tool agrees. Gate `track`/`identify` on consent category = analytics/marketing.

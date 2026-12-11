@@ -49,9 +49,9 @@
          pattern attribute (see "Password UX" below for the rationale). -->
     <input type="password"
            name="password"
-           placeholder="Create Password (12+ characters)"
+           placeholder="Create Password (15+ characters)"
            autocomplete="new-password"
-           minlength="12"
+           minlength="15"
            required>
 
     <!-- OPTIONAL, clearly labeled, never blocks submit. Collect a single
@@ -172,9 +172,9 @@
       <div class="password-field">
         <input type="password"
                name="password"
-               placeholder="Choose a strong password (12+ characters)"
+               placeholder="Choose a strong password (15+ characters)"
                autocomplete="new-password"
-               minlength="12"
+               minlength="15"
                required>
         <button type="button" class="toggle-password"
                 aria-label="Show password"

@@ -33,16 +33,20 @@ activity AS (
 SELECT
   c.cohort,
   COUNT(DISTINCT c.user_id) AS cohort_size,
-  ROUND(100.0 * COUNT(DISTINCT CASE WHEN a.active_week = c.cohort + INTERVAL '1 week' THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) AS w1_pct,
-  ROUND(100.0 * COUNT(DISTINCT CASE WHEN a.active_week = c.cohort + INTERVAL '2 weeks' THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) AS w2_pct,
-  ROUND(100.0 * COUNT(DISTINCT CASE WHEN a.active_week = c.cohort + INTERVAL '4 weeks' THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) AS w4_pct,
-  ROUND(100.0 * COUNT(DISTINCT CASE WHEN a.active_week = c.cohort + INTERVAL '8 weeks' THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) AS w8_pct
+  CASE WHEN c.cohort + INTERVAL '2 weeks' <= CURRENT_DATE
+       THEN ROUND(100.0 * COUNT(DISTINCT CASE WHEN a.active_week = c.cohort + INTERVAL '1 week' THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) END AS w1_pct,
+  CASE WHEN c.cohort + INTERVAL '3 weeks' <= CURRENT_DATE
+       THEN ROUND(100.0 * COUNT(DISTINCT CASE WHEN a.active_week = c.cohort + INTERVAL '2 weeks' THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) END AS w2_pct,
+  CASE WHEN c.cohort + INTERVAL '5 weeks' <= CURRENT_DATE
+       THEN ROUND(100.0 * COUNT(DISTINCT CASE WHEN a.active_week = c.cohort + INTERVAL '4 weeks' THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) END AS w4_pct,
+  CASE WHEN c.cohort + INTERVAL '9 weeks' <= CURRENT_DATE
+       THEN ROUND(100.0 * COUNT(DISTINCT CASE WHEN a.active_week = c.cohort + INTERVAL '8 weeks' THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) END AS w8_pct
 FROM cohorts c
 LEFT JOIN activity a ON c.user_id = a.user_id
 GROUP BY c.cohort ORDER BY c.cohort;
 ```
 
-Caution: cohorts younger than N weeks show 0% for wN_pct (right-censoring). NULL those cells or filter immature cohorts before reading the table.
+An unfinished observation week yields NULL. A completed week with no returning users yields zero.
 
 **SQL — rolling retention (active in week N OR later), more forgiving:**
 ```sql
@@ -57,29 +61,18 @@ activity AS (
 SELECT
   c.cohort,
   COUNT(DISTINCT c.user_id) AS cohort_size,
-  ROUND(100.0 * COUNT(DISTINCT CASE WHEN a.active_week >= c.cohort + INTERVAL '4 weeks' THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) AS rolling_w4_pct,
-  ROUND(100.0 * COUNT(DISTINCT CASE WHEN a.active_week >= c.cohort + INTERVAL '8 weeks' THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) AS rolling_w8_pct
+  CASE WHEN c.cohort + INTERVAL '5 weeks' <= CURRENT_DATE
+       THEN ROUND(100.0 * COUNT(DISTINCT CASE WHEN a.active_week >= c.cohort + INTERVAL '4 weeks' THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) END AS rolling_w4_pct,
+  CASE WHEN c.cohort + INTERVAL '9 weeks' <= CURRENT_DATE
+       THEN ROUND(100.0 * COUNT(DISTINCT CASE WHEN a.active_week >= c.cohort + INTERVAL '8 weeks' THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) END AS rolling_w8_pct
 FROM cohorts c
 LEFT JOIN activity a ON c.user_id = a.user_id
 GROUP BY c.cohort ORDER BY c.cohort;
 ```
 
-Caution: cohorts younger than N weeks show 0% for rolling_wN_pct (right-censoring). NULL those cells or filter immature cohorts before reading the table.
+Read rolling retention as of the query date. Older cohorts have had more time to return.
 
-**Retention benchmarks — segment before you compare.** There is no single "good" curve; the right target depends on your motion, ACV, and natural usage cadence. The ranges below are directional rules of thumb (as of mid-2026, no single authoritative source — calibrate against your own historical cohorts before setting goals):
-
-| Motion / segment | W1 (return) | M1 | M3 | M12 | Notes |
-|------------------|-------------|-----|-----|-----|-------|
-| **PLG / self-serve** | 30–45% | 20–30% | 12–20% | 8–15% | Free signups inflate denominators; segment activated vs not |
-| **SMB B2B (annual)** | 50–65% | 40–55% | 30–45% | logo ~70–85%/yr | Seat-based; watch contract cycles, not weekly logins |
-| **Enterprise B2B** | n/a (low DAU) | n/a | usage-based health | logo >90%/yr | Login frequency is a weak signal; track deployment/value milestones |
-| **Usage-based pricing** | track $ consumed | — | — | NRR-driven | A quiet but spending account is healthy; weight usage \$ over logins |
-| **Consumer subscription** | 45–60% | 25–40% | 15–25% | 10–20% | High early churn is normal; "smile curve" resurrection matters |
-| **Prosumer / vertical SaaS** | varies by cadence | — | — | — | Match the window to expected usage (weekly tool ≠ daily tool) |
-
-**If W1 return retention is below your segment band:** Activation problem: fix onboarding / time-to-first-value (§3).
-**If early retention is fine but M3 drops:** Value-delivery problem — users aren't finding ongoing value or the use case was one-off.
-**Always read the cohort *curve shape*, not one number:** a flattening tail (the curve asymptotes above zero) signals a sticky core; a curve trending to zero signals no durable value regardless of how high W1 starts.
+Compare completed cohorts within the same acquisition channel, contract type and usage cadence. Report the numerator, denominator and observation window. For a decline, check instrumentation, changes in customer mix and seasonal timing before attributing it to onboarding or product value.
 
 ### 2. Customer Health Score
 

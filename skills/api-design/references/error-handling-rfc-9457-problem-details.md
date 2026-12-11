@@ -88,12 +88,12 @@ function errorHandler(err: Error, req: Request, res: Response, _next: NextFuncti
   const requestId = req.headers['x-request-id'] as string;
 
   if (err instanceof AppError) {
-    return res.status(err.statusCode).json({
+    return res.status(err.statusCode).type('application/problem+json').json({
       type: `https://api.example.com/errors/${err.code.toLowerCase()}`,
       title: err.code.replace(/_/g, ' ').toLowerCase(),
       status: err.statusCode,
       detail: err.message,
-      instance: req.originalUrl,
+      instance: req.path,
       code: err.code,
       errors: err.errors,
       traceId: requestId,
@@ -103,12 +103,12 @@ function errorHandler(err: Error, req: Request, res: Response, _next: NextFuncti
   // Unexpected errors — log full details, return generic message
   req.log?.error({ err }, 'Unhandled error');
 
-  res.status(500).json({
+  res.status(500).type('application/problem+json').json({
     type: 'https://api.example.com/errors/internal',
     title: 'Internal Server Error',
     status: 500,
     detail: 'An unexpected error occurred',
-    instance: req.originalUrl,
+    instance: req.path,
     code: 'INTERNAL_ERROR',
     traceId: requestId,
   });

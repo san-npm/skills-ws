@@ -162,7 +162,7 @@ Would love your feedback. I'm here all day answering questions! 🙏
 - Reviews heavily influence future buyers — aim for 4.5+ average
 - Respond to every review, especially negative ones, within 24 hours
 - For negative reviews: apologize, offer direct support, update when resolved
-- Happy customers: ask them to leave a review in your follow-up email
+- After a completed transaction, use the same neutral invitation for all eligible customers.
 - Taco average affects your placement on AppSumo's featured page
 
 ### Post-Deal Customer Retention
@@ -198,7 +198,7 @@ Would love your feedback. I'm here all day answering questions! 🙏
 
 ### Optimizing for 2026 Buyer Intent & AI-Answer Visibility
 
-Review sites are now both a buyer-intent funnel and a training/citation source for AI buyer assistants (G2's own AI, plus ChatGPT/Perplexity/Gemini that cite G2/Capterra/TrustRadius). Optimize for being *quoted*, not just listed:
+Use review profiles to help a buyer compare products. Record any AI citations actually observed, together with the date, question and source URL.
 
 - **Review recency & velocity**: most platforms weight recent reviews heavily, and AI summaries pull from the latest ones. A steady trickle (5-10/month) beats a one-time burst that goes stale. Keep at least a few reviews from the last 90 days at all times.
 - **Specific, structured reviews**: coach reviewers to name the use case, the alternative they switched from, a quantified result, and one honest drawback. These get surfaced in generated pros/cons summaries and "what users say" snippets. Vague "great product!" reviews are filtered out of summaries.
@@ -231,15 +231,15 @@ for an honest review, regardless of rating."]
 > Do not route this only to fans, and do not promise more for a higher score — that's review gating and is against platform + FTC rules.
 
 **Rules (review solicitation — legal/ethical guardrails):**
-- Reach out broadly to real users; do NOT screen so that only happy customers can review (review gating). It's fine to time outreach to engaged users (active in-app, support CSAT 4+), but the ask must be open to honest feedback of any rating. Gating to suppress negatives violates platform policy and FTC guidance
+- Invite a cohort selected by a neutral event such as completing a purchase or using the product. Keep the invitation independent of satisfaction scores, expected sentiment and support outcomes. Follow the destination’s policy. [FTC endorsement guidance](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)
 - Never condition an incentive on a positive (or 5-star) review, and never offer more for a higher rating. Incentivize the act of leaving an *honest* review only
-- Prefer platform-run incentive programs over DIY gift cards. G2's own incentivized-review program (G2-managed gift cards) is the safe path: G2 controls the reward, moderates the review, and labels it as incentivized. Incentive eligibility, amount, payout method, and geography are set and can change by G2 — don't hardcode a "$25 max" rule; confirm current terms in your G2 vendor dashboard. Capterra/Gartner Digital Markets runs its own visa-gift-card incentive program with similar moderation; TrustRadius likewise manages incentives
+- Check the platform’s current incentive policy before offering a reward. Where an incentive is permitted, document eligibility, keep the amount independent of sentiment, and use the platform’s disclosure workflow.
 - Disclose any incentive. If you run your own thank-you (swag, charity donation), reviewers should state they were incentivized, and you must still accept negative reviews. This is an FTC endorsement-disclosure requirement, not just a platform rule
 - Don't post reviews from employees, family, or yourself, and don't bulk-ask the same week (moderation flags spikes). Space requests out
 - Target: ~10 reviews/month until you hit 50+, then ~5/month for freshness (recency is itself a ranking and trust signal)
 
 **Review generation funnel:**
-1. Identify happy customers (NPS 8+, CSAT 4+, active users)
+1. Identify eligible users who reached a specified product-use milestone.
 2. Personal email from their account manager (not marketing blast)
 3. Follow up once after 5 days if no review
 4. Thank them personally when review appears
@@ -264,23 +264,12 @@ for an honest review, regardless of rating."]
 
 ### Directory List
 
-> **All numbers below are unverified as of Jun 2026 and drift constantly.** Domain Rating (DR/DA) moves, listing fees change, and link treatment (dofollow vs nofollow/ugc/redirect) is frequently changed by the platform. Treat this as a *starting shortlist*, not a fact sheet — run the verification workflow below before submitting, and re-check anything load-bearing to your SEO plan with a live SEO tool (Ahrefs/Moz) and your own eyes on the rendered profile.
+**Select directories by audience and eligibility.** For each candidate, record its submission requirements, a dated quote if payment is involved, the destination of the published link and the referral or qualified-lead metric you will use.
 
-**High-priority shortlist (verify each before submitting):**
-
-| Directory | Authority (≈, verify) | Cost (verify) | Notes |
-|-----------|-----------|------|-------|
-| Product Hunt | very high | Free | Huge launch-day traffic; profile links are often `rel="nofollow"`/`ugc` — value is referral + brand, not raw link juice |
-| AlternativeTo | high | Free | Strong for "alternative to X" intent |
-| G2 | very high | Free (paid tiers exist) | Buyer-intent + AI-citation value (see §3) |
-| Capterra / GetApp | very high | Free (PPC options) | Gartner Digital Markets network |
-| SaaSHub | medium | Free | |
-| BetaList | medium | Free or paid skip-the-line | Pre/early-launch audience |
-| IndieHackers | high | Free | Community post, not a passive listing |
-| Hacker News (Show HN) | very high | Free | Links typically `nofollow`; value is the audience, not SEO |
-| dev.to | high | Free | Article links commonly `nofollow`; value is reach |
-
-**Medium-priority (verify each):** ToolFinder, SaaSWorthy, Crozdesk, SourceForge, Slant, StackShare, There's An AI For That, Futurepedia. Costs and link treatment vary and several offer paid "featured" placement — confirm before paying.
+- Product launches: check the [Product Hunt launch guide](https://help.producthunt.com/en/collections/19793093-launch-guide).
+- Hands-on developer demos: check [Show HN eligibility](https://news.ycombinator.com/showhn.html) and make the project available for people to try.
+- Comparison and review sites: check whether the product fits a real category on G2, Capterra or AlternativeTo and what a buyer learns from the listing.
+- Niche directories: inspect recent entries and identify who actually uses the directory before spending on placement.
 
 **Niche directories (submit based on your category):**
 - AI tools: There's An AI For That, Futurepedia, AI Tool Directory

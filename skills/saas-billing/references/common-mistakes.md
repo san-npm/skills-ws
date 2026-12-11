@@ -47,7 +47,7 @@ case 'checkout.session.completed':
   await createAccount(data);  // Duplicate event = duplicate account!
 ```
 
-**Right:** Check `processed_events` table before acting. Use `INSERT ... ON CONFLICT DO NOTHING` or similar.
+**Right:** Insert a durable inbox job with a unique Stripe event ID. Commit its completion marker with the worker’s local billing changes and outbox records.
 
 ### 4. Storing API Keys in Plaintext
 

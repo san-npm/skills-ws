@@ -1,4 +1,4 @@
 interface:
   display_name: "Influencer Marketing"
-  short_description: "Influencer/creator marketing playbook: tier strategy, a 2026 bud"
+  short_description: "Evaluate creators, structure campaigns and measure results"
   default_prompt: "Use $influencer-marketing to help with this request."

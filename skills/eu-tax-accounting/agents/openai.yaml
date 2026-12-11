@@ -1,4 +1,4 @@
 interface:
   display_name: "Eu Tax Accounting"
-  short_description: "EU corporate tax, VAT/OSS/IOSS, payroll, filing deadlines, e-inv"
+  short_description: "Navigate EU VAT, payroll and cross-border tax requirements"
   default_prompt: "Use $eu-tax-accounting to help with this request."

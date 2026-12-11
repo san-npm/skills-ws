@@ -45,7 +45,6 @@ const howToSchema = {
   name: "How to install agent skills with skills-ws",
   description:
     "Install SKILL.md agent skills for AI coding assistants — Claude Code, OpenClaw, Cursor, Codex, and GitHub Copilot — using the skills-ws CLI.",
-  totalTime: "PT1M",
   supply: [{ "@type": "HowToSupply", name: "Node.js 18 or later" }],
   tool: [
     { "@type": "HowToTool", name: "npm or npx" },
@@ -137,7 +136,7 @@ export default function DocsPage() {
           </li>
           <li className="flex items-start gap-2">
             <span className="w-1 h-1 rounded-full bg-accent mt-2.5 shrink-0" />
-            <span><strong className="text-text-main">scripts/</strong> — deterministic executable code. Reads credentials from env vars only.</span>
+            <span><strong className="text-text-main">scripts/</strong> — optional programs with skill-specific prerequisites.</span>
           </li>
         </ul>
       </section>
@@ -150,7 +149,7 @@ export default function DocsPage() {
         <div className="space-y-3">
           <div className="bg-bg border border-border rounded-lg px-5 py-3 font-mono text-[13px]">
             <span className="text-accent select-none">$ </span>
-            <span className="text-text-main">npx skills-ws</span>
+            <span className="text-text-main">npx skills-ws install all</span>
           </div>
           <div className="bg-bg border border-border rounded-lg px-5 py-3 font-mono text-[13px]">
             <span className="text-accent select-none">$ </span>
@@ -161,32 +160,10 @@ export default function DocsPage() {
 
       <section className="mb-10">
         <h2 className="text-lg font-semibold text-text-main font-sans mb-3">Security model</h2>
-        <ul className="space-y-2 text-[14px] text-text-dim font-sans">
-          <li className="flex items-start gap-2">
-            <span className="w-1 h-1 rounded-full bg-green-500 mt-2.5 shrink-0" />
-            <span>Every skill is built in-house by Commit Media — no third-party code</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="w-1 h-1 rounded-full bg-green-500 mt-2.5 shrink-0" />
-            <span>Skill files are security-scanned before each release: hidden-Unicode injection, secrets, and dangerous-pattern checks</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="w-1 h-1 rounded-full bg-green-500 mt-2.5 shrink-0" />
-            <span>No external runtime dependencies</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="w-1 h-1 rounded-full bg-green-500 mt-2.5 shrink-0" />
-            <span>Scripts read credentials from environment variables only — no hardcoded secrets</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="w-1 h-1 rounded-full bg-green-500 mt-2.5 shrink-0" />
-            <span>No eval(), exec(), or child_process patterns in any script</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="w-1 h-1 rounded-full bg-green-500 mt-2.5 shrink-0" />
-            <span>Source code available on <a href="https://github.com/san-npm/skills-ws" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">GitHub</a></span>
-          </li>
-        </ul>
+        <p className="text-[14px] text-text-dim font-sans leading-relaxed">
+          The npm installer uses Node.js built-ins to copy skill files. Review instructions and optional scripts before running them.
+          See the <a href="https://github.com/san-npm/skills-ws/blob/main/SECURITY.md" className="text-accent hover:underline">security policy</a> for scope and reporting.
+        </p>
       </section>
       <JsonLd schema={breadcrumbSchema} />
       <JsonLd schema={howToSchema} />

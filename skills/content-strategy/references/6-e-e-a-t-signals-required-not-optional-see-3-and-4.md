@@ -8,7 +8,6 @@
 - First-hand experience shown how: <screenshots, original test, dataset, "we ran...">
 - Sources cited (primary, dated): <links>
 - Last-reviewed date + reviewer:
-```
 
 ### How to build the entity/question list fast
 

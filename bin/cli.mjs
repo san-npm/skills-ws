@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
-import { readdir, readFile, copyFile, mkdir, stat } from "node:fs/promises";
+import { readdir, readFile, copyFile, lstat, mkdir, mkdtemp, rename, rm, stat } from "node:fs/promises";
 import { homedir } from "node:os";
-import { join, dirname } from "node:path";
+import { join, dirname, posix, win32, relative, resolve, sep } from "node:path";
 import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 
@@ -231,14 +231,57 @@ async function getSkills() {
   return skills.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+async function existingEntry(path) {
+  try {
+    return await lstat(path);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+}
+
+async function ensureTarget(target) {
+  const absolute = resolve(target);
+  const cwd = process.cwd();
+  const root = absolute === cwd || absolute.startsWith(cwd + sep) ? cwd : homedir();
+  let dir = root;
+  for (const part of relative(root, absolute).split(sep).filter(Boolean)) {
+    dir = join(dir, part);
+    const entry = await existingEntry(dir);
+    if (!entry) await mkdir(dir, { recursive: true });
+    else if (!entry.isDirectory()) throw new Error(`Expected a directory at ${dir}`);
+  }
+}
+
+// Plan the complete bundle before copying so existing file/directory conflicts leave it intact.
+async function planCopy(src, dest, files) {
+  const directory = await existingEntry(dest);
+  if (directory && !directory.isDirectory()) throw new Error(`Expected a directory at ${dest}`);
+  for (const entry of await readdir(src, { withFileTypes: true })) {
+    const source = join(src, entry.name);
+    const target = join(dest, entry.name);
+    if (entry.isDirectory()) await planCopy(source, target, files);
+    else {
+      const current = await existingEntry(target);
+      if (!entry.isFile() || (current && !current.isFile())) throw new Error(`Expected a regular file at ${target}`);
+      files.push({ source, target });
+    }
+  }
+}
+
 async function copyDir(src, dest) {
-  await mkdir(dest, { recursive: true });
-  const entries = await readdir(src, { withFileTypes: true });
-  for (const e of entries) {
-    const srcPath = join(src, e.name);
-    const destPath = join(dest, e.name);
-    if (e.isDirectory()) await copyDir(srcPath, destPath);
-    else await copyFile(srcPath, destPath);
+  const files = [];
+  await planCopy(src, dest, files);
+  // Replace the entry point after all its referenced resources are available.
+  files.sort((a, b) => Number(a.source === join(src, "SKILL.md")) - Number(b.source === join(src, "SKILL.md")));
+  const stage = await mkdtemp(join(dirname(dest), ".skills-ws-"));
+  try {
+    for (const [index, file] of files.entries()) await copyFile(file.source, join(stage, String(index)));
+    for (const [index, file] of files.entries()) {
+      await mkdir(dirname(file.target), { recursive: true });
+      await rename(join(stage, String(index)), file.target);
+    }
+  } finally {
+    await rm(stage, { recursive: true, force: true });
   }
 }
 
@@ -275,7 +318,6 @@ async function detectTarget() {
   // Copilot, and OpenClaw. Claude Code users will already have ~/.claude/skills.
   const fallback = join(homedir(), ".agents", "skills");
   process.stdout.write(`  ${DIM}no agent skills directory found, using cross-tool default${R}\n`);
-  await mkdir(fallback, { recursive: true });
   return fallback;
 }
 
@@ -315,6 +357,7 @@ async function installSkills(names, skills, customDir) {
   const target = customDir || await detectTarget();
   process.stdout.write(`\n  ${DIM}${target}${R}\n\n`);
 
+  await ensureTarget(target);
   let installed = 0;
   for (const name of names) {
     const skill = skills.find((s) => s.name === name);
@@ -347,10 +390,10 @@ async function main() {
   let customDir = null;
   const args = [];
   for (let i = 0; i < rawArgs.length; i++) {
-    if (rawArgs[i] === "--dir" && i + 1 < rawArgs.length) {
+    if (rawArgs[i] === "--dir") {
       const dir = rawArgs[i + 1];
       // Reject absolute paths and path traversal
-      if (dir.startsWith("/") || dir.includes("..")) {
+      if (!dir || dir.startsWith("--") || posix.isAbsolute(dir) || win32.isAbsolute(dir) || /^[a-z]:/i.test(dir) || dir.includes("..")) {
         process.stderr.write(`  ${YELLOW}Error:${R} --dir must be a relative path without '..' components.\n`);
         process.exit(1);
       }

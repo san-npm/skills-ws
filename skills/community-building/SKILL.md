@@ -10,7 +10,7 @@ description: "Playbook to build, grow, moderate, and measure online communities 
 | Platform | Best For | Pros | Cons (2026 reality) |
 |----------|----------|------|------|
 | Discord | Dev/gaming/crypto/creator communities | Free, real-time, rich (Onboarding, AutoMod, Forum/Media channels, threads, audio Stages) | Noisy, weak native search, public-by-default unless you gate; mod tooling needs setup |
-| Slack | B2B, professional/internal communities | Familiar, threaded, deep integrations, Canvases & Lists | **Free plan limits you to recent message history & file access (~90 days), not the old "10,000-message" cap** (as of Jun 2026; verify at slack.com/pricing); paid scales costly per active member |
+| Slack | B2B, professional and internal communities | Channels, threads and integrations | The free plan exposes 90 days of message and file history. Slack deletes data older than one year on that plan. [Slack free plan limits](https://slack.com/help/articles/27204752526611-Feature-limitations-on-the-free-version-of-Slack) |
 | Circle | Course/membership/paid communities | Clean UX, Spaces, native events, courses, paywall, mobile app | Paid SaaS, less real-time than Discord, you don't own the data layer |
 | GitHub Discussions | OSS projects | Free, lives next to the code, async, Q&A "answered" marking, categories | Dev-only audience; no real-time, no DMs, limited moderation/analytics |
 | Reddit (subreddit) | Public discovery & SEO | Indexed in Google + cited by LLMs, massive reach, anonymous low-friction posting | You don't own the audience or DMs; heavy mod load (spam/ban-evasion/brigading); API access is now rate-limited/paid for 3rd-party tools; Reddit's content policy + admin actions override your rules. See the `reddit-community-engagement` sibling skill for subreddit-specific playbooks. |
@@ -56,9 +56,9 @@ Start with fewer channels (5-6 max at launch). Empty channels signal a dead comm
 
 Unsolicited DMs are the fastest way to get your bot banned and your community reported. Rules:
 
-- **Consent first.** Only DM members who opted in (joined via your invite *and* didn't disable server DMs, or explicitly asked for updates). Never scrape members and cold-DM them — on Discord this triggers anti-spam flags and account bans; on Slack/Reddit it violates platform policy.
-- **One welcome DM, then stop.** A single bot welcome DM is acceptable; a drip of unsolicited DMs is spam. If they don't reply, do not follow up by DM — re-engage publicly instead.
-- **Honor platform rate limits.** Discord bots are rate-limited (HTTP 429 with `retry-after`; mass-DM patterns get flagged regardless of the per-route limit). Send welcomes on the `guildMemberAdd` event one-by-one with backoff; never blast all members. Slack/Reddit have their own message rate limits — respect `Retry-After`.
+- **Contact permission.** Send a bot DM after the member requests it or explicitly opts in to that type of message. Joining the server and leaving DMs enabled do not establish permission. [Discord Developer Policy](https://support-dev.discord.com/hc/en-us/articles/8563934450327-Discord-Developer-Policy)
+- Welcome new members in the designated server channel. Offer an opt-in button for private onboarding.
+- **Honor platform rate limits.** Discord bots are rate-limited (HTTP 429 with `retry-after`; mass-DM patterns get flagged regardless of the per-route limit). Rate-limit opt-in messages and honor the provider’s retry interval. Slack/Reddit have their own message rate limits — respect `Retry-After`.
 - **Always offer an opt-out.** Every automated DM ends with "Reply STOP / leave the server to stop these." Maintain a suppression list and honor it.
 - **Privacy.** Don't store DM contents beyond what you need; don't expose member IDs/emails; disclose any logging. See the Trust & Safety section for data-handling rules.
 

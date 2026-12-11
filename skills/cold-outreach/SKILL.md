@@ -1,6 +1,6 @@
 ---
 name: cold-outreach
-description: "B2B cold email and LinkedIn outreach: deliverability (SPF/DKIM/DMARC), copy frameworks, sequences, personalization, suppression, and compliance (CAN-SPAM/GDPR/CASL). Use when writing or diagnosing compliant cold outbound, fixing spam-folder/deliverability issues, or lifting reply/meeting rates; not for consumer bulk or scraped lists."
+description: "Plan B2B email and LinkedIn outreach. Covers SPF, DKIM, DMARC, message sequences, personalization, suppression and jurisdiction-specific rules. Use when writing or diagnosing compliant cold outbound, fixing spam-folder/deliverability issues, or lifting reply/meeting rates; not for consumer bulk or scraped lists."
 ---
 
 # Cold Outreach
@@ -211,7 +211,7 @@ The biggest reply-rate lever is **who** you contact and **where the list came fr
 | Warm (engaged with content, attended webinar) | 8-20% | Treat as nurture, not cold. |
 | Referral / mutual-intro | 20-40%+ | Different motion entirely; don't benchmark against cold. |
 
-> **Open rate is now a vanity/noise metric, not a diagnostic.** Two effects break it: (1) **Apple Mail Privacy Protection** (iOS 15+) pre-fetches every tracking pixel through Apple proxies, so Apple Mail clients log an "open" regardless of whether anyone read it; (2) **Gmail/Google image proxying** caches images server-side, inflating and de-timing opens. Reported open rates above ~50% are dominated by this noise. Use open rate only as a coarse "is my domain getting *delivered* at all" smoke signal — make decisions on reply, meeting, and opportunity rates.
+Email image requests are an unreliable measure of readership. Mail Privacy Protection can prefetch remote content when enabled and proxies can cache pixels. For deliverability, inspect bounces and provider complaints. For outcomes, use replies, meetings and qualified opportunities. [Apple’s privacy setting](https://support.apple.com/guide/icloud/use-mail-privacy-protection-mm90f7d05c96/icloud)
 
 **Diagnostics:**
 - **Replies near zero, but it's a fresh domain/inbox:** likely a *deliverability* (placement) problem, not copy — seed-test inbox placement (GlockApps/mail-tester) before blaming the message.
@@ -224,8 +224,8 @@ The biggest reply-rate lever is **who** you contact and **where the list came fr
 Effective Feb 1, 2024 (with **one-click unsubscribe enforced from June 1, 2024**), Gmail and Yahoo split their rules into two tiers. Know which tier you're in:
 
 - **All senders** (any volume): valid SPF **or** DKIM, valid forward+reverse DNS (PTR) on sending IPs, a real `From`, and spam rates kept low. Don't send from a domain with no auth at all.
-- **Bulk senders** (~**5,000+ messages/day** to Gmail/Yahoo, counted per From-domain): the full table below — SPF **and** DKIM, DMARC, DMARC-aligned From, one-click unsubscribe, and complaint rate held under 0.3%.
-- **Microsoft Outlook (outlook.com/hotmail/live):** since May 5, 2025, domains sending 5,000+ emails/day to Outlook consumer addresses must also pass SPF, DKIM, and DMARC (min p=none, aligned); non-compliant mail is junked, then rejected outright. The table below covers it: same auth, same unsubscribe hygiene.
+- [Gmail](https://support.google.com/a/answer/14229414) counts mail from the same primary domain to personal Gmail accounts in a 24-hour period, with bulk status at about 5,000 messages. [Yahoo](https://senders.yahooinc.com/faqs/) assesses sending volume and does not publish a numerical threshold. Apply the one-click unsubscribe requirement to eligible marketing or subscription mail.
+- [Outlook.com](https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730) requires SPF, DKIM and DMARC for domains sending more than 5,000 messages per day and rejects mail that fails its authentication requirements. Microsoft recommends a visible, functional unsubscribe link.
 
 Cold outreach almost always *should* meet the bulk-sender bar even under 5,000/day — filters apply the same signals to everyone and tighten over time.
 
@@ -239,7 +239,7 @@ Cold outreach almost always *should* meet the bulk-sender bar even under 5,000/d
 | Spam complaint rate < 0.3% (keep < 0.1%) | All (measured for bulk) | Postmaster Tools "User reported spam rate" panel | Google Postmaster Tools |
 | Valid PTR / reverse DNS on sending IP | All | ESP handles this on shared IPs; set it yourself on dedicated IPs | `dig -x <sending-ip>` |
 
-Sequence-tool vendors (Instantly, Smartlead, Lemlist) usually inject the unsubscribe headers automatically when you publish a custom sending domain, but **always test once** with a real Gmail/Yahoo inbox before scaling. Requirements evolve; confirm current thresholds at the official pages (Google: `support.google.com/a/answer/81126`, Yahoo Sender Hub, Outlook postmaster/SNDS portal); as of Jun 2026 the above reflects the 2024-2025 rollout.
+Configure one-click unsubscribe for eligible mail in the sending platform. Send a test message to a mailbox you control, inspect both headers, exercise the unsubscribe and verify suppression before the campaign. [Gmail sender guidelines](https://support.google.com/a/answer/81126) and [Yahoo Sender Hub](https://senders.yahooinc.com/faqs/)
 
 ### 6. A/B Testing
 

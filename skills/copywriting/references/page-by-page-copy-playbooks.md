@@ -72,5 +72,4 @@ Risk reversal: [Guarantee/trial period]
 ### Pricing Page Playbook
 
 **Pricing Psychology Framework:**
-```markdown
 # Pricing Page Structure

@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with: { node-version: '22', cache: 'npm' }
       - run: npm ci
       - run: npm run test:unit -- --bail
@@ -59,7 +59,7 @@ e2e:
       shard: [1, 2, 3, 4]
   steps:
     - uses: actions/checkout@v7
-    - uses: actions/setup-node@v6
+    - uses: actions/setup-node@v7
       with: { node-version: '22', cache: 'npm' }
     - run: npm ci
     - run: npx playwright install --with-deps chromium
@@ -81,7 +81,7 @@ merge-e2e-reports:
   runs-on: ubuntu-latest
   steps:
     - uses: actions/checkout@v7
-    - uses: actions/setup-node@v6
+    - uses: actions/setup-node@v7
       with: { node-version: '22', cache: 'npm' }
     - run: npm ci
     - uses: actions/download-artifact@v8

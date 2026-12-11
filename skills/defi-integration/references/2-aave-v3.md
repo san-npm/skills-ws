@@ -27,13 +27,8 @@ contract AaveHelper {
         POOL.supply(asset, amount, msg.sender, 0); // onBehalfOf = user -> user gets aTokens
     }
 
-    // Borrowing on behalf of the user requires the user to have delegated credit to this
-    // contract (POOL.borrowAllowance via the debt token's approveDelegation). Otherwise call
-    // POOL.borrow directly from the user's own account. interestRateMode: 2 = variable
-    // (stable-rate borrowing has been disabled on Aave V3 mainnet markets).
-    function borrow(address asset, uint256 amount, address user) external {
-        POOL.borrow(asset, amount, 2, 0, user);
-    }
+    // Borrow directly through Pool.borrow from the user's wallet. The caller receives
+    // the borrowed tokens, and onBehalfOf identifies the account that takes the debt.
 }
 ```
 
@@ -67,7 +62,10 @@ contract AaveFlashLoanReceiver is FlashLoanSimpleReceiverBase {
         )
     {}
 
+    address private immutable operator = msg.sender;
+
     function executeFlashLoan(address asset, uint256 amount) external {
+        require(msg.sender == operator, "operator only");
         POOL.flashLoanSimple(address(this), asset, amount, "", 0); // params, referralCode
     }
 

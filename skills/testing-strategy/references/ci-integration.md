@@ -7,9 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        # Pin to the SAME major you run in production so tests catch
-        # version-specific SQL/index behavior. Postgres 18 is the current GA major
-        # (since Sept 2025) and 17 stays supported into 2029: match prod, don't chase latest.
+        # Match production’s major version and installed extensions.
         image: postgres:17
         env: { POSTGRES_PASSWORD: test }
         ports: ['5432:5432']

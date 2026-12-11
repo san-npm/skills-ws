@@ -1,4 +1,4 @@
 interface:
   display_name: "Copywriting"
-  short_description: "Copywriting workflows and guidance"
+  short_description: "Write headlines, calls to action and conversion copy"
   default_prompt: "Use $copywriting to help with this request."

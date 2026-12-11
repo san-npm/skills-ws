@@ -1,3 +1,5 @@
+These wire and SDK examples target the 2025-11-25 protocol. For stateless requests and capability discovery, use the [2026-07-28 specification](https://modelcontextprotocol.io/specification/2026-07-28/changelog).
+
 ## Contents
 
 - 8. Express.js Architecture

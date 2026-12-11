@@ -1,4 +1,4 @@
 interface:
   display_name: "Pricing Optimization"
-  short_description: "SaaS pricing strategy and billing implementation"
+  short_description: "Design pricing tiers and evaluate willingness to pay"
   default_prompt: "Use $pricing-optimization to help with this request."

@@ -7,7 +7,7 @@ description: "Production prompt engineering across OpenAI, Anthropic, Gemini, lo
 
 Provider-specific, production-grade prompting. For full agent loops (planning, memory, multi-agent orchestration, RAG retrieval architecture) see the sibling `ai-agent-building` skill; for the tool-call wire protocol see `mcp-server-builder` / `mcp-client`. This skill is about the prompt itself: how to write it, constrain it, evaluate it, and defend it.
 
-> **Model landscape (verify before shipping).** Names/prices below are current as of **Jul 2026**. Anthropic's current lineup: `claude-fable-5` (most capable), `claude-opus-4-8` (agentic coding default), `claude-sonnet-5` (speed/intelligence balance), `claude-haiku-4-5` (fastest). Vendors ship monthly; confirm at the official model/pricing pages cited in each section before hardcoding a model ID. Never pin to an unverified ID in production code.
+Select a model available to the deployment account. Check its supported reasoning, sampling, structured-output and caching parameters before pinning its ID and budgeting an evaluation. The provider examples below are version-specific. [Anthropic model overview](https://platform.claude.com/docs/en/about-claude/models/overview) · [OpenAI model catalog](https://developers.openai.com/api/docs/models/)
 
 ## System Prompt Design Pattern
 
@@ -124,7 +124,7 @@ if resp.output_parsed is None:           # refusal / filter / incomplete
 finding = resp.output_parsed
 ```
 
-Raw (non-SDK) form sets `text={"format":{"type":"json_schema","name":"finding","strict":True,"schema":{...}}}`. Detect failure via `response.status` and any `refusal` content part; treat `incomplete` as "raise `max_tokens` and retry".
+Raw (non-SDK) form sets `text={"format":{"type":"json_schema","name":"finding","strict":True,"schema":{...}}}`. Detect failure via `response.status` and any `refusal` content part; inspect `incomplete_details.reason`. Increase `max_output_tokens` only for an output-token limit. Handle refusals and filtering separately.
 
 **Anthropic native Structured Outputs (`output_config.format`):**
 
@@ -335,7 +335,7 @@ For end-to-end retrieval architecture (embeddings, vector store, hybrid search, 
 
 ## Prompt Caching & Reasoning Budgets
 
-> Caching multipliers and per-token prices change; figures below are **as of Jun 2026**. Verify Anthropic at `platform.claude.com/docs` (prompt caching + pricing), OpenAI at `developers.openai.com/api/docs/guides/prompt-caching`, Gemini at `ai.google.dev/gemini-api/docs/caching`.
+Budget uncached input, cache creation, cache reads and output separately at the selected model’s prices. Verify actual hits using the response usage fields. [Claude caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [OpenAI caching](https://developers.openai.com/api/docs/guides/prompt-caching) · [Gemini caching](https://ai.google.dev/gemini-api/docs/caching)
 
 ### Anthropic prompt caching (`cache_control`)
 
@@ -362,7 +362,7 @@ print(msg.usage)  # cache_creation_input_tokens, cache_read_input_tokens, input_
 ```
 
 - `cache_control` markers sit on system blocks, tool definitions, or message blocks; everything *before and including* a marked block is cached as a prefix.
-- **Pricing multipliers (Jun 2026):** cache **read** ≈ **0.1×** base input; **5-min write** ≈ **1.25×**; **1-hour write** ≈ **2×**. So the 5-minute cache pays for itself after **a single** subsequent read; the 1-hour cache after **two** reads. (Multipliers stack with Batch/data-residency modifiers — verify on the pricing page.)
+- Cache read prices vary by model and cache-write prices vary by TTL. Compare one write plus the expected reads against the same number of uncached requests. Use only reads observed within the selected TTL.
 - Cache is keyed by **exact-byte prefix** — put stable content (system + tools + long shared context) **before** anything user-specific, and don't let a per-request timestamp sneak into the prefix or you'll never hit.
 
 ### OpenAI prompt caching (automatic)

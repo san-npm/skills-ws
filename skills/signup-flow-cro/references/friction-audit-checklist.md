@@ -14,7 +14,7 @@
 - [ ] **Name NOT required at account creation** unless the product genuinely needs it now
 - [ ] **Optional fields clearly marked** (or removed)
 - [ ] **No "confirm password" field** — use a show/hide toggle instead
-- [ ] **Password is length-first** (≥12, no composition rules, no `maxlength`<64, paste allowed)
+- [ ] **Password is length-first** (15 characters for single-factor use, no composition rules, no `maxlength`<64, paste allowed)
 - [ ] **Breached-password screening server-side** (k-anonymity), not arbitrary complexity rules
 - [ ] **Passkey/social offered with email+password fallback** ("Sign in with Apple" present on Apple platforms if any social login is offered)
 - [ ] **Autocomplete attributes** correct (`email`, `new-password`, `one-time-code`)
@@ -52,9 +52,9 @@
       <input type="password"
              id="password"
              name="password"
-             placeholder="At least 12 characters"
+             placeholder="At least 15 characters"
              autocomplete="new-password"
-             minlength="12"
+             minlength="15"
              required
              aria-describedby="password-help">
       <button type="button" class="toggle-password"
@@ -110,12 +110,12 @@
 ### Password UX Best Practices (modern, NIST SP 800-63B-aligned)
 
 Modern guidance (NIST SP 800-63B; verify current rev at
-https://pages.nist.gov/800-63-4/) inverts the old "make it complex" advice.
+https://pages.nist.gov/800-63-4/sp800-63b.html) inverts the old "make it complex" advice.
 Composition rules (force an uppercase + a digit + a symbol) push users toward
 predictable patterns like `Password1!` and *reduce* real security while
 hurting completion. Do this instead:
 
-- **Length first.** Require **≥ 12** characters (8 is a hard floor); allow
+- **Length first.** For a single-factor password, require **15 Unicode code points** on the server. A password always used as part of MFA can have an eight-character minimum. Allow
   long passphrases (support **≥ 64**). Set `minlength`, never `maxlength`
   below 64, and never a `pattern` that mandates character classes.
 - **Allow everything.** Accept all Unicode and spaces; **allow paste** so
@@ -236,8 +236,8 @@ class PasswordUX {
   validateInRealTime(pw) {
     if (!this.validationEl) return;
     if (pw.length === 0) { this.validationEl.innerHTML = ''; return; }
-    if (pw.length < 12) {
-      this.showValidationMessage('A bit longer — aim for 12+ characters', 'warning');
+    if (Array.from(pw).length < 15) {
+      this.showValidationMessage('A bit longer — aim for 15+ characters', 'warning');
     } else {
       // Final breach/uniqueness verdict happens on the server at submit;
       // here we just reassure once the length floor is met.
@@ -254,7 +254,7 @@ class PasswordUX {
   showPasswordRequirements() {
     if (this.requirementsEl) {
       this.requirementsEl.textContent =
-        'Use 12+ characters. A few random words make a strong, memorable password. Paste from a manager is fine.';
+        'Use 15+ characters. A few random words make a strong, memorable password. Paste from a manager is fine.';
     }
   }
 

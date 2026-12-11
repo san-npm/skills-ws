@@ -6,11 +6,11 @@
 ## 5. Edge Functions & Middleware
 
 ```tsx
-// middleware.ts
+// proxy.ts on Next.js 16. On 15, use middleware.ts and export middleware.
 import { NextRequest, NextResponse } from 'next/server';
 import { geolocation } from '@vercel/functions'; // npm i @vercel/functions
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Geo-routing. NOTE: `request.geo`/`request.ip` were REMOVED from core
@@ -24,22 +24,17 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL('/de', request.url));
   }
 
-  // A/B testing at the edge — no client flicker
+  // Keep the experiment assignment stable across visits.
   if (pathname === '/pricing') {
-    const bucket = request.cookies.get('ab-pricing')?.value
-      ?? (Math.random() < 0.5 ? 'control' : 'variant');
+    const saved = request.cookies.get('ab-pricing')?.value;
+    const valid = saved === 'control' || saved === 'variant';
+    const bucket = valid ? saved : (Math.random() < 0.5 ? 'control' : 'variant');
 
     const res = NextResponse.rewrite(new URL(`/pricing/${bucket}`, request.url));
-    if (!request.cookies.has('ab-pricing')) {
+    if (!valid) {
       res.cookies.set('ab-pricing', bucket, { maxAge: 60 * 60 * 24 * 30, httpOnly: true });
     }
     return res;
-  }
-
-  // Bot detection — serve pre-rendered for crawlers
-  const ua = request.headers.get('user-agent') ?? '';
-  if (/bot|crawler|spider|googlebot/i.test(ua) && pathname.startsWith('/app')) {
-    return NextResponse.rewrite(new URL(`/seo${pathname}`, request.url));
   }
 
   return NextResponse.next();

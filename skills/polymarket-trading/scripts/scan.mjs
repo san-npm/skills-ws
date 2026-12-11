@@ -12,7 +12,7 @@ import os from 'os';
  *   node scripts/scan.mjs --all-sports --min-prob=0.75
  */
 
-import { execSync } from 'child_process';
+import { execFileSync } from 'node:child_process';
 
 // ── Config ──────────────────────────────────────────────────────────────────
 
@@ -52,7 +52,8 @@ function getOddsApiKey() {
   // Fallback: macOS Keychain for local developer setup
   if (process.platform === 'darwin') {
     try {
-      return execSync(`security find-generic-password -s odds-api-key -a ${os.userInfo().username} -w`, {
+      const account = process.env.KEYCHAIN_ACCOUNT || os.userInfo().username;
+      return execFileSync('/usr/bin/security', ['find-generic-password', '-s', 'odds-api-key', '-a', account, '-w'], {
         encoding: 'utf8',
       }).trim();
     } catch {}
@@ -62,29 +63,28 @@ function getOddsApiKey() {
 }
 
 async function fetchJSON(url, { timeoutMs = 12000, retries = 2 } = {}) {
+  const host = new URL(url).hostname;
   let lastErr;
 
   for (let attempt = 0; attempt <= retries; attempt++) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
+    let response;
     try {
-      const res = await fetch(url, {
+      response = await fetch(url, {
         headers: { Accept: 'application/json' },
         signal: controller.signal,
       });
-      if (!res.ok) {
-        const body = await res.text().catch(() => '');
-        throw new Error(`HTTP ${res.status} from ${url}: ${body.slice(0, 200)}`);
-      }
-      return await res.json();
-    } catch (e) {
-      lastErr = e;
-      if (attempt < retries) {
-        await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
-      }
+      if (response.ok) return await response.json();
+      lastErr = new Error(`HTTP ${response.status} from ${host}`);
+    } catch {
+      lastErr = new Error(response ? `Invalid response from ${host}` : `Request failed for ${host}`);
     } finally {
       clearTimeout(timeout);
+    }
+    if (attempt < retries) {
+      await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
     }
   }
 

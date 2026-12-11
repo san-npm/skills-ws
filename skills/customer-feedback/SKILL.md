@@ -50,7 +50,7 @@ Q1: "How likely are you to recommend Acme to a friend or colleague?"
 Q2 (shown after Q1 answered, branched on score):
     Detractor 0-6:  "We're sorry to hear that. What went wrong?"
     Passive 7-8:    "Thanks! What's the one thing we could improve?"
-    Promoter 9-10:  "Great! What do you love most?"   (then optionally a review/referral CTA)
+    Promoter 9-10:  "Great! What do you love most?"   (invite them to elaborate)
 ```
 
 **Trigger conditions (eligibility, all must be true):**
@@ -263,10 +263,10 @@ for you?
 
 **Promoter (9-10):**
 ```
-Love to hear it, {first_name}! If you've got 30 seconds, a quick review
-on {review_site} genuinely helps others find us: {review_link}
+Thanks for the feedback, {first_name}. What part of your experience
+made the biggest difference?
 ```
-(Only ask promoters for reviews/referrals; never bait detractors toward public reviews.)
+Send public review invitations separately to a cohort selected by a neutral criterion, such as a completed order. Apply the same rule across survey scores. [Google Maps review policy](https://support.google.com/contributionpolicy/answer/7400114)
 
 **Feature shipped — close the loop with original requesters:**
 ```
@@ -347,15 +347,15 @@ Stratify by the segments that matter for the feature (plan tier, company size, g
 
 ## Tools Comparison
 
-> Pricing **models** below are directional and change frequently: vendors repackage tiers, rename plans, meter on different units, and move features behind add-ons regularly. Treat these as "how they tend to charge," not quotes. **As of Jun 2026, verify current packaging and price on each vendor's pricing page** (canny.io, productboard.com, pendo.io, contentsquare.com, qualtrics.com) before committing, and re-check at renewal. Watch for unit traps: "per tracked user" and "per MAU" scale with your growth, "per response" punishes high survey volume, and seat-based tools meter *makers/admins*, not viewers.
+For each proposal record the billing unit, included usage, seats, retention and overage terms. Use the same projected customer count and survey volume for every quote.
 
-| Tool | Best For | Pricing Model (verify) | Key Strength |
-|------|----------|--------------|--------------|
-| **Canny** | Public feature voting boards | Tiered; tracked-users/admins | Transparent roadmap |
-| **Productboard** | Feedback→roadmap workflow | Per-maker seat | Prioritization frameworks |
-| **Pendo** | In-app guides + analytics | Per-MAU | Combines feedback with usage data |
-| **Contentsquare (formerly Hotjar)** | On-page surveys + heatmaps | Per-session/identified user | Visual context (Hotjar is now part of Contentsquare; the platforms have merged) |
-| **Qualtrics Customer Feedback** (successor to the retired Delighted) | NPS/CSAT automation | Tiered/quote-based | Fast setup, AI analysis |
+| Candidate | Workflow to test |
+|---|---|
+| [Canny](https://canny.io/pricing) | Customer feedback and feature requests |
+| [Productboard](https://www.productboard.com/pricing/) | Connect feedback to product priorities |
+| [Pendo](https://www.pendo.io/pricing/) | Compare in-product feedback with usage |
+| [Contentsquare](https://contentsquare.com/pricing/) | Investigate feedback alongside observed website behavior |
+| [Qualtrics](https://www.qualtrics.com/pricing/) | Run a customer experience survey program |
 
 Adjacent categories worth a look (also verify pricing): **Dovetail / Marvin** (AI research repository + verbatim tagging), **Sprig** (in-product surveys + AI analysis), **Enterpret / Unwrap.ai** (LLM auto-tagging across all feedback sources), **Typeform / Qualtrics** (general survey), **Intercom / Zendesk** (support-embedded CSAT). For B2B, confirm the tool can **stitch feedback to CRM accounts and ARR** (see data model) — a pretty voting board that can't tie a request to a $-value is half the value.
 

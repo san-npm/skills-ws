@@ -1,6 +1,6 @@
 ---
 name: search-console
-description: "Google Search Console expert workflows: Page indexing diagnosis, Performance/CTR analysis, sitemap/canonical triage, Core Web Vitals, structured-data eligibility, and the GSC APIs plus BigQuery export. Use when verifying a property, debugging unindexed pages or lost clicks, auditing rich-result eligibility, or pulling GSC data at scale."
+description: "Google Search Console workflows: page indexing diagnosis, search and generative AI performance, sitemap and canonical checks, Core Web Vitals, structured-data eligibility, and the GSC APIs plus BigQuery export. Use when verifying a property, debugging unindexed pages or lost clicks, auditing rich-result eligibility, or pulling GSC data at scale."
 ---
 
 # Google Search Console
@@ -25,7 +25,7 @@ The old Coverage report ("Valid / Valid with warnings / Excluded / Error") is go
 
 **Reading the report:**
 - Open **Indexing → Pages**. The top chart shows the indexed vs not-indexed split over time.
-- Each reason row links to a sample of affected URLs (the table is a *sample*, capped at ~1,000 rows — see API/BigQuery below to get the full list).
+- Each reason row links to a sample of affected URLs (the report shows sample URLs; inspect additional known URLs individually. Search performance exports contain a different dataset).
 - A reason being non-zero is not automatically a bug: most healthy sites permanently carry "Alternate page with proper canonical", "Page with redirect", and "Excluded by 'noindex' tag" rows. Triage by **intent**, not by zeroing every bucket.
 
 **Not-indexed reasons — likely cause and fix:**
@@ -68,7 +68,7 @@ Key metrics: impressions, clicks, CTR, average position. The default **Performan
 
 Treat these as a sanity-check ceiling, not a target — actual CTR varies hugely by query type (branded, navigational, local pack, shopping).
 
-**AI Overviews / AI Mode caveat (critical for 2026):** GSC counts an impression when your link appears in an AI Overview, but the user often gets their answer without clicking, so **CTR at a given position can look "broken" even when the snippet is fine.** GSC does **not** break out AI-surface impressions separately, and the position reported is the link's position, not the AI block's. Before rewriting titles on a low-CTR query, check whether it's an informational query that now triggers an AI Overview (search it). Don't "fix" a snippet that's losing clicks to a zero-click AI answer.
+Open the Search Console generative AI performance report to see clicks and impressions by page, device and country. These visits also contribute to overall Search performance. A property needs sufficient impressions for the report to appear. Compare equivalent periods before attributing a CTR change to an AI feature. [Google report documentation](https://support.google.com/webmasters/answer/16984139)
 
 - **If actual CTR < expected (and no AI Overview):** title/description likely needs work, or a competitor has a richer snippet.
 - **If actual CTR > expected:** strong snippet — protect this content; note what's working and reuse it.
@@ -136,7 +136,7 @@ Use the URL Inspection tool to:
 
 **API access (URL Inspection API).** Read-only; returns the same index status the UI shows. It does **not** request indexing (no public indexing endpoint for normal web pages — the Indexing API is only for `JobPosting`/`BroadcastEvent` markup).
 
-OAuth scope: `https://www.googleapis.com/auth/webmasters.readonly`. Quota (as of Jun 2026; verify at https://developers.google.com/webmaster-tools/limits): ~2,000 inspections/day and ~600/min per property. The `siteUrl` must exactly match a property you own, in its native form.
+OAuth scope: `https://www.googleapis.com/auth/webmasters.readonly`. Google publishes a per-site URL Inspection quota of 2,000 requests per day and 600 per minute. [API usage limits](https://developers.google.com/webmaster-tools/limits) The `siteUrl` must exactly match a property you own, in its native form.
 
 ```python
 # pip install google-api-python-client google-auth
@@ -227,12 +227,12 @@ LIMIT 100;
 GSC surfaces structured-data issues as per-type **Enhancement reports** that appear only when Google detects that markup on your site. Two important deprecations — do **not** add these to chase rich results:
 
 - **HowTo** rich results were **deprecated and removed** (2023). The HowTo enhancement report is gone; `HowTo` markup no longer produces any special SERP treatment.
-- **FAQ** rich results were **restricted to authoritative government/health sites** (Aug 2023) and are effectively unavailable for general sites by 2026. Don't expect FAQ accordions in search from `FAQPage` markup. (You can still keep `FAQPage` markup for non-SERP machine understanding, but it won't earn a rich result.)
+- **FAQ** rich results were retired in May 2026. Don't expect FAQ accordions in search from `FAQPage` markup. (You can still keep `FAQPage` markup for non-SERP machine understanding, but it won't earn a rich result.)
 
-**Currently worth marking up** (eligible types, mid-2026 — confirm at https://developers.google.com/search/docs/appearance/structured-data/search-gallery):
+**Currently worth marking up** (select the type that fits the visible content and confirm eligibility at https://developers.google.com/search/docs/appearance/structured-data/search-gallery):
 - **Product / Merchant listings** — price, availability, `aggregateRating`; the path to free Shopping/product listings.
 - **Review snippet** — only on supported entity types (Product, Recipe, Book, etc.); self-serving "reviews of your own business" on a LocalBusiness page are not eligible.
-- **Breadcrumb** — almost always worth it; replaces the URL line in the SERP.
+- **Breadcrumb** — can provide a hierarchy in desktop search results.
 - **Article / NewsArticle** — eligibility for Top stories and rich presentation.
 - **Organization** — logo, name, contact, `sameAs`; feeds the knowledge panel / entity understanding.
 - **LocalBusiness** — NAP, hours, geo for local features.

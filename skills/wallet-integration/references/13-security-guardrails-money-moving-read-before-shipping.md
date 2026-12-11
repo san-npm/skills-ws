@@ -17,7 +17,7 @@
 - A signed **Permit/Permit2** is a gasless allowance — anyone can submit it. Show spender + value + token + deadline + chain, fetch the live `nonce`, and keep deadlines short.
 
 ```tsx
-// Allowance check → approve (exact amount) → spend. Approve only the shortfall.
+// Allowance check → approve (exact amount) → spend. Set the replacement allowance to the exact spend.
 import { useReadContract, useSimulateContract, useWriteContract, useAccount } from 'wagmi';
 import { erc20Abi, parseUnits } from 'viem';
 import { USDC_MAINNET, EXAMPLE_CONTRACT } from './addresses';
@@ -32,17 +32,19 @@ function ApproveThenAct({ amount }: { amount: bigint }) {
     query: { enabled: !!owner },
   });
 
-  const needsApproval = allowance === undefined || allowance < amount;
+  const needsApproval = allowance !== undefined && allowance < amount;
 
   const { data: sim } = useSimulateContract({
     address: USDC_MAINNET,
     abi: erc20Abi,
     functionName: 'approve',
+    account: owner,
     args: [EXAMPLE_CONTRACT, amount], // exact amount, NOT 2**256-1
     query: { enabled: needsApproval },
   });
   const { writeContract, isPending } = useWriteContract();
 
+  if (allowance === undefined) return <p>Allowance unavailable. Check the wallet and chain.</p>;
   if (!needsApproval) return <p>Allowance OK — proceed.</p>;
   return (
     <button onClick={() => sim && writeContract(sim.request)} disabled={!sim || isPending}>

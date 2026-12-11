@@ -6,9 +6,9 @@ description: "Build & ship production Telegram Mini Apps with Stars (XTR) paymen
 
 > A production-grade reference for building Telegram Mini Apps (TWA) on Next.js: `@telegram-apps/sdk` **v3** init, native capabilities (CloudStorage, biometry, fullscreen, shareStory), server-side initData HMAC validation, grammY bot webhooks, Stars (XTR) payments, and serverless deployment. Scope is the **bot + Mini App + Stars billing** stack; for advanced BotFather configuration and Bot API specifics, cross-check [core.telegram.org/bots/webapps](https://core.telegram.org/bots/webapps) and [docs.telegram-mini-apps.com](https://docs.telegram-mini-apps.com).
 
-### Tested version matrix (as of Jun 2026)
+### Dependencies used in the examples
 
-These versions were verified to work together. Always confirm latest at each package's releases page before pinning.
+Check the target client’s WebApp capability and each package’s supported runtime against the project lockfile.
 
 | Package / runtime | Pin used here | Notes |
 |---|---|---|
@@ -16,10 +16,10 @@ These versions were verified to work together. Always confirm latest at each pac
 | `@telegram-apps/sdk` | `^3` | v2 → v3 renamed several mount/signal APIs (see migration note below). |
 | `@telegram-apps/sdk-react` | `^3` | React bindings (`useSignal`, `useLaunchParams`). |
 | `grammy` | `^1.30` | Verify method signatures at [grammy.dev](https://grammy.dev); `sendInvoice` dropped positional `provider_token` in 1.24+ (Bot API 7.4 support). |
-| `next` | `^15` (App Router) | Next.js 16 is current — verify at [nextjs.org](https://nextjs.org); RSC/route-handler APIs unchanged for this skill. |
+| `next` | `^15` (App Router) | Examples use the Next.js 15 App Router. Check the [Next.js upgrade guide](https://nextjs.org/docs/app/guides/upgrading) for later majors. |
 | `react` / `react-dom` | `^19` | |
 | `@libsql/client` (Turso) | `^0.15` | Verify at [github.com/tursodatabase/libsql-client-ts](https://github.com/tursodatabase/libsql-client-ts/releases). |
-| `typescript` | `^5.6+` | |
+| `typescript` | `^5.6.0` | |
 | Telegram Bot API | 7.x+ | Stars/`XTR`, `refundStarPayment`, `getStarTransactions`. |
 | Telegram WebApp platform | 8.0+ | `requestFullscreen`, `shareStory`, home-screen shortcuts require 8.0+. |
 
