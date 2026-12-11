@@ -4,7 +4,9 @@ description: "Defensive code patterns — OWASP Top 10 with real fixes, authN/au
 ---
 # Security Hardening
 
-> Disambiguation: this skill = defensive code patterns. For active offensive testing see `security-pentester`. For runtime threat intel (URL/wallet/domain scans) see `security-sentinel`.
+> Disambiguation: this skill = defensive code patterns. For assessment report triage see `security-pentester`. For runtime threat intel (URL/wallet/domain scans) see `security-sentinel`.
+
+Use the versioned [OWASP Application Security Verification Standard](https://asvs.owasp.org/) to select acceptance criteria for changed controls. Record the requirement ID and the regression test for each fix. The Top 10 groups risks for awareness.
 
 ## Safety gate
 

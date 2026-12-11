@@ -8,7 +8,6 @@
 - "Get Pricing" vs "Purchase Today"
 - "Download Buyer's Guide" vs "Sign Up Free"
 - "Book Consultation" vs "Start Trial"
-```
 
 ### E-commerce Copy Framework
 

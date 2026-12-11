@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getSkills, getCategories, categoryColors } from "@/lib/skills";
 import { skillDisplayName, categoryDisplayName } from "@/lib/display";
 
 const BASE_URL = "https://www.skills.ws";
-const MODIFIED = new Date().toISOString().slice(0, 10);
 
 interface CategoryPageProps {
   params: Promise<{ cat: string }>;
@@ -84,7 +84,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     name: `${display} Skills`,
     description,
     url,
-    dateModified: MODIFIED,
     isPartOf: { "@type": "WebSite", name: "skills.ws", url: BASE_URL },
     mainEntity: {
       "@type": "ItemList",
@@ -161,14 +160,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </Link>
       </div>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema).replace(/</g, "\\u003c") }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd schema={collectionSchema} />
+      <JsonLd schema={breadcrumbSchema} />
     </div>
   );
 }

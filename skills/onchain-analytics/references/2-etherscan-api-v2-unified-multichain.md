@@ -10,7 +10,7 @@
 
 ## 2. Etherscan API (V2 — unified multichain)
 
-> **V1 is fully deprecated (since 15 Aug 2025).** Use the **V2 base `https://api.etherscan.io/v2/api`** with a `chainid` query param — one chain per call. A single API key now works across 60+ chains (Ethereum `1`, Base `8453`, Arbitrum `42161`, Optimism `10`, Polygon `137`, BSC `56`, …) on the *same* host — you no longer hit `api.basescan.org` etc. Verify the current chain list and limits at https://docs.etherscan.io/etherscan-v2 and https://etherscan.io/apis.
+> **V1 is fully deprecated (since 15 Aug 2025).** Use the **V2 base `https://api.etherscan.io/v2/api`** with a `chainid` query param — one chain per call. A single API key now works across 60+ chains (Ethereum `1`, Base `8453`, Arbitrum `42161`, Optimism `10`, Polygon `137`, BSC `56`, …) on the *same* host — you no longer hit `api.basescan.org` etc. Verify the current chain list and limits at https://docs.etherscan.io/supported-chains and https://etherscan.io/apis.
 
 ### Setup
 ```typescript
@@ -60,7 +60,8 @@ const balance = await etherscanQuery({
   module: 'account', action: 'balance',
   address: '0xYourWalletAddress', tag: 'latest',
 });
-console.log(`Balance: ${Number(balance) / 1e18} ETH`);
+// Keep wei as a decimal integer string, including values above 2^53.
+console.log(`Balance: ${balance} wei`);
 
 // Multi-address balance (up to 20 addresses)
 const balances = await etherscanQuery({
@@ -81,24 +82,12 @@ const txs = await etherscanQuery({
   page: '1', offset: '100', sort: 'asc',   // asc + advancing startblock = stable paging
 });
 
-// To page a large history: keep the last block seen and re-query from there
-async function allTxs(address: string, chainId = 1) {
-  const out: any[] = [];
-  let startblock = 0;
-  for (;;) {
-    const batch = await etherscanQuery({
-      module: 'account', action: 'txlist', address,
-      startblock: String(startblock), endblock: '99999999',
-      page: '1', offset: '1000', sort: 'asc',
-    }, chainId);
-    if (!Array.isArray(batch) || batch.length === 0) break;
-    out.push(...batch);
-    const last = Number(batch[batch.length - 1].blockNumber);
-    if (batch.length < 1000) break;
-    startblock = last + 1;            // advance past the last block to avoid dupes
-  }
-  return out;
-}
+// Fix endblock to a finalized height for reproducibility. Page within each
+// block range. When a range reaches the plan's result window, split the
+// inclusive range into [lo, mid] and [mid + 1, hi] and restart both ranges.
+// A full final page can end in the middle of a block. Advancing directly to
+// lastBlock + 1 would silently skip the rest of that block. If a single
+// block exceeds the window, read that block via RPC and filter it locally.
 
 // ERC20 token transfers (tokentx), ERC-721 (tokennfttx), ERC-1155 (token1155tx)
 const tokenTxs = await etherscanQuery({

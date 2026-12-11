@@ -150,7 +150,7 @@ Marking an event as a key event in GA4 does **not** by itself make it an Ads con
 2. In **Google Ads → Goals → Conversions → Summary → New conversion action → Import → Google Analytics 4 properties**, select the key event(s) to import.
 3. In Ads, each imported conversion has its own goal type (Primary = bids on it; Secondary = observe only) and its own attribution/count settings — set these in Ads, **not** GA4.
 
-Caveats (as of Jun 2026; verify at https://support.google.com/analytics/answer/13965727):
+When creating Google Ads conversions from GA4 events, confirm the event selection, key-event status and bidding configuration. [Google Analytics guide](https://support.google.com/analytics/answer/13965727)
 - Importing a **non-key** event from GA4 automatically marks it as a key event in GA4.
 - Google periodically changes which auto-collected events count as key events by default; if your Ads bidding imports key events from GA4, re-verify your imported conversion list after any GA4 release and don't assume an event (e.g. `begin_checkout`) is still a key event without checking **Admin → Key events**.
 - Don't double-count: if you also run a Google Ads conversion tag (gtag/GTM) for the same action, set one of the two to Secondary or you will inflate conversions.
@@ -270,18 +270,16 @@ ORDER BY event_date;
 
 ### 12. GA4 Data API
 
-Query data programmatically (Python `google-analytics-data` library; `BetaAnalyticsDataClient` / `data_v1beta` is still the current GA4 reporting client as of Jun 2026 — verify at https://developers.google.com/analytics/devguides/reporting/data/v1). Authenticate with a service account: create one in Google Cloud, grant it **Viewer** on the GA4 property (Admin → Property access management), and point `GOOGLE_APPLICATION_CREDENTIALS` at its JSON key.
+Use the Python GA4 Data API client with Application Default Credentials. Grant the runtime identity Viewer access to the GA4 property. On Google Cloud, attach a service account to the workload. For an external workload, configure Workload Identity Federation. [Authentication guide](https://cloud.google.com/docs/authentication/application-default-credentials)
 
 ```python
-import os
 from google.analytics.data_v1beta import BetaAnalyticsDataClient
 from google.analytics.data_v1beta.types import (
     RunReportRequest, DateRange, Dimension, Metric,
 )
 
-# export GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
 PROPERTY_ID = "123456789"          # numeric property ID, not "G-XXXX"
-client = BetaAnalyticsDataClient()  # picks up ADC from the env var above
+client = BetaAnalyticsDataClient()  # uses Application Default Credentials
 
 def fetch_all_rows(page_size: int = 250_000):
     """Paginate the report; the API defaults to 10,000 rows and caps at 250,000 rows per request."""

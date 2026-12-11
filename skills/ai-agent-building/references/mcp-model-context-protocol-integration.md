@@ -10,6 +10,8 @@ MCP is the standard for connecting agents to external tools. Instead of hardcodi
 
 ### Building an MCP Server
 
+The SDK example uses the 2025-11-25 wire protocol. For [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog), use an SDK with that revision’s stateless request metadata and `server/discover` support.
+
 ```typescript
 // mcp-server.ts — expose tools for any MCP-compatible agent
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';

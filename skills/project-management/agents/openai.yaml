@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Management"
-  short_description: "End-to-end software project management: charter, throughput-base"
+  short_description: "Plan projects, dependencies, milestones and delivery"
   default_prompt: "Use $project-management to help with this request."

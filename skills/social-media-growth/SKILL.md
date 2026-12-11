@@ -7,7 +7,7 @@ description: "Organic growth on LinkedIn, X, Instagram, TikTok, and YouTube — 
 
 Operating guide for **organic** growth across LinkedIn, X (formerly Twitter), Instagram, TikTok, and YouTube Shorts. Bias toward what you can measure and reproduce, not algorithm folklore.
 
-**Sibling skills:** paid amplification and channel strategy → `marketing-analytics`; founder-led pipeline and DMs-to-deals → `business-development`; editorial systems and repurposing → `content-strategy`; 1:1 outbound (cold DMs/email) → `cold-outreach`; creator partnerships → `influencer-marketing`; sponsored-content disclosure law → `affiliate-marketing`; positioning and voice → `brand-strategy`.
+**Sibling skills:** paid campaigns → `paid-ads`, channel measurement → `marketing-analytics`; founder-led pipeline and DMs-to-deals → `business-development`; editorial systems and repurposing → `content-strategy`; 1:1 outbound (cold DMs/email) → `cold-outreach`; creator partnerships → `influencer-marketing`; sponsored-content disclosure law → `affiliate-marketing`; positioning and voice → `brand-strategy`.
 
 ## Read this first: algorithms change, so verify
 

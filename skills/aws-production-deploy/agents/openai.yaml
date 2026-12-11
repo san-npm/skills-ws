@@ -1,4 +1,4 @@
 interface:
   display_name: "AWS Production Deploy"
-  short_description: "Production AWS infra-as-code in Terraform & CDK: 3-tier VPC, ECS"
+  short_description: "Deploy AWS infrastructure with Terraform or CDK"
   default_prompt: "Use $aws-production-deploy to help with this request."

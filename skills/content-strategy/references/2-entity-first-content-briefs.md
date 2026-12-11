@@ -9,5 +9,4 @@ The brief is where ranking and AI-citation are won or lost. Modern ranking and A
 
 ### Brief template (copy per article)
 
-```markdown
 # Brief: <working title>

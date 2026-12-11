@@ -14,10 +14,10 @@
 | Country | System | Status (Jun 2026) | Format |
 |---------|--------|--------|--------|
 | Italy | SDI (Sistema di Interscambio) | Mandatory since 2019 (B2B, B2G; B2C and former-flat-rate taxpayers now in scope) | FatturaPA (XML) |
-| France | Chorus Pro (B2G) + PDP partner platforms (B2B) | B2G since 2020. **B2B: from Sep 1, 2026 ALL companies must be able to *receive*; *issuing* obligation phases Sep 2026 (large/mid) → Sep 2027 (SME/micro).** Mandatory e-reporting alongside. | Factur-X (hybrid PDF/XML), UBL, CII |
+| France | Chorus Pro (B2G) + approved platforms (plateformes agréées) (B2B) | B2G since 2020. **B2B: from Sep 1, 2026 ALL companies must be able to *receive*; *issuing* obligation phases Sep 2026 (large/mid) → Sep 2027 (SME/micro).** Mandatory e-reporting alongside. | Factur-X (hybrid PDF/XML), UBL, CII |
 | Germany | XRechnung (B2G) | B2G since 2020. **B2B *receive* mandatory since Jan 1, 2025**; *issue* phases in 2027 (turnover > €800K) and 2028 (all). EN 16931 format from 2025. | XRechnung (UBL/CII), ZUGFeRD ≥2.x |
 | Spain | FACe (B2G); Crea y Crece + VeriFactu (B2B) | B2G mandatory. **Crea y Crece B2B royal decree adopted Mar 24, 2026**; phase-in counts from a Ministerial Order: ~12 months later for turnover > €8M (est. 2027), ~24 months for the rest (est. 2028). **VeriFactu** certified-software obligation: Jan 1, 2027 (CIT taxpayers) / Jul 1, 2027 (IRPF). Confirm at [AEAT](https://sede.agenciatributaria.gob.es/). | Facturae (XML) |
-| Poland | KSeF (Krajowy System e-Faktur) | **Live: Phase 1 from Feb 1, 2026** (taxpayers with 2024 gross sales > PLN 200M); **Phase 2 from Apr 1, 2026** (all VAT-registered); micro-sellers from Jan 1, 2027. **2026 is a penalty grace period — enforcement/fines from Jan 1, 2027.** | KSeF (FA structured XML) |
+| Poland | KSeF (Krajowy System e-Faktur) | **Live: Phase 1 from Feb 1, 2026** (taxpayers with 2024 gross sales > PLN 200M); **Phase 2 from Apr 1, 2026** for other in-scope taxpayers. Through December 2026, taxpayers may issue outside KSeF when monthly gross invoiced sales total PLN 10,000 or less. [Polish tax authority timetable](https://ksef.podatki.gov.pl/etapy-wdrozenia-ksef/) | KSeF (FA structured XML) |
 | Belgium | Peppol (B2G + B2B) | B2G mandatory. **B2B mandatory since Jan 1, 2026** (structured e-invoices via Peppol). | Peppol BIS (EN 16931) |
 | Romania | RO e-Factura, RO e-Transport | B2B mandatory since 2024 (broadened to all domestic B2B + e-reporting); B2C e-invoicing also phased in. | CIUS-RO (UBL-based) |
 

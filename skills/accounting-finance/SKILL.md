@@ -236,28 +236,18 @@ Beginning deferred revenue        80,000
 | Scenario | Treatment |
 |----------|-----------|
 | B2B, same EU country | Charge local VAT. |
-| B2B, cross-border EU (valid buyer VAT ID) | **Reverse charge** — 0% on the invoice; buyer self-accounts. Validate the ID via **VIES**; note "reverse charge" on the invoice. |
-| B2C goods/services within EU | Charge the **destination** country's rate; report via **OSS** (or IOSS for ≤ €150 imported goods). |
+| Cross-border B2B services under the general EU rule | The customer usually accounts for VAT by reverse charge. Verify the customer’s status, place of supply and exceptions. For intra-EU goods, check exemption and transport-evidence requirements separately. |
+| Intra-EU distance sales of goods to consumers | Destination VAT generally applies. Check the €10,000 threshold and its eligibility conditions. OSS can simplify reporting. Other services have their own place-of-supply rules. |
 | **B2C digital services** (TBE: telecom, broadcasting, e-services) | Taxed where the **customer** is; charge that country's rate; report via OSS. (No small intra-EU threshold for cross-border digital B2C beyond the €10k pan-EU micro-threshold for goods+TBE.) |
 | Sale to non-EU customer | Often outside EU VAT — **but the destination country's VAT/GST/sales tax may apply and may require local registration** (see 7d). Don't assume "no tax." |
 
-> **OSS / IOSS:** register in one EU country to report all EU B2C (OSS) / low-value imports (IOSS), avoiding many separate registrations. Standard rates change — verify each at the national tax authority (links in `eu-tax-accounting`).
+> **OSS / IOSS:** use a single member state to report eligible transactions. IOSS covers qualifying low-value imported consignments. Local registration obligations may still apply. [EU cross-border VAT guidance](https://europa.eu/youreurope/business/finance-and-tax/vat/cross-border-vat/index_en.htm) Standard rates change — verify each at the national tax authority (links in `eu-tax-accounting`).
 
-| Country (standard VAT, **as of Jun 2026 — verify**) | Rate | Official source |
-|------|------|-----------------|
-| Luxembourg | 17% | guichet.public.lu / AED |
-| Germany | 19% | bzst.de |
-| France | 20% | impots.gouv.fr |
-| Netherlands | 21% | belastingdienst.nl |
-| Spain | 21% | agenciatributaria.es |
-| Italy | 22% | agenziaentrate.gov.it |
-| Ireland | 23% | revenue.ie |
-
-EU-wide consolidated/standard-rate list: European Commission *Taxes in Europe Database* / VAT rates page. **Re-verify before invoicing.**
+Find the supply country and transaction date in the [European Commission VAT rates directory](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm). Check whether the product or service attracts the standard, reduced or zero rate and whether a regional exception applies. Record the national tax authority, rate and effective date alongside the invoice rule.
 
 ### 7b. EU e-invoicing & digital reporting (ViDA) — 2026 readiness
 
-Structured (machine-readable) e-invoicing and near-real-time digital reporting are being mandated unevenly across the EU and under **VAT in the Digital Age (ViDA)**, which also extends **deemed-supplier** VAT rules to platforms/marketplaces. Indicative B2B timeline (**verify per country**): **Germany** Jan 2025 (must *receive*), issuance phasing in ~2027–2028; **Belgium** Jan 2026 (B2B); **France** Sep 2026 (must *receive*), Sep 2027 (must *issue*, large/mid first). Use formats like EN 16931 / Peppol BIS / Factur-X (ZUGFeRD) / FatturaPA (Italy, already live). Action: confirm dates and formats per country in `eu-tax-accounting`, and ensure your billing tool can emit a compliant structured invoice.
+Structured (machine-readable) e-invoicing and near-real-time digital reporting are being mandated unevenly across the EU and under **VAT in the Digital Age (ViDA)**, which also extends **deemed-supplier** VAT rules to platforms/marketplaces. Indicative B2B timeline (**verify per country**): **Germany** Jan 2025 (must *receive*), issuance phasing in ~2027–2028; **Belgium** Jan 2026 (B2B); **France** requires in-scope businesses to receive e-invoices from 1 September 2026. Large and intermediate companies must also issue from that date. Small and micro businesses must issue from 1 September 2027. [French tax administration timetable](https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation) Use formats like EN 16931 / Peppol BIS / Factur-X (ZUGFeRD) / FatturaPA (Italy, already live). Action: confirm dates and formats per country in `eu-tax-accounting`, and ensure your billing tool can emit a compliant structured invoice.
 
 ### 7c. UK VAT (post-Brexit, separate from EU)
 

@@ -14,7 +14,6 @@ Most stores are live in under 10 minutes: paste one script tag and pick a templa
 
 **Do I need a credit card to try it?**
 No. The 14-day trial requires only an email; billing starts only if you upgrade.
-```
 
 If the page also ships FAQPage structured data, the same Q&A text is reused — write the copy answer-first and the schema follows for free.
 
@@ -25,7 +24,7 @@ If the page also ships FAQPage structured data, the same Q&A text is reused — 
 - Vague claims with no number, date, or source ("incredibly fast", "the best").
 - Walls of text with no headings, lists, or tables.
 - Stuffing keywords — modern extractors reward clarity and corroboration, not density, and keyword-stuffed copy reads worse to humans too.
-- Fabricated stats to look "citeable." A wrong number that gets quoted is a liability, not a win (see [Claims & Compliance](#claims-compliance--ethical-guardrails)).
+- Fabricated stats to look "citeable." A wrong number that gets quoted is a liability, not a win (see [Claims & Compliance](claims-compliance-ethical-guardrails.md)).
 
 For topic selection and which questions to target across the funnel, pair this with `content-strategy`.
 

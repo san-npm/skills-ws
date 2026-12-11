@@ -13,7 +13,7 @@ description: "SEO + GEO (Generative Engine Optimization): technical audits, sche
 |---|---|---|
 | Google AI Overviews / AI Mode | `developers.google.com/search/docs/fundamentals/ai-optimization-guide` (and `…/docs/appearance/ai-features`) | Built into the same index as Search; AI features draw from it via RAG + query fan-out. Standard SEO applies. **Structured data not required.** Explicitly says you don't need `llms.txt`, AI-specific markup, content "chunking," or "AI rewrites." |
 | Bing Copilot | Bing Webmaster blog + updated webmaster guidelines (verify at `blogs.bing.com/webmaster`) | Formally names **GEO**. Wants clear facts, consistent entities, one topic per URL, key info near top, IndexNow for freshness, valid schema. New abuse policies on prompt injection and "artificially engineered language." Schema is helpful but **not a guaranteed ranking lever** — treat citation-rate gains as observational, not promised. |
-| ChatGPT Search | `developers.openai.com/api/docs/bots` + Publishers FAQ (`help.openai.com`) | "Sites that are opted out of OAI-SearchBot will not be shown in ChatGPT search answers." Standard SEO + crawler access. Citation favors structural clarity and named-entity density. |
+| ChatGPT Search | [OpenAI crawlers](https://developers.openai.com/api/docs/bots) | Allow OAI-SearchBot and its published IPs for eligibility. OpenAI distinguishes search crawling, training and user-initiated visits. |
 | Claude | `support.claude.com/en/articles/8896518` | Three crawlers: `ClaudeBot` (training), `Claude-User` (user-directed fetch), `Claude-SearchBot` (search grounding). **All three honor `robots.txt`.** No public ranking guidance — quality + accessibility are the levers. |
 
 ## Workflow
@@ -103,11 +103,12 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-# AI training crawlers (allow/block per your policy)
+# Example for a site that opts out of these uses
 User-agent: GPTBot                 # OpenAI training
 User-agent: ClaudeBot              # Anthropic training
 User-agent: Google-Extended        # Gemini training + grounding (NOT Googlebot)
 User-agent: CCBot                  # Common Crawl
+Disallow: /
 
 Sitemap: https://example.com/sitemap.xml
 ```
@@ -115,10 +116,10 @@ Sitemap: https://example.com/sitemap.xml
 **Key distinctions:**
 - Blocking `GPTBot` does **not** block ChatGPT citations — those use `OAI-SearchBot`.
 - Blocking `ClaudeBot` does **not** block Claude search — that uses `Claude-SearchBot`. Blocking it also doesn't block `Claude-User` retrieval; control each token separately.
-- Blocking `Google-Extended` does **not** affect Google Search ranking; it controls use of your content for Gemini model training and for grounding in Gemini Apps and Vertex AI (Grounding with Google Search). AI Overviews/AI Mode are governed by `Googlebot` (there is no separate AI-features opt-out crawler).
+- `Google-Extended` controls specified Gemini training and grounding uses. To manage inclusion in AI Overviews, AI Mode and generative AI features in Discover, open Settings and choose Search generative AI in Search Console. Verify the effective property setting, including inheritance. [Google’s control documentation](https://support.google.com/webmasters/answer/16908024)
 - **User-directed fetchers behave differently, so verify per vendor.** Anthropic states all three of its bots, including `Claude-User` (user-directed), *honor `robots.txt`*. OpenAI states `ChatGPT-User` is user-initiated and *"robots.txt rules may not apply"*, so a `robots.txt` block is **not** a reliable way to stop it; use server-side rules (status 403 / WAF / firewall by IP range) if you must block it. Perplexity's `Perplexity-User` likewise generally ignores robots.txt because a user requested the fetch; block server-side by IP range if needed.
 
-**Current bot reference (as of Jun 2026 — recheck the vendor docs/IP files below before shipping):**
+**Crawler tokens and request types.** Distinguish indexing, training and user-initiated access when choosing a rule. [OpenAI crawlers](https://developers.openai.com/api/docs/bots), [Anthropic crawlers](https://privacy.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) and [Common Crawl](https://commoncrawl.org/ccbot)
 
 | Vendor | User-agent token | Purpose | Honors robots.txt? |
 |---|---|---|---|
@@ -139,7 +140,7 @@ Sitemap: https://example.com/sitemap.xml
 Verify crawler IP ranges (official JSON files):
 - OpenAI: `https://openai.com/searchbot.json`, `https://openai.com/gptbot.json`, `https://openai.com/chatgpt-user.json`
 - Anthropic: `https://claude.com/crawling/bots.json`
-- Google: `https://developers.google.com/static/search/apis/ipranges/googlebot.json`
+- Google: use the common-crawlers.json link in the [Google crawler directory](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers).
 - Bing: `https://www.bing.com/toolbox/bingbot.json`
 - Perplexity: `https://www.perplexity.com/perplexitybot.json`, `https://www.perplexity.com/perplexity-user.json`
 
@@ -163,7 +164,7 @@ Best practices Bing lists explicitly:
 - **Consistent naming** across text, images, video (same entities/products/concepts).
 - **One topic per URL.**
 - **Key info near the top of the page.**
-- **IndexNow** for freshness — "AI systems reference the most current version."
+- **IndexNow** to notify participating search engines when a URL changes.
 - **Schema markup**: not officially mandated, but Bing recommends valid structured data. Treat any "schema lifts citation rate N×" figures as third-party/observational, not a guarantee — ship schema because it earns rich results and disambiguates entities, not for a promised multiplier.
 
 Snippet/cache controls that affect Copilot (these are two different mechanisms — don't conflate them):
@@ -175,12 +176,12 @@ Bing's new abuse policies (2026):
 - **Keyword Stuffing and Artificially Engineered Language** — content designed to trigger AI citations is treated as spam
 - Scaled machine-generated content "without oversight, quality control, or editorial review… may be excluded from indexing" *(softened from "malicious")*
 
-Track citations: Bing Webmaster Tools → **AI Performance** report (rolling out in preview as of early-to-mid 2026; availability and exact metrics are evolving — verify in your own BWT account). See [bing-webmaster](../bing-webmaster/SKILL.md).
+Open AI Performance in Bing Webmaster Tools to see cited pages and their grounding queries. Where enabled, the Intents, Topics, Citation Share and Compare previews add context to citation counts. [Bing AI Performance](https://www.bing.com/webmasters/help/?topicid=9f8e7d6c)
 
 #### ChatGPT Search (OpenAI)
 
 - **Allow `OAI-SearchBot` in `robots.txt`** — opting out removes you from ChatGPT search answers entirely (per OpenAI's Publishers FAQ).
-- Citation favors: structural clarity (headings, lists, FAQ), named-entity density, and passage extractability.
+- Write descriptive headings and identify the entities in each answer so a reader can verify the claim.
 - **Front-load the answer.** A self-contained, fact-dense answer in the opening paragraph/section is more quotable than one buried below the fold. (You'll see vendor blog figures like "~X% of citations come from the top of the page" or "ideal passages are ~150 words" — these are third-party observations, not OpenAI guidance, so don't treat them as fixed targets; the durable rule is *lead with the answer in a short, standalone passage*.)
 
 #### Claude (Anthropic)
@@ -189,35 +190,15 @@ Track citations: Bing Webmaster Tools → **AI Performance** report (rolling out
 - No published ranking signals — Anthropic's stated principle is transparent crawling that honors industry-standard `robots.txt` directives.
 - In practice: clean semantic HTML, traceable evidence, primary-source citations, declarative claims.
 
-### 4. Universal GEO patterns (work across all engines)
+### 4. Make answers easy to verify
 
-| Pattern | Why it works |
-|---|---|
-| Answer-first format (TL;DR in first paragraph) | A standalone answer up top is easy for a model to lift verbatim as a citation |
-| One topic per URL | All four engines reward focus |
-| Consistent entity naming | Disambiguation for retrieval models |
-| Primary-source citations with links | E-E-A-T + traceable evidence |
-| Specific numbers and dates | Higher extractability for snippet selection |
-| Short paragraphs (2–3 sentences) | Better passage chunking |
-| FAQ sections with `FAQPage` schema | Direct Q→A extraction |
-| Visible last-updated timestamps | Freshness signal across engines |
-| Author bios with credentials | E-E-A-T, particularly on YMYL topics |
+Answer the question in visible text. Name the subject, scope and units of numerical claims, link to original sources and date substantive changes. Use headings, lists and tables where they help a reader make a decision. Evaluate visibility with the reporting tools in section 8. [Google’s guidance on generative AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
 
 ### 5. Schema markup (JSON-LD)
 
-Not required by Google for AI Overviews, but high-leverage for Bing/Copilot and rich results everywhere.
+Choose a type that describes visible page content. Article, Product, LocalBusiness and BreadcrumbList have distinct Google eligibility requirements. FAQPage and HowTo can describe real questions and procedures for consumers of Schema.org. Google retired both rich results. An FAQ can help readers whether or not a consumer reads its markup.
 
-Priority types:
-- `Article` / `WebPage` — every content page
-- `FAQPage` — Q&A sections
-- `HowTo` — tutorials
-- `Product` + `Offer` + `AggregateRating` — commerce
-- `Organization` / `LocalBusiness` — brand/local
-- `BreadcrumbList` — navigation
-- `Person` — author bios (E-E-A-T)
-- `Dataset` — for data-driven content (Bing favors)
-
-Validate: `https://search.google.com/test/rich-results?url={url}`
+Use the [Schema.org validator](https://validator.schema.org/) for vocabulary and syntax, and the [Rich Results Test](https://search.google.com/test/rich-results) for features in [Google’s supported gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery).
 
 ### 6. On-page meta
 
@@ -255,10 +236,10 @@ Bing supports `hreflang`; double-check via Bing Webmaster Tools.
 | Surface | Measurement |
 |---|---|
 | Google Search | Search Console → Performance (Search results). Use the AI-powered configuration / filters for queries, pages, country, device, appearance. |
-| Google AI Overviews / AI Mode | Search Console → **Generative AI performance report** (rolling out from ~mid-2026; `support.google.com/webmasters/answer/16984139`). Reports impressions + pages for generative-AI features; **AI Overviews and AI Mode are not separable**, and it currently shows **no click data**. Don't promise click-level AI attribution from GSC. |
-| Bing Copilot citations | Bing Webmaster Tools → **AI Performance** report (preview — verify availability) |
-| ChatGPT / Perplexity citations | Referrer logs (`utm_source=chatgpt.com`, `referrer: perplexity.ai`) or third-party trackers (Otterly, Profound, AthenaHQ). Treat third-party tools as estimates. |
-| Claude citations | Referrer logs (`claude.ai`) — no first-party dashboard |
+| Google AI Overviews / AI Mode | The [Search Console generative AI report](https://support.google.com/webmasters/answer/16984139) includes clicks and impressions for AI Overviews and AI Mode. Inspect page, device and country. The report may be absent on properties with few impressions. Gemini app traffic is outside its scope. |
+| Bing and Copilot citations | Bing Webmaster Tools AI Performance. Check page and grounding-query views for visible citations on supported Microsoft and partner surfaces. |
+| ChatGPT / Perplexity referral visits | Referrer logs (`utm_source=chatgpt.com`, `referrer: perplexity.ai`) or third-party trackers (Otterly, Profound, AthenaHQ). Treat third-party tools as estimates. |
+| Claude referral visits | Referrer logs (`claude.ai`) — no first-party dashboard |
 
 ## What changed from v2
 

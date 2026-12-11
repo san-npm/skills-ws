@@ -1,4 +1,4 @@
 interface:
   display_name: "Webinar Events"
-  short_description: "End-to-end webinar and virtual-event funnel design"
+  short_description: "Plan webinar registration, reminders and follow-up"
   default_prompt: "Use $webinar-events to help with this request."

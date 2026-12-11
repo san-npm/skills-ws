@@ -313,7 +313,7 @@ h1 { font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3rem); }
 
 **Baseline for 2026:** target **WCAG 2.2 Level AA**. WCAG 2.2 has been a W3C Recommendation since 5 Oct 2023 and supersedes 2.1 (2.2 is backward-compatible — meeting 2.2 means you meet 2.1). WCAG 3.0 is still an early Working Draft and is **not** a conformance target yet. See the [WCAG 2.2 spec](https://www.w3.org/TR/WCAG22/) and [What's New in 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/).
 
-> **Legal context (verify for your jurisdiction):** the EU **European Accessibility Act (EAA)** has applied to new in-scope products/services since **28 June 2025**, with existing services to comply by **28 June 2030**; it broadly maps to WCAG/EN 301 549. The US **ADA** (DOJ April 2024 Title II rule adopts WCAG 2.1 AA for state/local govt) and **Section 508** also drive demand. Penalties and exact scope are set per member state / regulator — confirm specifics with counsel; don't rely on a single headline figure.
+The European Accessibility Act applies to covered products and services from 28 June 2025. Article 32 permits specific transitions, including certain pre-existing service contracts until expiry or five years from that date, whichever comes first. Check the service, national implementation and applicable exemptions. [Directive (EU) 2019/882](https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng)
 
 ### Quick audit checklist (carried over + corrected)
 - [ ] Text contrast ≥ 4.5:1 (body), ≥ 3:1 (large text & UI components/icons/focus ring) — SC 1.4.3, 1.4.11
@@ -347,7 +347,7 @@ h1 { font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3rem); }
 > - "All images need alt text" is wrong — *decorative* images need **empty** `alt=""` so screen readers skip them.
 
 ### How to actually test (don't trust automated scanners alone)
-Automated tools (axe DevTools, Lighthouse, WAVE, Pa11y) catch ~30–50% of issues. The rest needs manual testing:
+Combine automated checks with manual keyboard, zoom and assistive-technology testing:
 1. **Unplug the mouse** — operate the whole flow with the keyboard. Can you reach and use everything? Is focus visible and logically ordered? Any traps?
 2. **Screen reader pass** — VoiceOver (macOS/iOS, free), NVDA (Windows, free), or TalkBack (Android). Tab through; do labels, roles, and states announce correctly?
 3. **Zoom to 400%** and set viewport to 320px — does content reflow without horizontal scroll?

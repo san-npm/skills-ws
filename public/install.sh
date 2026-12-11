@@ -1,15 +1,7 @@
 #!/usr/bin/env bash
 # skills.ws installer — install agent skills from Commit Media
-# Usage:
-#   curl -fsSL https://skills.ws/install.sh | bash
-#   curl -fsSL https://skills.ws/install.sh | bash -s -- --skill seo-geo
-
+# Download and inspect this script, then run: bash install.sh --skill seo-geo
 set -euo pipefail
-
-REPO="san-npm/skills-ws"
-BRANCH="main"
-BASE_URL="https://raw.githubusercontent.com/$REPO/$BRANCH"
-SKILLS_JSON_URL="https://skills.ws/skills.json"
 
 GREEN='\033[0;32m'
 DIM='\033[2m'
@@ -18,17 +10,11 @@ BOLD='\033[1m'
 
 # Detect target directory
 detect_target() {
-  if [ -d ".claude" ] || [ -f "AGENTS.md" ]; then
-    echo ".claude/skills"
-  elif [ -d ".openclaw" ] || [ -d "$HOME/openclaw" ]; then
-    echo "${HOME}/openclaw/skills"
-  elif [ -d ".cursor" ]; then
-    echo ".cursor/skills"
-  elif [ -d ".codex" ]; then
-    echo ".codex/skills"
-  else
-    echo ".claude/skills"
-  fi
+  local candidate
+  for candidate in .claude/skills .cursor/skills .agents/skills skills "$HOME/.claude/skills" "$HOME/.cursor/skills" "$HOME/.agents/skills" "$HOME/.openclaw/skills"; do
+    if [[ -d "$candidate" ]]; then echo "$candidate"; return; fi
+  done
+  echo "$HOME/.agents/skills"
 }
 
 TARGET_DIR=$(detect_target)
@@ -39,12 +25,16 @@ while [[ $# -gt 0 ]]; do
   case $1 in
     --skill)
       if [[ $# -lt 2 ]]; then echo "Error: --skill requires a value"; exit 1; fi
+      if [[ ! "$2" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+        echo "Error: invalid skill name." >&2
+        exit 1
+      fi
       SPECIFIC_SKILL="$2"
       shift 2
       ;;
     --dir)
       if [[ $# -lt 2 ]]; then echo "Error: --dir requires a value"; exit 1; fi
-      if [[ "$2" == /* ]] || [[ "$2" == *..* ]]; then
+      if [[ -z "$2" || "$2" == /* || "$2" == *..* || "$2" == -* ]]; then
         echo "Error: --dir must be a relative path without '..' components."
         exit 1
       fi
@@ -62,55 +52,59 @@ echo -e "${GREEN}${BOLD}skills.ws${RESET} — installing agent skills"
 echo -e "${DIM}Target: ${TARGET_DIR}${RESET}"
 echo ""
 
-# Get skill list from skills.json
-SKILLS=$(curl -fsSL "$SKILLS_JSON_URL" | python3 -c "
-import json, sys
-data = json.load(sys.stdin)
-for s in data['skills']:
-    print(s['name'])
-" 2>/dev/null || curl -fsSL "$SKILLS_JSON_URL" | node -e "
-const chunks = [];
-process.stdin.on('data', c => chunks.push(c));
-process.stdin.on('end', () => {
-  const data = JSON.parse(Buffer.concat(chunks));
-  data.skills.forEach(s => console.log(s.name));
-});
-")
+# Fetch one revision so every entry point and its references come from the same tree.
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+curl --proto '=https' -fsSL "https://codeload.github.com/san-npm/skills-ws/tar.gz/refs/heads/main" -o "$stage/source.tar.gz"
+tar -xzf "$stage/source.tar.gz" -C "$stage" skills-ws-main/skills
+bundles="$stage/skills-ws-main/skills"
+skills=("$bundles"/*)
+if [[ -n "$SPECIFIC_SKILL" ]]; then skills=("$bundles/$SPECIFIC_SKILL"); fi
 
-if [ -z "$SKILLS" ]; then
-  echo "Error: Could not parse skill list. Ensure python3 or node is installed."
-  exit 1
-fi
+# Validate parents under the chosen project or home before creating directories.
+ensure_dir() {
+  local dir=$1
+  case "$dir" in .|"$HOME") return ;; esac
+  if [[ -L "$dir" || ( -e "$dir" && ! -d "$dir" ) ]]; then
+    echo "Error: expected a directory at $dir" >&2
+    return 1
+  fi
+  local parent
+  parent=$(dirname "$dir")
+  if [[ "$parent" != "$dir" ]]; then ensure_dir "$parent"; fi
+  mkdir -p "$dir"
+}
 
-if [ -n "$SPECIFIC_SKILL" ]; then
-  # Validate skill name to prevent path traversal
-  if ! echo "$SPECIFIC_SKILL" | grep -qE '^[a-z0-9-]+$'; then
-    echo "Error: Invalid skill name. Only lowercase letters, numbers, and hyphens are allowed."
+installed=0
+for src in "${skills[@]}"; do
+  name=${src##*/}
+  dest="$TARGET_DIR/$name"
+  if [[ ! "$name" =~ ^[a-z0-9][a-z0-9-]*$ || ! -f "$src/SKILL.md" ]]; then
+    echo "Error: missing or invalid skill: $name" >&2
     exit 1
   fi
-  SKILLS="$SPECIFIC_SKILL"
-fi
-
-INSTALLED=0
-FAILED=0
-
-for skill in $SKILLS; do
-  SKILL_DIR="$TARGET_DIR/$skill"
-  mkdir -p "$SKILL_DIR"
-
-  SKILL_URL="$BASE_URL/skills/$skill/SKILL.md"
-  if curl -fsSL "$SKILL_URL" -o "$SKILL_DIR/SKILL.md" 2>/dev/null; then
-    echo -e "  ${GREEN}+${RESET} $skill"
-    INSTALLED=$((INSTALLED + 1))
-  else
-    echo -e "  ${DIM}x $skill (not found)${RESET}"
-    rm -rf "$SKILL_DIR" 2>/dev/null || true
-    FAILED=$((FAILED + 1))
+  ensure_dir "$TARGET_DIR"
+  if [[ -L "$dest" || ( -e "$dest" && ! -d "$dest" ) ]]; then
+    echo "Error: expected a skill directory at $dest" >&2
+    exit 1
   fi
+  while IFS= read -r -d '' entry; do
+    target="$dest/${entry#"$src"/}"
+    if [[ -L "$entry" || -L "$target" || ( -e "$target" && ( ( -d "$entry" && ! -d "$target" ) || ( -f "$entry" && ! -f "$target" ) ) ) ]]; then
+      echo "Error: conflicting skill resource at $target" >&2
+      exit 1
+    fi
+  done < <(find "$src" -mindepth 1 -print0)
+  mkdir -p "$dest"
+  while IFS= read -r -d '' entry; do
+    target="$dest/${entry#"$src"/}"
+    mkdir -p "$(dirname "$target")"
+    staged=$(mktemp "$dest/.skills-ws-XXXXXX")
+    if ! cp -p "$entry" "$staged" || ! mv -f "$staged" "$target"; then
+      rm -f "$staged"
+      exit 1
+    fi
+  done < <(find "$src" -type f ! -path "$src/SKILL.md" -print0; printf '%s\0' "$src/SKILL.md")
+  installed=$((installed + 1))
 done
-
-echo ""
-echo -e "${GREEN}${BOLD}Done.${RESET} Installed $INSTALLED skills to $TARGET_DIR"
-if [ $FAILED -gt 0 ]; then
-  echo -e "${DIM}$FAILED skills could not be fetched${RESET}"
-fi
+echo "Installed $installed skill(s) to $TARGET_DIR"

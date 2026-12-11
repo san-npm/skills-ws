@@ -2,13 +2,13 @@
 
 ```yaml
 # 1) Node modules — let setup-node manage it (keyed on lockfile hash automatically).
-- uses: actions/setup-node@v6
+- uses: actions/setup-node@v7
   with: { node-version: 24, cache: npm }   # use 'pnpm' or 'yarn' to match your PM
 
 # 2) pnpm (needs the store + action-setup BEFORE setup-node's cache kicks in)
 - uses: pnpm/action-setup@v6
   with: { version: 11 }   # or omit version to use the packageManager field from package.json
-- uses: actions/setup-node@v6
+- uses: actions/setup-node@v7
   with: { node-version: 24, cache: pnpm }
 
 # 3) Docker layer caching via the GitHub Actions cache backend

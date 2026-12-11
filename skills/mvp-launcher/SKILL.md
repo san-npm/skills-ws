@@ -213,7 +213,7 @@ Track each channel with a tagged URL (UTM params) so you know which channel actu
 **Consent banner — decision rule (replaces "if EU traffic"):**
 - Loading **non-essential** cookies/trackers (ad pixels, most third-party analytics, session replay) for visitors in the EU/UK and similar regimes generally requires **prior opt-in consent** (ePrivacy/GDPR) — a banner that blocks those scripts until the user agrees.
 - US state laws (CPRA et al.) lean toward an **opt-out** model (e.g. "Do Not Sell/Share", Global Privacy Control) rather than opt-in.
-- **You may not need a banner at all** if you use a cookieless / privacy-first analytics tool (e.g. Plausible, or PostHog configured without cookies) and load no ad/marketing trackers. The cleanest MVP path: minimize trackers so consent is simple or unnecessary.
+- Map cookies, local storage, device fingerprinting and other terminal access, including any cookieless measurement. Check the relevant national exemption conditions before loading analytics ahead of consent. [EDPB guidance on Article 5(3)](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-22023-technical-scope-art-53-eprivacy-directive_en)
 - The trigger is the **purpose and origin** of what you load, not merely "is the visitor in the EU." Map your scripts first.
 
 ## 11. AI / LLM MVP Concerns (2026)

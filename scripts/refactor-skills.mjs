@@ -78,11 +78,13 @@ for (const entry of fs.readdirSync(skillsDir, { withFileTypes: true })) {
     splitSkill(entry.name, source);
   }
 
+  // Keep the hand-written display names, task summaries and prompts.
+  const agentsDir = path.join(skillsDir, entry.name, "agents");
+  if (fs.existsSync(path.join(agentsDir, "openai.yaml"))) continue;
   const updated = fs.readFileSync(skillPath, "utf8");
   const description = updated.match(/^description:\s*["']?(.+?)["']?\s*$/m)?.[1] ?? entry.name;
   const displayName = entry.name.split("-").map((word) => word === "ai" || word === "api" || word === "aws" || word === "crm" || word === "seo" || word === "mcp" || word === "ui" || word === "ux" ? word.toUpperCase() : word[0].toUpperCase() + word.slice(1)).join(" ");
-  const shortDescription = description.replace(/^"|"$/g, "").split(/[.—]/)[0].trim().slice(0, 64).replace(/[,:;\s]+$/, "");
-  const agentsDir = path.join(skillsDir, entry.name, "agents");
+  const shortDescription = description.replace(/^"|"$/g, "").split(/[.—]/)[0].trim().replace(/^(.{1,64})(?:\s.*|$)/, "$1").slice(0, 64).replace(/[,:;\s]+$/, "");
   fs.mkdirSync(agentsDir, { recursive: true });
   fs.writeFileSync(path.join(agentsDir, "openai.yaml"), `interface:\n  display_name: ${yamlString(displayName)}\n  short_description: ${yamlString(shortDescription.length >= 25 ? shortDescription : `${shortDescription} workflows and guidance`)}\n  default_prompt: ${yamlString(`Use $${entry.name} to help with this request.`)}\n`);
 }

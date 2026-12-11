@@ -14,7 +14,7 @@
 -- SAFE: nullable column, no default (instant, no table rewrite)
 ALTER TABLE users ADD COLUMN avatar_url text;
 
--- SAFE in PG 11+: column with a DEFAULT (instant, stored as metadata)
+-- A constant default avoids a table rewrite on PG 11+. DDL still takes a lock.
 ALTER TABLE users ADD COLUMN is_active boolean DEFAULT true;
 
 -- DANGEROUS: NOT NULL without default (scans entire table)
@@ -29,11 +29,12 @@ ALTER TABLE users ADD COLUMN bio text NOT NULL;
 -- CONCURRENTLY doesn't lock the table for writes
 CREATE INDEX CONCURRENTLY idx_orders_email ON orders (email);
 
--- Check if it succeeded (CONCURRENTLY can fail silently):
+-- If the build errors, check for an invalid index before retrying:
 SELECT indexrelid::regclass, indisvalid
-FROM pg_index WHERE indexrelid = 'idx_orders_email'::regclass;
+FROM pg_index WHERE indexrelid = to_regclass('idx_orders_email');
 -- indisvalid = true → good
--- indisvalid = false → DROP INDEX idx_orders_email; and retry
+-- For an invalid standalone index, DROP INDEX CONCURRENTLY idx_orders_email;
+-- then retry outside a transaction after addressing the build error.
 ```
 
 ### Renaming a column

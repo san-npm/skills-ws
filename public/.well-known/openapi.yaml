@@ -10,12 +10,12 @@ info:
     markdown body is served at /.well-known/agent-skills/<name>/SKILL.md.
   contact:
     name: skills.ws
-    url: https://skills.ws/
+    url: https://www.skills.ws/
   license:
     name: MIT
     url: https://github.com/san-npm/skills-ws/blob/main/LICENSE
 servers:
-  - url: https://skills.ws
+  - url: https://www.skills.ws
 paths:
   /skills.json:
     get:

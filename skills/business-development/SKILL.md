@@ -31,7 +31,7 @@ description: "BD strategy for B2B SaaS: partner scoring, compliance-safe outreac
 | Region | Cold email to a business contact | Source of truth |
 |--------|----------------------------------|-----------------|
 | US (CAN-SPAM) | Allowed without prior consent, but requires accurate `From`/`Subject`, a physical postal address, and a working opt-out honored within 10 business days. | ftc.gov — CAN-SPAM compliance guide |
-| EU/EEA (GDPR + ePrivacy) | Email to a *named individual* needs a lawful basis. **Legitimate interest** can work for B2B prospecting if the offer is relevant to their role and you pass a balancing test + provide easy opt-out; some member states (e.g. DE, IT) effectively require opt-in. Generic role aliases (`info@`, `sales@`) are lower-risk. | gdpr.eu / your national DPA; verify per-country as of Jun 2026 |
+| EU/EEA | Check the recipient country’s implementation of ePrivacy Article 13 before sending commercial email. Record consent or the specific national exception that permits the contact and the GDPR basis for processing personal data. Honor objections to direct marketing. | [ePrivacy Directive](https://eur-lex.europa.eu/eli/dir/2002/58/oj/eng) and [GDPR, Article 21](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng) |
 | UK (UK GDPR + PECR) | Similar to EU; the "soft opt-in" and corporate-subscriber rules under PECR apply. | ico.org.uk |
 | California (CCPA/CPRA) | Not a spam law per se, but honor opt-out/"Do Not Sell or Share" and disclose data use; CPRA expanded this. | oag.ca.gov/privacy/ccpa |
 | Canada (CASL) | One of the strictest: generally requires express or implied consent before commercial email. | ised-isde.canada.ca, Canada's Anti-Spam Legislation page (fightspam.gc.ca redirects there) |
@@ -44,15 +44,13 @@ description: "BD strategy for B2B SaaS: partner scoring, compliance-safe outreac
 - **Personalize at least one line** with a specific, verifiable observation — generic merge-tag blasts both convert worse and read as spam to filters.
 
 **Deliverability (so touches actually land — 2026 practice):**
-- **Authenticate the sending domain**: SPF, DKIM, and a **DMARC** policy with alignment. Google/Yahoo (since 2024) and Microsoft Outlook (rolled out 2025) require this plus one-click unsubscribe for **bulk senders** — those crossing ~5,000 messages/day to that provider — but apply the same hygiene below that threshold. Verify yours at a DMARC checker before any campaign.
+- **Authenticate the sending domain** with SPF, DKIM and aligned DMARC. [Gmail](https://support.google.com/a/answer/14229414) counts mail from the same primary domain to personal Gmail accounts in a 24-hour period, with bulk status at about 5,000 messages. [Yahoo](https://senders.yahooinc.com/faqs/) assesses sending volume and does not publish a numerical threshold. [Outlook.com](https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730) requires SPF, DKIM and DMARC for domains sending more than 5,000 messages per day and rejects mail that fails its authentication requirements. Microsoft recommends a visible, functional unsubscribe link.
 - **Use a dedicated/subdomain sender** (e.g. `outreach.yourco.com`), not your primary domain, so a reputation hit doesn't burn your main email.
 - **Warm new mailboxes** for 2–4 weeks and cap volume: a fresh inbox should send ~20–40/day ramping up; keep cold volume modest per mailbox/day and split across mailboxes rather than blasting from one.
 - **Keep spam complaint rate < 0.1%** (Google's recommended target; 0.3% is the Gmail/Yahoo enforcement ceiling, verify current values at the postmaster docs). Pause and diagnose if bounces or complaints spike.
 - Send plain-text-leaning emails, minimal links, no tracking-pixel-heavy templates, no misleading subject lines.
 
-**LinkedIn limits (as of Jun 2026 — verify against current LinkedIn terms, automation tooling is against ToS):**
-- Connection requests are rate-limited (LinkedIn has enforced a weekly cap, commonly cited around ~100–200/week and lower for new/free accounts). Treat any hard number as approximate and ramp slowly — over-limit behavior triggers temporary restrictions or bans.
-- Don't use unauthorized automation/scraping tools; they risk permanent account loss. Manual, personalized connects + comments only.
+**LinkedIn invitations.** Send relevant invitations manually. If LinkedIn restricts an account, pause and follow its instructions. Its published guidance describes limits without specifying a weekly quota. [Invitation limits](https://www.linkedin.com/help/linkedin/answer/a550555) and [User Agreement](https://www.linkedin.com/legal/user-agreement)
 
 **When to STOP outreach (do not keep "nurturing"):**
 - They asked to stop, replied "not interested", or unsubscribed → suppress permanently.

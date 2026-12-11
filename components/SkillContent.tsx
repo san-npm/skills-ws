@@ -50,13 +50,12 @@ export default function SkillContent({ content, skillName }: { content: string; 
             </pre>
           ),
           a: ({ href, children }) => {
-            const isExternal = Boolean(href && /^https?:\/\//i.test(href));
-            const isSkillResource = Boolean(href && /^(?:references\/|scripts\/|assets\/|reference\.md$)/.test(href) && !href.includes(".."));
-            const safeHref = isExternal
-              ? href
-              : isSkillResource
-                ? `/.well-known/agent-skills/${encodeURIComponent(skillName)}/${href}`
-                : "#";
+            const sibling = href?.match(/^\.\.\/([a-z0-9-]+)\/SKILL\.md$/);
+            const resource = href && /^(?:references\/|scripts\/|assets\/|reference\.md$)/.test(href) && !href.includes("..");
+            const safeHref = sibling ? `/skills/${sibling[1]}` : resource
+              ? `/.well-known/agent-skills/${encodeURIComponent(skillName)}/${href}`
+              : href && /^https?:\/\//i.test(href) ? href : undefined;
+            if (!safeHref) return <>{children}</>;
             return (
               <a href={safeHref} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
                 {children}

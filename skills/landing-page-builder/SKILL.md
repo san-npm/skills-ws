@@ -1,10 +1,10 @@
 ---
 name: landing-page-builder
-description: "Build and revise high-converting SaaS/product/service/lead-gen landing pages: intake, copy, responsive layout, CTAs, proof sections, FAQ, and implementation-ready HTML/Tailwind/React. Use when asked to build, design, write, or improve a landing page, hero, or marketing page, or to turn an offer or brief into shippable page code."
+description: "Build and revise SaaS/product/service/lead-gen landing pages: intake, copy, responsive layout, CTAs, proof sections, FAQ, and implementation-ready HTML/Tailwind/React. Use when asked to build, design, write, or improve a landing page, hero, or marketing page, or to turn an offer or brief into shippable page code."
 ---
 # Landing Page Builder
 
-Take a product or offer and ship a complete, accessible, fast, high-converting landing page: intake → copy → layout → runnable code → conversion QA. This skill carries the full section template library and conversion principles inline — there are no external reference files to fetch.
+Take a product or offer and ship a complete, landing page with accessible controls and measurable conversion goals: intake → copy → layout → runnable code → conversion QA. Open the bundled references for section templates, implementation details and conversion checks.
 
 This skill owns the **whole page build**. For deeper specialization, hand off to siblings:
 - Headline/body copy frameworks at scale → `copywriting`

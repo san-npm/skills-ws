@@ -4,7 +4,7 @@ description: "Content program strategy — topic clusters, entity-first briefs, 
 ---
 # Content Strategy
 
-A content *program* discipline: decide what to publish, brief it so it actually ranks and gets cited, schedule it, score it, and prune it. This skill owns clusters, briefs, the calendar operating model, scoring, gap analysis, repurposing, and AI-search discovery for content.
+A content *program* discipline: decide what to publish, brief it for its intended readers, schedule it, score it, and prune it. This skill owns clusters, briefs, the calendar operating model, scoring, gap analysis, repurposing, and AI-search discovery for content.
 
 For the technical SEO layer (schema/JSON-LD, Core Web Vitals, hreflang, indexing, robots) see the `seo-geo` sibling skill — do not re-derive it here. For programmatic page generation at scale see `programmatic-seo`. For the writing craft itself see `copywriting`; for CMS/blog plumbing see `blog-engine`; for the analytics wiring referenced below see `search-console` and `google-analytics`.
 

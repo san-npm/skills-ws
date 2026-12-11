@@ -3,8 +3,8 @@
 Putting it all together — a **runnable end-to-end demo**. It wires up every flow above, but it deliberately uses in-memory `Map`/`Set` stores so you can run it without a database. **This is not production-safe as written:** restarting the process drops all idempotency records and billing state, so duplicate webhooks would re-provision and re-bill. For production, replace the in-memory stores with the Postgres schema and transactional handlers shown earlier (`users`, `api_keys`, `processed_events`), and follow this webhook architecture:
 
 1. **Verify** the Stripe signature (authentication).
-2. **Persist** the event id (`INSERT ... ON CONFLICT DO NOTHING`) to dedupe.
-3. **Enqueue** the work (durable queue / outbox) and return `200` fast.
+2. **Persist** the authenticated event as a durable inbox row with a unique event ID.
+3. **Acknowledge** only after that work item commits.
 4. **Process idempotently** in a worker; **re-fetch** the current Stripe object (`subscriptions.retrieve`, etc.) as the source of truth rather than trusting possibly-stale or out-of-order payload fields.
 5. **Reconcile** periodically — list recent Stripe events / objects and repair any your handler missed (Stripe only retries for a limited window).
 
@@ -138,7 +138,8 @@ async function routeEvent(event) {
   const obj = event.data.object;
 
   switch (event.type) {
-    case 'checkout.session.completed': {
+    case 'checkout.session.completed':
+    case 'checkout.session.async_payment_succeeded': {
       if (obj.mode !== 'subscription') break;
 
       // Retrieve the subscription once (with expansion) instead of twice
@@ -156,7 +157,8 @@ async function routeEvent(event) {
       const baseItem = sub.items.data.length === 1
         ? sub.items.data[0]
         : sub.items.data.find((it) => it.price.recurring?.usage_type !== 'metered') || sub.items.data[0];
-      const plan = baseItem.price.product?.metadata?.tier || 'pro';
+      const plan = baseItem?.price.product?.metadata?.tier;
+      if (!plan || !['active', 'trialing'].includes(sub.status)) break;
 
       users.set(userId, {
         ...users.get(userId),

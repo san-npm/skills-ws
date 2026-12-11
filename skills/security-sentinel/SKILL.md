@@ -4,9 +4,9 @@ description: "Perform multi-source runtime threat triage for unknown links, send
 ---
 # Security Sentinel
 
-> Disambiguation: this skill = runtime threat intel. For defensive code patterns see `security-hardening`. For active offensive testing see `security-pentester`. For deep VirusTotal API workflows see the optional `virustotal` skill (this skill works standalone without it).
+> Disambiguation: this skill = runtime threat intel. For defensive code patterns see `security-hardening`. For assessment report triage see `security-pentester`. For deep VirusTotal API workflows see the optional `virustotal` skill (this skill works standalone without it).
 
-Autonomous threat detection and response. Scan URLs, wallets, domains, emails, and contracts before trusting them.
+Inspect reputation evidence for URLs, wallets, domains, emails and contracts. Minimize the indicator shared with each provider and keep unreported or insufficient evidence distinct from a positive finding.
 
 ## Safety gate
 

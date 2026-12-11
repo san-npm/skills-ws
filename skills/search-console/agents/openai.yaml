@@ -1,4 +1,4 @@
 interface:
   display_name: "Search Console"
-  short_description: "Google Search Console expert workflows: Page indexing diagnosis"
+  short_description: "Diagnose indexing and analyze Google Search performance"
   default_prompt: "Use $search-console to help with this request."

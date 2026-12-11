@@ -1,4 +1,4 @@
 interface:
   display_name: "Virustotal"
-  short_description: "Use VirusTotal CLI (`vt`) and Python (`vt-py`) for URL, file, do"
+  short_description: "Interpret VirusTotal reports and threat intelligence"
   default_prompt: "Use $virustotal to help with this request."

@@ -1,4 +1,4 @@
 interface:
   display_name: "Paid Ads"
-  short_description: "Paid advertising on Google (PMax, AI Max), Meta (Advantage+ Shop"
+  short_description: "Plan advertising campaigns and measure conversions"
   default_prompt: "Use $paid-ads to help with this request."

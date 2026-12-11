@@ -13,9 +13,10 @@
 
 ```bash
 # Generate once and store it safely (NOT in git, NOT in shell history files):
+umask 077
+mkdir -p ~/.aleph-deploy/configs
 export FLEET_API_KEY="$(openssl rand -hex 32)"
-echo "FLEET_API_KEY=$FLEET_API_KEY" >> ~/.aleph-deploy/configs/fleet.env   # chmod 600 this file
-chmod 600 ~/.aleph-deploy/configs/fleet.env
+( set -o noclobber; printf 'FLEET_API_KEY=%s\n' "$FLEET_API_KEY" > ~/.aleph-deploy/configs/fleet.env ) || exit 1
 ```
 
 ```bash
@@ -370,9 +371,11 @@ less "$installer_4"  # Review before execution; verify the release checksum/sign
 sh "$installer_4"
 rm -f "$installer_4"
 : "${TAILSCALE_AUTH_KEY:?TAILSCALE_AUTH_KEY required to join the mesh before registering}"
-printf '%s' "$TAILSCALE_AUTH_KEY" > /tmp/ts && chmod 600 /tmp/ts
-tailscale up --auth-key="file:/tmp/ts" --hostname="$NODE_ID"
-rm -f /tmp/ts
+key_file=$(mktemp)
+trap 'rm -f "$key_file"' EXIT
+printf '%s' "$TAILSCALE_AUTH_KEY" > "$key_file"
+tailscale up --auth-key="file:$key_file" --hostname="$NODE_ID"
+rm -f "$key_file"
 # Confirm we actually have a mesh IP before going any further.
 for _ in $(seq 1 12); do
   TS_IP="$(tailscale ip -4 2>/dev/null || true)"
@@ -501,9 +504,11 @@ curl -fsSL https://tailscale.com/install.sh -o "$installer_6"
 less "$installer_6"  # Review before execution; verify the release checksum/signature when published.
 sh "$installer_6"        # official, OS-detecting installer
 rm -f "$installer_6"
-printf '%s' "$TAILSCALE_AUTH_KEY" > /tmp/ts && chmod 600 /tmp/ts
-tailscale up --auth-key="file:/tmp/ts" --hostname="$(hostname)"
-rm -f /tmp/ts
+key_file=$(mktemp)
+trap 'rm -f "$key_file"' EXIT
+printf '%s' "$TAILSCALE_AUTH_KEY" > "$key_file"
+tailscale up --auth-key="file:$key_file" --hostname="$(hostname)"
+rm -f "$key_file"
 # Re-point the fleet manager at the Tailscale interface and restart it.
 TS_IP="$(tailscale ip -4)"
 sed -i "s/^BIND_HOST=.*/BIND_HOST=${TS_IP}/" /etc/fleet-manager.env
@@ -673,7 +678,14 @@ less "$installer_9"  # Review before execution; verify the release checksum/sign
 sh "$installer_9"
 # file: pattern keeps the auth key out of the process list (see Tailscale section)
 rm -f "$installer_9"
-[[ -n "${TAILSCALE_AUTH_KEY:-}" ]] && { printf '%s' "$TAILSCALE_AUTH_KEY" > /tmp/ts && chmod 600 /tmp/ts && tailscale up --auth-key="file:/tmp/ts" --hostname="$NODE_ID"; rm -f /tmp/ts; }
+if [[ -n "${TAILSCALE_AUTH_KEY:-}" ]]; then
+  (
+    key_file=$(mktemp) || exit 1
+    trap 'rm -f "$key_file"' EXIT
+    printf '%s' "$TAILSCALE_AUTH_KEY" > "$key_file" || exit 1
+    tailscale up --auth-key="file:$key_file" --hostname="$NODE_ID"
+  ) || exit 1
+fi
 installer_10="$(mktemp)"
 curl -fsSL https://openclaw.ai/install.sh -o "$installer_10"
 less "$installer_10"  # Review before execution; verify the release checksum/signature when published.

@@ -25,23 +25,23 @@ Modifiers: educational/thought-leadership topics pull higher attendance but lowe
 
 ## Platform Selection
 
-Capacity tiers below are plan/license-dependent and change often — **confirm current limits and pricing on each vendor's site before committing** (as of Jun 2026). Numbers shown are the typical *upper* end of paid tiers, not the entry plan.
+Check the host’s actual license for panelists, interactive attendees and view-only streaming separately. Record the contracted limits, event format and restrictions before opening registration. [Zoom capacity rules](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0082083), [Teams event planning](https://learn.microsoft.com/en-us/microsoftteams/plan-town-halls) and [Google Meet live streaming](https://support.google.com/meet/answer/9308630)
 
-| Platform | Best for | Typical max attendees | Notable for |
-|----------------------|------------------------------|-----------------------|----------------------------------------------|
-| Zoom Webinars | B2B, corporate, training | 10k–50k+ (license tier) | Polls/Q&A; breakout rooms are meeting-only / plan-gated, not a webinar default |
-| Zoom Events / Sessions | Multi-session virtual conferences | 50k+ (Events tier) | Hubs, ticketing, expo, multi-track |
-| ON24 | Enterprise demand-gen | Very high (enterprise) | Deep engagement scoring, CRM/MAP integration, analytics |
-| Goldcast | B2B marketing events/series | High (enterprise) | Marketing-native, clip/repurpose tooling, Salesforce/HubSpot |
-| BigMarker | Marketing webinars & summits | ~10k+ | Browser-based, automated/evergreen, landing pages |
-| Livestorm | SMB→mid marketing webinars | ~3k (plan tier) | Browser-based, no install, automation, native analytics |
-| Demio | Marketing-focused SMB | ~3k (plan tier) | Built-in CTAs, handouts, automated webinars |
-| Microsoft Teams Town Hall | Internal / MS-stack orgs | ~10k–20k (license) | Town Hall replaced Live Events; M365 integration |
-| Google Meet (live stream) | G-Workspace orgs | ~100k view-only (edition) | View-only live streaming for large audiences |
-| Riverside | High-quality recording/studio | ~8–10 on-screen + audience | Local progressive-upload HD, strong repurposing |
-| StreamYard / Restream | Multi-platform live, casual | Platform-dependent | Simulcast to YouTube/LinkedIn/etc. |
-| YouTube Live / LinkedIn Live | Top-of-funnel reach, public | Effectively very large | Free/low-cost reach; weak registration & lead capture |
-| Custom (Webflow page + OBS → CDN/host) | Full brand control | Bounded by your streaming host/CDN | Not "unlimited" by itself — see architecture note below |
+| Platform | Best for | Notable for |
+| ---------------------- | ------------------------------ | ---------------------------------------------- |
+| Zoom Webinars | B2B, corporate and training events | Check Q&A, polling and breakout capabilities on the host’s webinar license. |
+| Zoom Events / Sessions | Multi-session virtual conferences | Hubs, ticketing, expo, multi-track |
+| ON24 | Enterprise demand-gen | Deep engagement scoring, CRM/MAP integration, analytics |
+| Goldcast | B2B marketing events/series | Marketing-native, clip/repurpose tooling, Salesforce/HubSpot |
+| BigMarker | Marketing webinars & summits | Browser-based, automated/evergreen, landing pages |
+| Livestorm | SMB→mid marketing webinars | Browser-based, no install, automation, native analytics |
+| Demio | Marketing-focused SMB | Built-in CTAs, handouts, automated webinars |
+| Microsoft Teams Town Hall | Internal / MS-stack orgs | Town Hall replaced Live Events; M365 integration |
+| Google Meet (live stream) | G-Workspace orgs | View-only live streaming for large audiences |
+| Riverside | High-quality recording/studio | Local progressive-upload HD, strong repurposing |
+| StreamYard / Restream | Multi-platform live, casual | Simulcast to YouTube/LinkedIn/etc. |
+| YouTube Live / LinkedIn Live | Top-of-funnel reach, public | Free/low-cost reach; weak registration & lead capture |
+| Custom (Webflow page + OBS → CDN/host) | Full brand control | Not "unlimited" by itself — see architecture note below |
 
 **On the "custom" route:** a Webflow landing page plus OBS does *not* deliver unlimited attendance on its own. Real capacity is set by the weakest link in this stack, so design each piece deliberately:
 - **Registration & data:** form + DB/CRM, double opt-in, consent capture (see Compliance).

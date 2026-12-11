@@ -9,7 +9,6 @@ Address common concerns directly:
 - "Cancel within 30 days for full refund" (risk fear)
 - "No setup fees or hidden costs" (pricing fears)
 - "Your data is always exportable" (lock-in concerns)
-```
 
 **Pricing Page Copy Template:**
 ```html
@@ -64,5 +63,4 @@ Address common concerns directly:
 ### Feature Page Copy Structure
 
 **Feature Benefit Translation:**
-```markdown
 # Feature Page Formula

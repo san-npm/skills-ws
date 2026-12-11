@@ -1,10 +1,10 @@
 ---
 name: mcp-server-builder
-description: "Build production MCP servers: tool/resource/prompt schemas (Zod/Pydantic), Streamable HTTP + stdio (spec 2025-11-25, SSE legacy), OAuth 2.1 bearer auth, FastMCP (Python) and @modelcontextprotocol/sdk (TS), Stripe + x402 v2 monetization, deploy. Use when shipping, monetizing, or deploying an MCP server or wrapping a REST API as tools."
+description: "Build production MCP servers: tool/resource/prompt schemas (Zod/Pydantic), Streamable HTTP + stdio (2026-07-28 protocol, legacy SDK examples), OAuth 2.1 bearer auth, FastMCP (Python) and @modelcontextprotocol/sdk (TS), Stripe + x402 v2 monetization, deploy. Use when shipping, monetizing, or deploying an MCP server or wrapping a REST API as tools."
 ---
 # MCP Server Builder — Production Skill
 
-> **Pick the transport first.** **stdio** for local-process servers (Claude Desktop, CLI). **Streamable HTTP** for everything remote/shared/monetized — `StreamableHTTPServerTransport` in TS (`@modelcontextprotocol/sdk` v1.x), `FastMCP` in Python. The two standard transports are stdio and Streamable HTTP. The old **HTTP+SSE** transport (`/sse` + `/messages`) is **legacy/deprecated** (replaced in spec 2025-03-26, current spec **2025-11-25**); ship it only as a backward-compat appendix for old clients (see §2c).
+Use stdio for a local process and Streamable HTTP for a remote server. In [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog), implement `server/discover`, read the protocol version and client capabilities from request `_meta`, and return `resultType` with results. Current Streamable HTTP uses POST requests, including `subscriptions/listen` for change notifications. Bind any application state to the authorized principal. The SDK v1 references demonstrate compatibility with 2025-11-25 peers.
 
 > Build production-grade Model Context Protocol servers that wrap any REST API into AI-callable tools, with three-tier auth, monetization, and battle-tested deployment.
 

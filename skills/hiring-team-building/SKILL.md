@@ -1,11 +1,11 @@
 ---
 name: hiring-team-building
-description: "Hire and build EU teams: country-by-country labor law (probation, notice, leave, works councils), structured interviews and scorecards, ESOP/equity tax by jurisdiction, cross-border remote setup, team design. Use when writing JDs, designing interviews, drafting offers or contracts, setting up cross-border/remote work, or granting equity in the EU."
+description: "Hire and build EU teams: employment-terms research, probation examples and national-law sources, structured interviews and scorecards, ESOP/equity tax by jurisdiction, cross-border remote setup, team design. Use when writing JDs, designing interviews, drafting offers or contracts, setting up cross-border/remote work, or granting equity in the EU."
 ---
 
 # Hiring & Team Building (EU)
 
-> **Legal & tax disclaimer.** This skill is operational guidance for founders and managers, not legal, tax, or immigration advice. Employment law, social security, equity taxation, and posted-worker rules are national, change frequently, and turn on facts (sector, collective agreement, headcount, contract type). **Engage local employment counsel and a tax advisor before** signing contracts, terminating, running a redundancy/works-council process, setting up cross-border or remote employment, doing a TUPE/asset transfer, or granting equity (ESOP/BSPCE/etc.). Figures below are "as of Jun 2026" reference points — re-verify against the cited official source. For corporate tax, VAT, payroll rates and holding structures see the sibling skill **`eu-tax-accounting`**; for GDPR on candidate data and the EU AI Act treatment of HR/recruitment tools see **`eu-legal-compliance`**.
+> **Legal & tax disclaimer.** This skill is operational guidance for founders and managers, not legal, tax, or immigration advice. Employment law, social security, equity taxation, and posted-worker rules are national, change frequently, and turn on facts (sector, collective agreement, headcount, contract type). **Engage local employment counsel and a tax advisor before** signing contracts, terminating, running a redundancy/works-council process, setting up cross-border or remote employment, doing a TUPE/asset transfer, or granting equity (ESOP/BSPCE/etc.). Use the law in force on the start or grant date and record the applicable national instrument or collective agreement. For corporate tax, VAT, payroll rates and holding structures see the sibling skill **`eu-tax-accounting`**; for GDPR on candidate data and the EU AI Act treatment of HR/recruitment tools see **`eu-legal-compliance`**.
 
 ---
 
@@ -31,24 +31,14 @@ The Directive also caps probation at **6 months** (proportionate and shorter for
 
 > National law usually goes further (mandatory written contract, language, registration with authorities **before** day 1). Always use the local statutory minimum as the floor, the CBA as the next layer, and the contract on top.
 
-### Country reference table — core employment terms (as of Jun 2026)
+### Country-specific employment terms
 
-This inlines the country detail that callers need at the table. **Verify the live position with local counsel and the official sources noted; CBAs frequently override statutory defaults.**
+For each offer, identify the country where the employee habitually works, the type and length of contract, the applicable collective agreement, employee category, tenure and employer headcount. Record the local probation limits, notice, paid leave, employee-representation duties and dismissal procedure. [EURES living and working conditions by country](https://eures.europa.eu/living-and-working/living-and-working-conditions_en)
 
-| Country | Probation (typical max) | Statutory notice (employer, by tenure) | Statutory min paid leave | Works council / employee rep trigger | Notable hiring traps |
-|---|---|---|---|---|---|
-| **Germany (DE)** | 6 months | 4 weeks rising with tenure to **7 months** (>20 yrs) under §622 BGB | 20 days (5-day wk); ~24–30 typical via CBA | **Betriebsrat** electable from **5** employees; co-determination escalates | Kündigungsschutz (unfair-dismissal protection) applies in firms **>10** staff after 6 months — termination needs a legally valid ground + often a works-council hearing |
-| **France (FR)** | CDI: 2 mo (workers/employees) up to 4 mo (cadres), renewable once | 1 mo (6 mo–2 yr) / 2 mo (>2 yr); CBA often more | 25 working days (5 wk) + RTT days | **CSE** mandatory from **11** employees (expanded duties ≥50) | Heavy CBA coverage (*convention collective*); dismissal needs *cause réelle et sérieuse* + procedure; *rupture conventionnelle* is the common amicable exit |
-| **Netherlands (NL)** | Max **1 mo** (contract <2 yr) / **2 mo** (≥2 yr or permanent); **none** if contract ≤6 mo | 1 mo (<5 yr) → up to 4 mo (≥15 yr); + *transitievergoeding* severance from day 1 | 4× weekly hours (**20 days** f/t) statutory; ~25 typical | **OR** (works council) mandatory from **50** employees | Dismissal needs **UWV permit or court** approval (no at-will); chain rule: 3 fixed-terms / 3 yrs → permanent |
-| **Ireland (IE)** | No statutory cap; commonly 6 mo (12 mo unfair-dismissal qualifying period) | 1 wk (13 wk–2 yr) → 8 wk (>15 yr) | **4 weeks** (20 days) | No general statutory works council; EU info-&-consultation from 50 | Unfair Dismissals Act protection generally after **12 months**; written terms (core 5) due within **5 days** |
-| **Spain (ES)** | 2 mo (>25-staff firms) / 6 mo for *técnicos titulados* | Statutory **15 days**; severance is the lever (see below) | **30 calendar days** (≈22 working) | Works council from **50**; staff delegates **6–49** | Severance: fair objective dismissal = **20 days/yr** (cap 12 mo); unfair = **33 days/yr** (cap 24 mo). Fixed-term abuse heavily penalised post-2021 reform |
-| **Portugal (PT)** | Permanent: 90 days (180 for complex/trust roles, 240 senior mgmt) | 15–75 days depending on tenure | **22 working days** | Works council ("comissão de trabalhadores") constitutable by employees | Dismissal must be for just cause or collective/objective grounds with process; fixed-term rules tightened in 2023 *Agenda do Trabalho Digno* |
-| **Belgium (BE)** | **No probation** (abolished 2014) — use a short notice period instead | Notice in **weeks**, rising with tenure (*Eenheidsstatuut*); e.g. first months = a few weeks | 20 days (legal) + extralegal/CBA | **CPPW/CE** from **50**; safety committee from 50 | Language law: contract must be in the region's language (NL in Flanders, FR in Wallonia, either in Brussels) or it can be void |
-| **Poland (PL)** | Max **3 months** | 2 wk (<6 mo) / 1 mo (6 mo–3 yr) / 3 mo (>3 yr) | **20 days** (<10 yr service) / **26 days** (≥10 yr, incl. education) | Works council from **50** (on employee request) | 2023 reform added remote-work + control-of-sobriety rules and stronger fixed-term justification/notice parity |
-| **Luxembourg (LU)** | 2 wk–6 mo (scales with salary band) | 2 mo (<5 yr) / 4 mo (5–10 yr) / 6 mo (≥10 yr) | **26 days** (since 2019) | *Délégation du personnel* mandatory from **15** employees | Strong dismissal protection; large cross-border workforce (FR/BE/DE *frontaliers*) → social-security coordination is routine, not exotic |
-| **Italy (IT)** | Up to 6 mo (by category/CCNL) | Notice + severance (**TFR**) accrue; notice per CCNL | **4 weeks** (≈20–26 days/CCNL) | **RSU/RSA** union reps; from 15 staff *Statuto dei Lavoratori* protections | Art. 18 / Jobs Act reinstatement regime is litigated and evolving — get local counsel before any dismissal |
+Two examples illustrate why the contract details matter.
 
-> Severance, dismissal procedure, and CBA obligations are where cross-border hires get expensive. Treat NL, ES, FR, DE as "no at-will" jurisdictions: budget time and money for any exit.
+- Ireland generally limits probation to six months. The statute provides specific exceptions and treats fixed-term contracts separately. [Irish regulations, sections 10 and 14](https://www.irishstatutebook.ie/eli/2022/si/686/made/en/pdf)
+- Luxembourg’s minimum trial period is two weeks. The maximum can be three, six or twelve months according to qualification and indexed pay criteria. An additional limit applies to fixed-term contracts. [Luxembourg labour inspectorate](https://itm.public.lu/fr/questions-reponses/droit-travail/periode-essai/a/a3.html)
 
 ### Working time — what the Directive actually allows
 
@@ -199,21 +189,9 @@ Cross-border remote is **not one problem — it's six**, and they have different
 
 Hiring an "independent contractor" who is in practice integrated, controlled, and economically dependent on you is **misclassification** — and EU enforcement is tightening (e.g. the EU **Platform Work Directive**, adopted 2024, introduces a rebuttable **presumption of employment** for platform work, transposition due ~2026; many states already apply substance-over-form tests). Consequences: back-payment of social contributions and wage tax, leave/severance entitlements, fines, and personal/director liability in some states. **Decide on substance (control, integration, exclusivity, who bears risk), not the label on the invoice**, and get advice before scaling a contractor model.
 
-### Right to disconnect — by jurisdiction (as of Jun 2026)
+### Working hours and the right to disconnect
 
-The "right to disconnect" lets employees switch off outside working hours without penalty. There is **no single EU statute** (the European Parliament asked the Commission for a directive in 2021; a Commission proposal has been folded into the broader social-partner / telework discussions and is **not yet binding EU law** — verify current status at <https://eur-lex.europa.eu>). National positions differ:
-
-| Country | Status (as of Jun 2026) | Mechanism |
-|---|---|---|
-| **France** | In force since **2017** (Loi Travail, Art. L2242-17) | Mandatory negotiation in firms ≥50; policy/charter on after-hours connection |
-| **Belgium** | In force | Public sector + firms **≥20** must agree disconnection arrangements (2022 Labour Deal) |
-| **Portugal** | In force since **2021/22** | Employer **may not contact** staff outside hours except force majeure; penalties apply |
-| **Spain** | In force since **2018** | Digital-rights law (LOPDGDD Art. 88) — internal disconnection policy required |
-| **Ireland** | **Code of Practice (2021)** — not a standalone statute | Admissible in WRC proceedings; not a direct penalty regime |
-| **Italy** | For **agile/smart work** (Law 81/2017) | Disconnection terms set in the individual smart-work agreement |
-| **Germany / Netherlands / Poland** | **No dedicated statute** as of Jun 2026 | Governed by working-time/rest rules + collective agreements; proposals debated |
-
-> Action: even where not mandatory, publish a written after-hours/availability policy — it reduces working-time and overtime disputes and supports well-being. Re-verify each country before relying on it; this area is moving.
+Document normal contact hours, any agreed on-call duties, time recording, overtime and escalation contacts. Check the national rules and applicable collective agreement for the employee’s work location. Ireland’s Workplace Relations Commission publishes a code of practice employers can use when setting an after-hours policy. [Irish right-to-disconnect code](https://www.workplacerelations.ie/en/what_you_should_know/codes_practice/code-of-practice-for-employers-and-employees-on-the-right-to-disconnect.pdf) · [European Commission working-time analysis](https://ec.europa.eu/employment_social/employment_analysis/esde/2026/Chapter%204.html)
 
 ---
 
@@ -265,36 +243,18 @@ Run a structured check-in at day **30, 60, and 90** (the 90-day one usually = th
 - **levels.fyi**, **Glassdoor** (global), **Figures.hr** and **Ravio** (EU/UK-focused), **Mercer**/**Radford** (enterprise surveys).
 - Benchmark by **role × level × location/market × company stage**. Decide your **target percentile** (e.g. P50 base, P75 for senior/scarce skills) and pay-mix (base/bonus/equity) explicitly.
 
-### EU Pay Transparency — status by jurisdiction (as of Jun 2026)
+### EU pay transparency
 
-Two layers apply, and they are **live now in several countries**, not only in 2027:
+**EU Pay Transparency Directive (EU) 2023/970.** The national transposition deadline was 7 June 2026. Check the applicable country's implementing law. Article 5 addresses applicants’ right to initial pay or a range early enough for informed negotiation and prohibits asking about pay history. Under Article 10, a joint pay assessment is required where reporting shows a difference in average pay of at least 5% in any worker category, the employer cannot justify it on objective gender-neutral grounds, and the difference remains unremedied six months after reporting. Article 9 phases in reporting by employer size. [Directive (EU) 2023/970](https://eur-lex.europa.eu/eli/dir/2023/970/oj/eng)
 
-**1. EU Pay Transparency Directive (EU) 2023/970** — transposition deadline **7 June 2026** (i.e. essentially now). Once national laws are in force, expect: candidates' **right to pay information before/at interview** and a **ban on asking salary history**; reporting of the gender pay gap (phased by size — broadly employers **≥150** report from 2027, **≥100** from 2031, with member states able to go further/faster); a **joint pay assessment** if an unjustified gap **>5%** can't be explained; and **shift of the burden of proof** to the employer in equal-pay claims.
+For a vacancy, check applicable pay-range disclosure timing and salary-history rules. For payroll reporting, check worker categories, employee counts, reporting periods and the national submission deadline separately. Record the domestic rule and its date. [National transposition measures for Directive 2023/970](https://eur-lex.europa.eu/legal-content/EN/NIM/?uri=CELEX%3A32023L0970)
 
-**2. Pre-existing national pay-transparency rules already in force** (examples; verify locally):
+### Tax treatment of employee equity
 
-| Country | What's already required (as of Jun 2026) |
-|---|---|
-| **Ireland** | Gender Pay Gap reporting; threshold lowering toward **50** employees |
-| **Germany** | *Entgelttransparenzgesetz* — individual right to pay info in firms **>200**; reporting duties for large firms |
-| **France** | **Index Égalité** annual gender-equality score (firms ≥50), penalties for low scores |
-| **Spain** | Mandatory pay register & equality plan (firms ≥50) |
-| **Sweden / others** | Annual pay surveys / equality mapping |
+Record the instrument, award date, grantor, exercise price, valuation, employee residence, periods of cross-border work and any qualifying scheme. Model grant, vesting, exercise, sale and departure separately. A tax charge can arise before the employee receives cash.
 
-> Practical, defensible defaults regardless of country: **publish salary ranges in every posting, never ask for salary history, run an annual pay-equity audit, and document the objective criteria** (level, skills, location) behind pay. Confirm the exact transposed obligation per country at <https://eur-lex.europa.eu> and the national labour ministry.
-
-### ESOP / employee equity — tax by jurisdiction (as of Jun 2026)
-
-> **This table is a planning starting point only.** Equity taxation depends on the instrument (options vs RSUs vs *BSPCE* vs virtual/phantom), grant/vesting/exercise/sale timing, eligibility conditions, and **social contributions** — which often dwarf the headline income-tax line. **Always get local employment + tax counsel before granting.** The core problem to design around is **"dry income"**: tax due at exercise/vesting when the employee has no cash and the shares are illiquid.
-
-| Country | Common instrument | Taxable event(s) | Headline treatment + the parts the simple version omits |
-|---|---|---|---|
-| **Germany (DE)** | Options / virtual; **§19a EStG** deferral | Normally at exercise (taxed as employment income); **§19a** can defer the wage-tax on transferred shares | **§19a deferral conditions are NOT just "revenue <€100M."** The deferral applies to qualifying employer shares and, post **Zukunftsfinanzierungsgesetz (2024)**, broadened SME thresholds and a longer deferral horizon (deferral commonly to **~15 years**, sale, or leaving the employer). Eligibility tests look at company **age, headcount, and turnover/balance-sheet** size — verify the current thresholds with a German tax advisor; gains on sale are then taxed (capital income / part-exemption rules may apply). |
-| **France (FR)** | **BSPCE** (qualifying startups) | At **sale** of shares (no tax at grant/exercise for qualifying BSPCE) | Gain split into the BSPCE "acquisition gain" (employment-linked) + any later capital gain. The **flat 12.8% income-tax PFU is only part of it — add 17.2% social levies (≈30% total "flat tax")**, and the favourable rate depends on **≥3 years' seniority** and the company meeting BSPCE eligibility (age, listing, ownership, activity). Non-qualifying instruments (stock options/AGA) follow different, often harsher, regimes. |
-| **Netherlands (NL)** | Stock options | Since **1 Jan 2023**: employee may **elect to defer** taxation from exercise to the moment the shares become **tradeable** (liquidity), instead of being taxed at exercise | Removes much of the dry-income problem, but the taxable benefit is still **employment income** (box 1, up to ~49.5%) and subject to conditions/elections; later disposal may fall under box 2/3. Confirm the current rules with a Dutch advisor. |
-| **Ireland (IE)** | **KEEP** scheme options (SMEs) | Qualifying KEEP gains taxed at **CGT (33%) on sale**, not income tax/USC/PRSI at exercise | KEEP has **strict eligibility** (qualifying company size/sector, qualifying employee, holding/working conditions, option limits) and has been repeatedly tweaked — verify current limits with Revenue/advisor. Non-qualifying options are taxed as income at exercise (RTSO). |
-| **Spain (ES)** | Options | Employment income at exercise | **Startup Law (Ley 28/2022)** gives a stock-option exemption **up to €50,000/year** for qualifying startups and can defer the remainder. Eligibility tracks the startup-law definition — see **`eu-tax-accounting`** §Spain. |
-| **Belgium / others** | Options (1999 Stock Option Law model in BE) | BE: often taxed at **grant/acceptance** on a notional benefit | Country-specific and unusual (BE taxing at grant is a notable trap). Always localise. |
+- Ireland distinguishes qualifying KEEP options from unapproved options. Employers generally account for gains on unapproved options exercised since 1 January 2024 through PAYE. Check the scheme conditions, reporting obligation and relevant event date. [Irish Revenue KEEP guidance](https://www.revenue.ie/en/additional-incomes/employment-related-shares/key-employee-engagement-programme-keep/index.aspx) · [Irish Revenue unapproved options guidance](https://www.revenue.ie/en/employing-people/share-schemes/employees/unapproved-options.aspx)
+- German income tax law allows deferral for certain qualifying employee share transfers. Verify the statutory eligibility conditions and the events ending deferral before calculating payroll withholding. [German Income Tax Act, section 19a](https://www.gesetze-im-internet.de/estg/__19a.html)
 
 **Design checklist before any grant:** model the **dry-income** exposure at each event; confirm **social contributions** (employee *and* employer), not just income tax; set vesting + **cliff** and **good/bad-leaver** terms enforceable under local law; decide options vs RSUs vs virtual/phantom per jurisdiction; document a 409A-equivalent **valuation**; and get the grant docs reviewed by local employment + tax counsel.
 

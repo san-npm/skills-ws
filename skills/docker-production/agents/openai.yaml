@@ -1,4 +1,4 @@
 interface:
   display_name: "Docker Production"
-  short_description: "Production Docker: multi-stage builds, security hardening, Build"
+  short_description: "Build and operate Docker images and Compose services"
   default_prompt: "Use $docker-production to help with this request."

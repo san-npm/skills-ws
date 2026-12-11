@@ -77,5 +77,4 @@ Rule of thumb: on a **transactional** surface (cart, pricing CTA for an existing
 ### CTA Placement Strategy
 
 **CTA Frequency & Positioning:**
-```markdown
 # CTA Placement Rules

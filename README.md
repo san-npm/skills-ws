@@ -2,7 +2,7 @@
 
 Agent skills for AI coding assistants. 87 skills across 8 categories — built for OpenClaw, Claude Code, Cursor, Codex, and any agent that supports the SKILL.md format.
 
-**Website:** [skills.ws](https://skills.ws) | **npm:** [skills-ws](https://www.npmjs.com/package/skills-ws) | **Docs:** [llms-full.txt](https://skills.ws/llms-full.txt)
+**Website:** [skills.ws](https://www.skills.ws) | **npm:** [skills-ws](https://www.npmjs.com/package/skills-ws) | **Docs:** [llms-full.txt](https://www.skills.ws/llms-full.txt)
 
 ---
 
@@ -15,7 +15,7 @@ npx skills-ws install all      # install everything
 npx skills-ws list             # list available skills
 ```
 
-Skills are `SKILL.md` files that give AI coding assistants specialized knowledge — workflows, checklists, code patterns, and domain expertise. Install a skill and your agent gains expert-level capability in that domain.
+Skills are `SKILL.md` files that give AI coding assistants specialized knowledge — workflows, checklists, code patterns, and domain expertise.
 
 ---
 
@@ -101,13 +101,13 @@ The CLI auto-detects your agent by probing the skills directories each tool actu
 
 ## Website Features
 
-The [skills.ws](https://skills.ws) website provides:
+The [skills.ws](https://www.skills.ws) website provides:
 
 - **Searchable skill grid** — filter by category, search by name
 - **Individual skill pages** — full SKILL.md content rendered as Markdown
 - **One-click install commands** — copy `npx` command to clipboard
 - **Live npm download counter** — monthly download stats
-- **Security scan status** — skill files are scanned before each release
+- **Skill source links** — inspect each bundle on GitHub
 
 ### Keyboard Shortcuts
 
@@ -168,12 +168,12 @@ skills-ws/
 
 ### Build Output
 
-Static export generates ~90 pages:
+The Next.js build prerenders the catalog pages:
 - Homepage + docs + CLI + FAQ + 404
-- 86 individual skill detail pages
+- 87 individual skill pages and eight category pages
 - XML sitemap
 
-No server needed — deploy to any static host (Vercel, Netlify, GitHub Pages, S3).
+Vercel also handles Markdown content negotiation and response headers.
 
 ---
 
@@ -185,7 +185,7 @@ No server needed — deploy to any static host (Vercel, Netlify, GitHub Pages, S
 - Google Analytics 4 integration
 - `llms.txt` + `llms-full.txt` for AI crawlers
 - `robots.txt` with sitemap reference
-- **IndexNow** instant-indexing for Bing, Yandex, Seznam, Naver & Yep (see below)
+- **IndexNow** URL change notifications for Bing, Yandex, Seznam, Naver & Yep (see below)
 
 ### IndexNow
 
@@ -193,7 +193,7 @@ No server needed — deploy to any static host (Vercel, Netlify, GitHub Pages, S
 engines immediately instead of waiting to be re-crawled.
 
 - **Key file:** `public/81658695aad54ee3a7ce2951b5cb4a4e.txt`, served at
-  `https://skills.ws/81658695aad54ee3a7ce2951b5cb4a4e.txt`
+  `https://www.skills.ws/81658695aad54ee3a7ce2951b5cb4a4e.txt`
 - **Submitter:** `scripts/indexnow-submit.mjs` builds the URL list from
   `skills.json` (kept in lockstep with `app/sitemap.ts`) and POSTs once to the
   shared `api.indexnow.org` endpoint, which fans out to every engine.
@@ -205,21 +205,16 @@ engines immediately instead of waiting to be re-crawled.
 ```bash
 npm run indexnow                      # submit the whole sitemap
 npm run indexnow -- --dry-run         # print payload, send nothing
-npm run indexnow -- /faq /skills/seo  # submit specific paths only
+npm run indexnow -- /faq /skills/seo-geo  # submit specific paths only
 ```
 
 ---
 
 ## Security
 
-Skills are instruction and resource bundles; the CLI only copies them and never executes skill content.
+The npm installer copies each selected skill bundle using Node.js built-ins.
 
-- Zero runtime dependencies in the npm package (no supply chain risk)
-- All skills built in-house, no third-party content
-- Pre-release validation: metadata, context budgets, resource links, hidden-risk patterns, remote installer safety, and client-secret exposure
-- Environment-only credentials (nothing hardcoded)
-- One documented exception to markdown-only: `polymarket-trading` ships an optional `scripts/scan.mjs` helper, run only with your approval
-- Releases are published by the maintainer with 2FA; npm trusted publishing (OIDC) with provenance attestation is planned
+Review optional scripts and their credential requirements before use.
 
 See [SECURITY.md](SECURITY.md) for vulnerability reporting.
 

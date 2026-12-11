@@ -233,7 +233,7 @@ Twenty production workflows. Each is `Trigger → Conditions → Actions`. Build
 
 Sync email/calls/meetings to the timeline — but be honest about what the signals mean in 2026.
 
-- **Email opens are NOT a reliable buying signal.** Apple Mail Privacy Protection (default for Apple Mail users) pre-fetches images, firing a "open" with no human involved; corporate security scanners and Gmail image proxying do the same. Treat opens as **directional aggregate noise**, never as per-contact intent, and never as a scoring trigger or an alert ("they opened it — call now!" is often a false positive).
+- **Email opens.** Apple Mail Privacy Protection can download content in the background when enabled. Image caching and filtering also distort per-contact counts. Score explicit actions such as a reply or requested demo. [Apple’s privacy setting](https://support.apple.com/guide/icloud/use-mail-privacy-protection-mm90f7d05c96/icloud)
 - **Score on real engagement:** *replies*, link clicks to high-intent pages, demo/meeting bookings, form fills, portal logins. These require intent.
 - **Link click tracking** is more reliable than opens but still inflated by URL-defense scanners (Proofpoint, Microsoft Safe Links) that pre-click links — filter known scanner user-agents/IP ranges before trusting clicks.
 - **Consent & lawful basis:** logging a contact's emails and recording calls is processing personal data. Within email **automation/outreach**, honor unsubscribe and consent state (§8); don't enroll `opted_out` contacts. For nurture-flow design see `email-sequence`.
@@ -295,16 +295,14 @@ For deep forecasting models and RevOps dashboards, see `revenue-operations`.
 
 ## 10. Tool Selection
 
-All prices **per user/seat per month, as of Jun 2026** — CRM pricing changes often and varies by region/billing cycle/onboarding fees. **Verify live before recommending** at each vendor's pricing page.
+Compare the price for the seats, currency, billing term and region the team will actually purchase. Request separate prices for implementation, onboarding, telephony, storage and integrations when applicable.
 
-| Tool | Best for | Indicative price (verify) | Where it breaks down |
-|------|----------|---------------------------|----------------------|
-| **HubSpot Sales Hub** | SMB→mid-market wanting marketing+sales in one suite; fast setup | Free tier exists; Starter ~$15–20; Professional ~$100; Enterprise higher. Pro/Enterprise also carry a **mandatory one-time onboarding/Professional Services fee** (often four figures — confirm current amount). Distinguishes **sales seats** vs cheaper **core seats**. | Cost scales fast with seats + contact tiers; non-trivial Pro/Ent onboarding fees; advanced reporting/permissions gated to higher tiers. |
-| **Salesforce Sales Cloud** | Mid-market→enterprise, complex processes, heavy customization | Starter Suite ~$25; Pro Suite ~$100; Enterprise ~$175; Unlimited ~$350; AI (Agentforce) tiers higher. List prices are raised periodically — verify current. | Needs admin/implementation budget; total cost ≫ license once add-ons/integration counted; overkill for small teams. |
-| **Pipedrive** | SMB sales teams wanting a clean, deal-centric pipeline | Lite ~$14; Growth ~$24–39; Premium ~$49; Ultimate ~$79 (tiers renamed Jul 2025; annual billing). No free tier. | Lighter on marketing/service; automation/reporting limited on low tiers; less suited to complex enterprise process. |
-| **Close** | Inside sales / high-volume calling & SMS; SDR teams | Base ~$19; Startup ~$49; Professional ~$99; Enterprise ~$139. Built-in dialer/SMS. | Narrower ecosystem/integrations than HubSpot/Salesforce; less of a marketing/CMS suite. |
-| **Notion / Airtable** | Very early stage or custom non-sales workflows | Free–~$20+ | Not a real CRM: no native sequencing, weak dedupe, manual SLAs, no compliance/RBAC tooling — outgrown fast once you have reps + automation needs. |
+| Sales workflow | What to price and verify |
+|---|---|
+| Shared sales and marketing records | [HubSpot Sales Hub](https://www.hubspot.com/pricing/sales) seat types, included features and onboarding quote |
+| Custom objects and enterprise workflows | [Salesforce Sales](https://www.salesforce.com/sales/pricing/) edition, implementation, integrations and add-ons |
+| Deal-focused sales pipeline | [Pipedrive](https://www.pipedrive.com/en/pricing) users, reporting and automation entitlements |
+| Calling and messaging inside the CRM | [Close](https://close.com/pricing) seats, calling and messaging usage |
+| Small team using a general-purpose database | Compare permissions, activity logging, deduplication and migration cost against a dedicated CRM |
 
 **Selection criteria (more durable than price):** (1) process complexity & customization needs; (2) need for native marketing/CMS vs sales-only; (3) calling/SMS volume; (4) team size & admin capacity; (5) integration requirements (billing, BI, dialer, enrichment); (6) compliance posture (SOC 2/ISO, DPA, EU data region); (7) realistic *total* cost incl. onboarding/add-ons/implementation — not headline seat price.
-
-> Pricing/plan names shift frequently. Pull current numbers from `hubspot.com/pricing/sales`, `salesforce.com/sales/pricing`, `pipedrive.com/en/pricing`, and `close.com/pricing` before quoting a client.

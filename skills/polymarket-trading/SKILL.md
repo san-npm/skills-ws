@@ -1,6 +1,6 @@
 ---
 name: polymarket-trading
-description: "Analyze sports prediction markets on Polymarket: scan bookmaker odds (The Odds API) for a raw shortlist, then de-vig to true probabilities to find positive-EV favorites, and optionally execute trades after confirmation. Use when the user mentions polymarket, prediction markets, sports betting, scan/place bets, NBA/football odds, positions, redeem, or edge."
+description: "Compare bookmaker odds and Polymarket sports market prices with a read-only scanner. Use to shortlist markets, estimate probabilities after removing the bookmaker margin, check executable order depth and fees, and review an order for a separately configured trading client."
 ---
 
 # Polymarket Sports Prediction Markets
@@ -10,7 +10,7 @@ description: "Analyze sports prediction markets on Polymarket: scan bookmaker od
 > This skill moves real money into a speculative prediction market. **Capital is at risk and you can lose 100% of any stake. There are no guaranteed payouts.** Past results never predict future outcomes, and "high-conviction favorites" lose routinely.
 >
 > - **This is not financial advice.** It is an analysis-and-execution aid only. You are solely responsible for every trade.
-> - **Legality varies by jurisdiction and changes fast.** Prediction-market / event-contract access may be restricted, KYC-gated, or outright illegal where you live. As of mid-2026: the international Polymarket exchange is geoblocked for US IPs (2022 CFTC settlement); a separate **Polymarket US** venue (operated by QCX LLC, a CFTC-regulated DCM) requires **full KYC** and USD settlement; and several US states have challenged or banned prediction markets (e.g. Minnesota ban effective 1 Aug 2026). Verify your own eligibility before doing anything: <https://polymarket.com> and <https://help.polymarket.com>.
+- Check eligibility for the specific Polymarket venue and the trader’s current location before order entry. The international platform documents its geographic restrictions and provides a region check. Use the venue’s terms and onboarding process for account eligibility. [Polymarket geographic restrictions](https://docs.polymarket.com/api-reference/geoblock)
 > - **You must comply with KYC, age limits, the platform Terms of Service, sanctions rules, and local gambling law.** Do not attempt to bypass geoblocks or KYC.
 > - **You are responsible for your own taxes and record-keeping** on any winnings/losses. Consult a qualified professional.
 > - **Practice responsible gambling.** Set a hard bankroll and loss limit, never stake money you cannot afford to lose, and stop when you hit your limit. (US: 1-800-GAMBLER.)
@@ -65,7 +65,7 @@ Set these in your environment. **Never commit a real wallet address, private key
 | Trade client (e.g. `trade.mjs`) | **User-supplied** | Place buy/sell orders on the CLOB | Yes |
 | Redeem helper (e.g. `redeem.mjs`) | **User-supplied** | Redeem resolved winning positions | Yes |
 
-Only `scripts/scan.mjs` is bundled. **The execution/query/redeem clients are NOT shipped** — they move money and must be written and audited by you against the current official SDK. A minimal buy-order template is inlined below in **Step 4: EXECUTE**; the query and redeem helpers are described (with the exact endpoints/contract calls they must make) in **Step 5: TRACK** and **Step 6: REDEEM**. Build all of them on the official client: <https://docs.polymarket.com> (Python `py-clob-client`, TypeScript `@polymarket/clob-client`).
+Only `scripts/scan.mjs` is bundled. **The execution/query/redeem clients are NOT shipped** — they move money and must be written and audited by you against the current official SDK. The order review procedure appears in **Step 4: EXECUTE**; the query and redeem helpers are described (with the exact endpoints/contract calls they must make) in **Step 5: TRACK** and **Step 6: REDEEM**. Build all of them on the official client: <https://docs.polymarket.com> ([TypeScript SDK](https://docs.polymarket.com/getting-started/typescript.md), [Python SDK](https://docs.polymarket.com/getting-started/python.md)).
 
 ---
 
@@ -115,7 +115,7 @@ edge = p − P
 EV per $1 staked ≈ (p / P) − 1 − f      # buy YES at P, pays $1 if it resolves true
 ```
 
-Note: Polymarket charges a taker fee on sports markets (feeRate 0.05, charged by the protocol at match time as fee = shares x feeRate x p x (1 - p)); fold this into f, and verify the current schedule at <https://docs.polymarket.com/trading/fees> before trading.
+Read the fee parameters for the selected market and include fees for the actual order and position size in the expected-value calculation. [Polymarket fee schedule](https://docs.polymarket.com/trading/fees)
 
 - **`edge > 0` and `EV > 0` → tradeable.** PM is pricing the favorite cheaper than its fair probability.
 - **`edge ≤ 0` (PM price ≥ true probability) → NEGATIVE expected value → DO NOT STAKE.** A negative or zero edge means you are paying *at or above* fair value; over many such bets you lose money on average. "Better payouts than a bookmaker" does **not** rescue a negative-EV price — skip it. (This corrects the old, incorrect guidance that near-zero/negative edge was "still fine".)
@@ -150,46 +150,9 @@ Include: sport + date, the de-vigged probability (not raw), executable PM ask, e
 
 ### Step 4: EXECUTE — Place Trades (user-supplied client, requires keys)
 
-There is **no bundled trade script.** Use your own audited client built on the official CLOB SDK. A minimal, safe TypeScript template (do not paste secrets inline — read them from the environment):
+Use the official TypeScript SDK (`@polymarket/client`) for your wallet type. Confirm the market is accepting orders, read its tick size, collateral, trading fee and order-book depth, and compute the available shares at or below the proposed buy limit. A displayed midpoint and a single ask do not establish an executable price for the whole order.
 
-```ts
-// trade.ts — USER-SUPPLIED. Build on the official client and audit before use.
-// npm i @polymarket/clob-client ethers
-import { ClobClient, OrderType, Side } from "@polymarket/clob-client";
-import { Wallet } from "ethers";
-
-const host = "https://clob.polymarket.com";
-const chainId = 137; // Polygon
-const signer = new Wallet(process.env.POLYMARKET_PK!);            // execution key from secret store
-const creds = {
-  key: process.env.POLYMARKET_API_KEY!,
-  secret: process.env.POLYMARKET_API_SECRET!,
-  passphrase: process.env.POLYMARKET_API_PASSPHRASE!,
-};
-const client = new ClobClient(host, chainId, signer, creds);
-
-async function buy(tokenId: string, price: number, sizeUsd: number, dryRun = true) {
-  // Guardrail: confirm executable ask & depth before sending.
-  const book = await client.getOrderBook(tokenId);
-  const bestAsk = book.asks?.length ? Number(book.asks[0].price) : NaN;
-  if (!(price >= bestAsk)) throw new Error(`Limit ${price} below best ask ${bestAsk}; would not fill`);
-  console.log(`worst-case loss if it resolves NO: $${sizeUsd.toFixed(2)} (full stake)`);
-  if (dryRun) { console.log("DRY RUN — not sending", { tokenId, price, sizeUsd }); return; }
-
-  const order = await client.createOrder({
-    tokenID: tokenId,
-    price,                       // limit price you are willing to pay (0–1)
-    side: Side.BUY,
-    size: sizeUsd / price,       // number of shares
-    feeRateBps: 0,
-  });
-  return client.postOrder(order, OrderType.GTC);
-}
-
-// Default to dryRun=true. Flip to false ONLY after explicit user confirmation.
-```
-
-**Validation gate:** Always run dry-run first, show the user the exact command, the executable ask, the size in shares, and the **worst-case loss = full stake**. Execute only after explicit confirmation.
+Present the market and outcome, token ID, side, share count, limit, order lifetime, expected fees and maximum spend. Require approval for these values before asking the wallet to sign. A resting limit order can fill later. [Polymarket trading documentation](https://docs.polymarket.com/trading/overview)
 
 **Post-execution:** Show the order response. If rejected, explain why (insufficient balance, price moved, market closed, etc.).
 
@@ -213,7 +176,7 @@ After a market resolves, redeem winning positions via the CTF contract on Polygo
 | Error | Cause | Fix |
 |---|---|---|
 | `security: SecItemCopyMatching` | Keychain access denied | Unlock Keychain, or set `$ODDS_API_KEY` env var directly |
-| `HTTP 401` from Odds API | Invalid/expired key | Verify the key; if using Keychain: `security find-generic-password -s odds-api-key -a "$KEYCHAIN_ACCOUNT" -w` |
+| `HTTP 401` from Odds API | Invalid/expired key | Check the key in your secret manager. Omit the Keychain CLI password-output flag when inspecting the entry. |
 | `HTTP 429` from Odds API | Out of monthly credits | Wait; check `x-requests-remaining` header; scan fewer sports |
 | Token ID `N/A` | PM lacks this market | Skip — common for smaller football matches |
 | `No results` from PM search | Team-name mismatch | Try alternate names / search the PM UI manually |
@@ -223,7 +186,9 @@ After a market resolves, redeem winning positions via the CTF contract on Polygo
 
 ### The Odds API Quota
 
-The free tier is **500 credits/month** *(as of Jun 2026 — verify current limits and credit costs at <https://the-odds-api.com/#get-access>)*. A simple `h2h`/EU/single-region request costs ~1 credit, but extra regions/markets multiply the cost, so a `--all-sports` scan can consume several credits. To conserve:
+The Odds API Starter plan includes 500 credits per month. For the live odds endpoint, the response headers report the latest request cost and the remaining account quota. The requested markets and regions affect the cost. [Plan allowances](https://the-odds-api.com/#get-access) · [API usage and headers](https://the-odds-api.com/liveapi/guides/v4/)
+
+To conserve:
 - Don't scan repeatedly within an hour.
 - Watch the `x-requests-remaining` response header.
 - Scan only the sport the user asks about when near the limit.

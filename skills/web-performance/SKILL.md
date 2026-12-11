@@ -19,7 +19,7 @@ description: "Core Web Vitals (LCP/INP/CLS) optimization, bundle analysis, cachi
 2. **Inline critical CSS** (eliminate render-blocking)
 3. **Server response <200ms** (TTFB): optimize DB queries, use edge caching
 4. **Avoid lazy-loading above-fold images** — use `loading="eager"` or omit attribute
-5. **Use `fetchpriority="high"`** on LCP element
+5. Set `fetchpriority="high"` on the LCP image when it needs earlier network scheduling. Avoid assigning high priority to competing noncritical images.
 
 ### INP Fixes
 
@@ -261,7 +261,7 @@ npx autocannon -c 100 -d 30 https://example.com/api/data
 
 Lighthouse is **lab data** (one synthetic run); Core Web Vitals are graded on **field data** at the **p75** of real users, segmented by device (mobile is almost always the bottleneck). Always measure both — fix in the lab, verify in the field.
 
-- **CrUX** (Chrome UX Report): the public field dataset Google scores you on. Query the [CrUX API](https://developer.chrome.com/docs/crux) or [PageSpeed Insights](https://pagespeed.web.dev/) for p75 LCP/INP/CLS by URL/origin and form factor. Coverage requires enough traffic; otherwise self-collect.
+- **CrUX** (Chrome UX Report): a public field dataset for eligible Chrome traffic. Query the [CrUX API](https://developer.chrome.com/docs/crux) or [PageSpeed Insights](https://pagespeed.web.dev/) for p75 LCP/INP/CLS by URL/origin and form factor. Coverage requires enough traffic; otherwise self-collect.
 - **`web-vitals` library** for first-party RUM, including attribution (which element/script caused the bad metric):
 
 ```javascript

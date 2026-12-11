@@ -1,11 +1,11 @@
 ---
 name: eu-legal-compliance
-description: "EU digital/data law for product & engineering teams — GDPR, DSA, DMA, EU AI Act, ePrivacy, NIS2, consumer protection, EAA — with article refs, mid-2026 deadlines, penalty tiers, and inline DSAR/DPIA/RoPA/cookie/SCC/AI-classifier checklists. Use when building consent flows, handling DSAR/breach duties, classifying AI systems, or planning an EU compliance roadmap. Not legal advice."
+description: "EU digital/data law for product & engineering teams — GDPR, DSA, DMA, EU AI Act, ePrivacy, NIS2, consumer protection, EAA — with article refs, application dates, penalty tiers, and inline DSAR/DPIA/RoPA/cookie/SCC/AI-classifier checklists. Use when building consent flows, handling DSAR/breach duties, classifying AI systems, or planning an EU compliance roadmap. Not legal advice."
 ---
 
 # EU Legal Compliance
 
-> **Scope & disclaimer.** This skill is an engineering/product-oriented reference for EU-level law as of **June 2026**. It is **not legal advice** and does not replace a qualified EU data-protection lawyer or your DPO. EU regulations apply directly, but **directives** (NIS2, EAA, ePrivacy, consumer directives) are transposed into **national law** that varies by member state — always check the local implementing act and the lead/competent authority for your establishment. Engage counsel for: high-risk processing, cross-border transfers, breach notifications, AI Act high-risk/GPAI classification, M&A/data deals, regulator inquiries, and any consumer-facing contract terms.
+> **Scope & disclaimer.** This skill is an engineering/product-oriented reference for EU-level law with dated implementation guidance. It is **not legal advice** and does not replace a qualified EU data-protection lawyer or your DPO. EU regulations apply directly, but **directives** (NIS2, EAA, ePrivacy, consumer directives) are transposed into **national law** that varies by member state — always check the local implementing act and the lead/competent authority for your establishment. Engage counsel for: high-risk processing, cross-border transfers, breach notifications, AI Act high-risk/GPAI classification, M&A/data deals, regulator inquiries, and any consumer-facing contract terms.
 >
 > **Controller vs processor.** Most obligations below differ by role. A **controller** decides the purposes and means of processing (Art. 4(7)); a **processor** acts only on documented controller instructions (Art. 4(8)). Joint controllers (Art. 26) need an arrangement allocating responsibilities. Identify your role per processing activity *before* applying any checklist — it changes who answers DSARs, who notifies breaches, and who signs which contract (controller↔processor needs an Art. 28 DPA).
 
@@ -114,7 +114,7 @@ Required for controllers/processors with ≥250 employees, **or** where processi
 | **BCRs** (Art. 47) | Valid, DPA-approved, costly/slow | Intra-group transfers for large orgs |
 | **Derogations** (Art. 49) | Narrow, case-by-case | Explicit consent, contract necessity, legal claims — **not** for repetitive/systematic transfers |
 
-> **DPF caveat (as of Jun 2026):** the EU–US Data Privacy Framework remains in force but is under legal/political challenge (a "Schrems III"-type action is foreseeable). Don't make it your *only* US transfer mechanism — keep SCCs + TIA as a fallback. Verify a US importer's live certification at the official DPF list (dataprivacyframework.gov) and confirm the data type is covered. Check current adequacy decisions at the Commission's adequacy page before relying on one.
+The EU–US Data Privacy Framework adequacy decision covers participating US commercial organizations. Verify the recipient’s active listing and the data covered before relying on the decision. For other transfers, identify the applicable GDPR Chapter V mechanism. [Commission adequacy decisions](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en) · [DPF participant list](https://www.dataprivacyframework.gov/list)
 
 **Transfer Impact Assessment (TIA) checklist** (required alongside SCCs/Art. 46 tools, per *Schrems II* / EDPB Recommendations 01/2020):
 1. **Map the transfer** — exporter, importer, data categories, purpose, onward transfers, transit countries, processing locations (incl. sub-processors and support access from abroad).
@@ -184,7 +184,7 @@ Required for controllers/processors with ≥250 employees, **or** where processi
 | **2 Dec 2027** | **Annex III high-risk** systems (deferred from 2 Aug 2026 by the Digital Omnibus) |
 | **2 Aug 2028** | **Annex I high-risk** systems (AI that is a safety component of, or itself, a product already covered by EU product-safety law, e.g. machinery, medical devices, toys); deferred from 2 Aug 2027 by the Digital Omnibus |
 
-> Treat dates as the current schedule verified on 7 Aug 2026. The **Digital Omnibus on AI** entered into force on **27 Jul 2026**; it also adds prohibitions on AI that generates non-consensual intimate content or CSAM. Verify against the current EUR-Lex text before relying on a date for go-live planning.
+The amending text is [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng). The **Digital Omnibus on AI** entered into force on **27 Jul 2026**; it also adds prohibitions on AI that generates non-consensual intimate content or CSAM. Verify against the current EUR-Lex text before relying on a date for go-live planning.
 
 | Risk Level | Examples | Requirements |
 |------------|----------|-------------|
@@ -236,7 +236,7 @@ Required for controllers/processors with ≥250 employees, **or** where processi
 
 ## NIS2 Directive (2022/2555)
 
-**Directive — transposed into national law.** The transposition deadline was **17 Oct 2024**, but as of Jun 2026 several member states transposed **late**; some implementing laws and the entity-registration regimes are still bedding in (the Commission opened infringement proceedings against laggards in 2024–25). **Check your member state's NIS2 act and its competent authority/registration portal**, and whether you must self-register as an essential/important entity. Applies to medium+ entities in listed sectors (energy, transport, banking, health, digital infrastructure, ICT service management, public admin, etc.); "**essential**" vs "**important**" entities differ mainly in supervision intensity and penalty ceilings, not in baseline duties.
+Member states were due to transpose NIS2 by 17 October 2024. Identify the applicable national act and authority, then check sector, entity size, exceptions and any registration obligation. Classification as essential or important affects supervision and sanctions. [Commission NIS2 guidance](https://digital-strategy.ec.europa.eu/en/policies/nis2-directive)
 
 **Risk-management measures (Art. 21):** an all-hazards baseline incl. risk-analysis policies, incident handling, business continuity/backups & crisis management, **supply-chain security**, vuln handling & disclosure, security testing/audits, **cryptography & encryption** policies, access control & MFA, and HR security.
 
@@ -257,7 +257,7 @@ Trigger: report **significant incidents** (serious operational disruption / fina
 
 ## European Accessibility Act (Directive 2019/882)
 
-**Now in force — the obligation date was 28 June 2025**, so as of Jun 2026 in-scope products/services placed on the EU market must **already be accessible**; treat this as **ongoing compliance + remediation**, not a future project. (A transitional window exists for some service contracts/self-service terminals running until ~2030, and **microenterprises providing *services*** are exempt — but microenterprise *product* manufacturers are not fully off the hook. Check your national transposing law.)
+The Accessibility Act applies to covered products placed on the market and covered services provided from 28 June 2025. Article 4(5) exempts microenterprises providing services. Article 32 allows certain existing service contracts to continue until expiry, for up to five years from that date. Member states can allow previously used self-service terminals to continue until the end of their economically useful life, up to 20 years from entry into use. Check the implementing law for the country where the service is provided. [Directive (EU) 2019/882](https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng)
 
 **Scope:** consumer-facing **e-commerce**, consumer banking, e-books & dedicated readers, electronic communications, **websites/mobile apps**, ticketing & check-in machines, ATMs/payment terminals, computers/OS, smartphones, and access to audiovisual media services.
 
@@ -293,7 +293,7 @@ Trigger: report **significant incidents** (serious operational disruption / fina
 - [ ] Document everything — **accountability** principle (GDPR Art. 5(2))
 - [ ] **Have qualified EU counsel / your DPO review** anything high-risk before go-live
 
-## Key dates & regulatory timeline (as of Jun 2026)
+## Key dates and regulatory timeline, December 2026
 
 | Status | Date | Milestone |
 |--------|------|-----------|
@@ -304,8 +304,8 @@ Trigger: report **significant incidents** (serious operational disruption / fina
 | ✅ past | 28 Jun 2025 | **EAA** obligation date — products/services must already be accessible |
 | ✅ past | 2 Aug 2025 | **AI Act:** GPAI obligations, governance & most penalties apply |
 | ✅ past | 12 Sep 2025 | **Data Act** applies |
-| 🔜 upcoming | **2 Aug 2026** | **AI Act:** most remaining obligations incl. Art. 50 transparency for new systems (Annex III high-risk deferred by the Digital Omnibus, see below) |
-| 🔜 upcoming | 2 Dec 2026 | **AI Act:** marking of AI-generated content applies to systems placed on the market before 2 Aug 2026 |
+| ✅ past | **2 Aug 2026** | **AI Act:** most remaining obligations incl. Art. 50 transparency for new systems (Annex III high-risk deferred by the Digital Omnibus, see below) |
+| ✅ past | 2 Dec 2026 | **AI Act:** Article 50(2) compliance deadline for providers of systems generating synthetic content placed on the market before 2 Aug 2026 |
 | 🔜 upcoming | 2 Aug 2027 | **AI Act:** GPAI legacy-model grace period ends |
 | 🔜 upcoming | 2 Dec 2027 | **AI Act:** **Annex III high-risk** systems (deferred from 2 Aug 2026 by the Digital Omnibus) |
 | 🔜 upcoming | 2 Aug 2028 | **AI Act:** **Annex I** (regulated-product) high-risk systems (deferred from 2 Aug 2027) |

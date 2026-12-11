@@ -1,4 +1,4 @@
 interface:
   display_name: "Programmatic SEO"
-  short_description: "Build template-driven SEO pages at scale (Next"
+  short_description: "Build and maintain search pages from structured data"
   default_prompt: "Use $programmatic-seo to help with this request."

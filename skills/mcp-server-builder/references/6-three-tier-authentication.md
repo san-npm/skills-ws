@@ -1,3 +1,5 @@
+These wire and SDK examples target the 2025-11-25 protocol. For stateless requests and capability discovery, use the [2026-07-28 specification](https://modelcontextprotocol.io/specification/2026-07-28/changelog).
+
 ## Contents
 
 - 6. Three-Tier Authentication
@@ -140,141 +142,9 @@ export async function authenticate(req: express.Request): Promise<{ auth: AuthRe
 
 ### Applying Auth to the Streamable HTTP Server
 
-```typescript
-// src/http-server-authed.ts
-import express from "express";
-import cors from "cors";
-import crypto from "crypto";
-import { randomUUID } from "node:crypto";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
-import { authenticate, loadApiKeysFromEnv, secureCompare, type AuthResult } from "./auth/middleware.js";
+Verify the credential and authorize the requested resource or tool on every protected request. Bind any server-minted state or legacy session to its authenticated owner and reject a mismatched principal. When a tool is priced per use, verify and account for that particular operation before running it. Bind retries to an idempotency key and keep authentication, billing and rate-limit decisions separate.
 
-const app = express();
-
-// MUST come before express.json() for webhook signature verification (see §8).
-app.use("/webhooks/stripe", express.raw({ type: "application/json" }));
-app.use(express.json());
-
-// CORS: explicit origins, fail closed (never "*" — esp. with credentials). Expose the session header.
-const allowedOrigins = (process.env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
-app.use(cors({
-  origin: allowedOrigins.length ? allowedOrigins : false,
-  methods: ["GET", "POST", "DELETE"],
-  allowedHeaders: ["Content-Type", "Mcp-Session-Id", "Last-Event-ID", "Authorization", "X-API-Key", "PAYMENT-SIGNATURE", "Accept-Payment"],
-  exposedHeaders: ["Mcp-Session-Id", "PAYMENT-REQUIRED", "PAYMENT-RESPONSE"],
-}));
-
-loadApiKeysFromEnv();
-
-// Health + admin endpoints
-app.get("/health", (_req, res) => res.json({ status: "ok", uptime: process.uptime() }));
-
-app.get("/admin/stats", (req, res) => {
-  const adminKey = req.headers["x-admin-key"] as string | undefined;
-  // Constant-time compare — never use !== on a secret (timing leak). Mirror the secureCompare in §9.
-  if (!adminKey || !process.env.ADMIN_KEY || !secureCompare(adminKey, process.env.ADMIN_KEY)) {
-    return res.status(401).json({ error: "Unauthorized" });
-  }
-  res.json({
-    activeSessions: Object.keys(transports).length,
-    uptime: process.uptime(),
-    memory: process.memoryUsage(),
-  });
-});
-
-// --- Stripe Webhook for subscription management ---
-// Use stripe.webhooks.constructEvent instead of manual HMAC verification.
-// It handles timestamp tolerance (rejects events older than 5 minutes) and
-// proper signature comparison.
-app.post("/webhooks/stripe", async (req, res) => {
-  const sig = req.headers["stripe-signature"] as string;
-  if (!sig || !process.env.STRIPE_WEBHOOK_SECRET) return res.status(400).send("Missing signature");
-
-  let event;
-  try {
-    event = stripe.webhooks.constructEvent(req.body, sig, process.env.STRIPE_WEBHOOK_SECRET);
-  } catch (err: any) {
-    return res.status(400).send(`Webhook error: ${err.message}`);
-  }
-  switch (event.type) {
-    case "checkout.session.completed":
-      console.log("New subscription:", event.data.object.customer_email);
-      // Provision API key for customer
-      break;
-    case "customer.subscription.deleted":
-      console.log("Subscription cancelled:", event.data.object.id);
-      // Revoke API key
-      break;
-  }
-
-  res.json({ received: true });
-});
-
-// --- Pricing endpoint ---
-app.get("/pricing", (_req, res) => {
-  res.json({
-    tiers: [
-      { name: "Free", price: "$0", limits: "10 req/min, 100/day", features: ["All tools", "IP rate limited"] },
-      { name: "Pro", price: "$9/mo", limits: "100 req/min, 10k/day", features: ["All tools", "API key", "Priority support"], stripeLink: process.env.STRIPE_CHECKOUT_LINK },
-      { name: "Pay-per-use", price: "$0.005/call", limits: "Unlimited", features: ["All tools", "x402 micropayments", "No subscription needed"] },
-    ],
-  });
-});
-
-// --- MCP Streamable HTTP with three-tier auth ---
-// Authenticate on the `initialize` POST (the start of a session); the tier is then bound
-// to that session's McpServer. GET/DELETE just resume/terminate an already-authed session.
-const transports: Record<string, StreamableHTTPServerTransport> = {};
-
-app.post("/mcp", async (req, res) => {
-  const sessionId = req.headers["mcp-session-id"] as string | undefined;
-  // Existing session → trust the prior auth, reuse the transport.
-  if (sessionId && transports[sessionId]) {
-    return transports[sessionId].handleRequest(req, res, req.body);
-  }
-  if (sessionId || !isInitializeRequest(req.body)) {
-    return res.status(400).json({ jsonrpc: "2.0", error: { code: -32000, message: "Bad Request: no valid session id" }, id: null });
-  }
-
-  // New session: run the tiered auth gate.
-  const authResult = await authenticate(req);
-  if ("error" in authResult) {
-    if (authResult.headers) for (const [k, v] of Object.entries(authResult.headers)) res.setHeader(k, v);
-    return res.status(authResult.status).json({ error: authResult.error });
-  }
-  const { auth } = authResult;
-  // x402 settlement receipt (PAYMENT-RESPONSE) rides back on the 200.
-  if (auth.responseHeaders) for (const [k, v] of Object.entries(auth.responseHeaders)) res.setHeader(k, v);
-  console.log(`New session: tier=${auth.tier}, userId=${auth.userId || "anonymous"}`);
-
-  const transport = new StreamableHTTPServerTransport({
-    sessionIdGenerator: () => randomUUID(),
-    onsessioninitialized: (sid) => { transports[sid] = transport; },
-  });
-  transport.onclose = () => { const sid = transport.sessionId; if (sid) delete transports[sid]; };
-  await createMcpServer(auth).connect(transport);
-  await transport.handleRequest(req, res, req.body);
-});
-
-const sessionRequest = async (req: express.Request, res: express.Response) => {
-  const sessionId = req.headers["mcp-session-id"] as string | undefined;
-  if (!sessionId || !transports[sessionId]) return res.status(400).send("Invalid or missing session id");
-  await transports[sessionId].handleRequest(req, res);
-};
-app.get("/mcp", sessionRequest);
-app.delete("/mcp", sessionRequest);
-
-function createMcpServer(_auth: AuthResult): McpServer {
-  const server = new McpServer({ name: "my-mcp-server", version: "1.0.0" });
-  // Register tools here — all tiers get all tools; rate limiting / payment gate access.
-  return server;
-}
-
-const PORT = parseInt(process.env.PORT || "3100");
-app.listen(PORT, () => console.log(`MCP server running on http://localhost:${PORT}/mcp`));
-```
+For current MCP servers, implement capability discovery and stateless requests using the SDK for the negotiated protocol. In legacy 2025-11-25 implementations, apply the same authorization checks to POST, GET and DELETE before handing a request to the session transport. [MCP security guidance](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices)
 
 ### 6b. OAuth 2.1 / OIDC Resource-Server Auth (bearer tokens)
 

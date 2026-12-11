@@ -11,9 +11,9 @@ GA4 retired first-click, linear, time-decay, and position-based attribution in *
 Set in **Admin → Attribution settings**: choose **Data-driven**, set **reporting credit to "Paid and organic"** for the fullest picture, and set the **lookback window** to match your sales cycle (acquisition events up to 30 days; other key events 30/60/90 days).
 
 Guidance:
-- **Default to data-driven.** If a key event has **fewer than ~400 conversions for that event** within the lookback window (a property-wide total around 20,000 conversions is also commonly cited), GA4 **silently falls back to last-click** for that key event (no warning in the UI), so DDA numbers for low-volume conversions are effectively last-click; note this when interpreting reports. Consolidate sparse key events or widen the lookback window to clear the bar. Confirm the current threshold in Analytics Help before quoting it (the attribution models page, answer/10596866, covers the model list above but not the thresholds).
-- **Reconcile, don't expect a match.** GA4 (event-time, its own modeling/identity) and Google Ads (conversion-time, its own modeling) will report different conversion counts for the same campaign — that is expected, not a bug. Use **"Google paid channels last click"** when you specifically need numbers closest to Ads.
-- **Note the April 2026 attribution restructure** Google rolled out to GA4 reporting: re-baseline any saved attribution comparisons made before it and don't compare across the boundary. The changelog is documented separately in Analytics Help (the attribution models page, answer/10596866, does not cover the April 2026 change).
+- Record the selected attribution model, key event, volume and lookback window. Use care with sparse paths. The documented fallback for Google paid channels last click applies when there is no Google Ads click. [GA4 model definitions](https://support.google.com/analytics/answer/16291112)
+- When comparing GA4 and Google Ads, align conversion actions, reporting dates, attribution settings and lookback windows. In Google Ads, compare “by conversion time” columns when matching to the date of the key event.
+- Record the effective date of changes to the property’s lookback window and reporting attribution model. [Attribution settings](https://support.google.com/analytics/answer/10597962)
 - For true multi-touch beyond GA4's three models (e.g. linear/position-based, cross-device, offline blends), do it in **BigQuery** (§6) or a dedicated attribution tool — don't claim GA4 still offers those models.
 
 ---

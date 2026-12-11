@@ -1,4 +1,4 @@
 interface:
   display_name: "Signup Flow Cro"
-  short_description: "Signup flow CRO workflows and guidance"
+  short_description: "Identify and test improvements to signup flows"
   default_prompt: "Use $signup-flow-cro to help with this request."

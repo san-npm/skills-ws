@@ -26,12 +26,9 @@ We will acknowledge receipt within 48 hours and provide a timeline for a fix.
 
 ## Security Model
 
-- **Zero runtime dependencies** — no supply chain risk from third-party packages
-- **Markdown instructions** — skills are SKILL.md files; the CLI copies files only, it never evaluates or executes skill content
-- **One documented script exception** — `polymarket-trading` bundles an optional helper (`scripts/scan.mjs`); agents run it only with user approval, and it reads credentials from the environment or OS keychain, never from hardcoded values. Per the agent-skills discovery RFC, clients do not execute files under `scripts/` by default.
-- **Environment-only credentials** — skills that reference API keys use environment variables exclusively
-- **Pre-release scans** — skill files are scanned before each release for hidden-Unicode instruction injection (U+E0000-U+E007F, zero-width, bidi controls), embedded secrets, decode-and-execute patterns, and TLS-bypass instructions
-- **Publishing** — releases are published by the maintainer with 2FA; npm trusted publishing (OIDC) with Sigstore provenance attestation is planned
+- The published npm installer uses Node.js built-ins and copies skill bundles into the selected skills directory.
+- Bundles include Markdown instructions and can include executable helpers. Review the helper and its credential requirements before running it.
+- The website is a separate Next.js application with its own dependency lockfile.
 
 ## Scope
 

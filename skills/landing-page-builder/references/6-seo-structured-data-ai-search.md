@@ -1,6 +1,6 @@
 ## 6. SEO / structured data / AI-search
 
-- **FAQPage JSON-LD — read this before adding it.** As of **May 7, 2026, Google no longer shows FAQ rich results in Search** for any site (the appearance, the rich-results report, and Rich Results Test support were retired in mid-2026; from Aug 2023 it had already been limited to authoritative government/health sites). So **do not promise the user FAQ rich snippets.** FAQPage is still a valid schema.org type, causes no harm, and **still gets cited disproportionately by AI answer engines** (ChatGPT, Perplexity, Google AI Overviews). Keep it for AI-search/AEO value, not for Google rich results. *Verify current status at https://developers.google.com/search/docs/appearance/structured-data/faqpage.* Mark up only Q&As that genuinely appear visibly on the page:
+- Google retired FAQ rich results in May 2026. If publishing FAQPage markup for other consumers, mark up questions and answers visible on the page. Evaluate AI citations independently. [Google Search updates](https://developers.google.com/search/updates)
 
 ```html
 <script type="application/ld+json">
@@ -24,6 +24,6 @@
 ```
 Rules: questions/answers in JSON-LD must match the visible page text; don't stuff promotional copy or links into answers; one `FAQPage` per page. Add `Organization` + `Product`/`SoftwareApplication` schema where it fits.
 
-- **On-page SEO basics:** one keyword-aligned `<h1>`; descriptive `<title>` (50–60 chars) and `meta description` (150–160); `canonical`; semantic headings; descriptive `alt` text; fast LCP (rank factor). Deeper SEO/AI-search optimization → `seo-geo`.
+- **On-page SEO basics:** one keyword-aligned `<h1>`; a distinctive title and a concise, accurate meta description; `canonical`; semantic headings; descriptive `alt` text; a responsive layout and a fast-loading primary element. Deeper SEO/AI-search optimization → `seo-geo`.
 
 ---

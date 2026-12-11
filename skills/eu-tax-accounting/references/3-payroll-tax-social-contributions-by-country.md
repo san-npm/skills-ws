@@ -21,13 +21,13 @@
 | Denmark | ~0-2% (very low) | ~8% (AM-bidrag labor market tax) | No traditional social contributions; tax-funded system (high income tax instead) |
 | Estonia | ~33.8% (social tax 33% + unemployment) | ~1.6% (+ 2% funded pension, opt-in higher) | Monthly minimum social tax base applies; no upper cap |
 | Finland | ~20% average | ~9-10% | Earnings-related pension: no cap |
-| France | ~40-45% | ~22-25% | Multiple ceilings. **PASS 2026** — confirm the exact figure at [urssaf.fr](https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html) (published sources differ); many contributions uncapped. |
+| France | ~40-45% | ~22-25% | Multiple ceilings. **PASS 2026** — confirm the exact figure at [urssaf.fr](https://www.urssaf.fr/accueil/actualites/plafond-annuel-securite-sociale.html) (published sources differ); many contributions uncapped. |
 | Germany | ~20-21% | ~20-21% | **2026**: pension/unemployment ceiling €8,450/month (€101,400/yr, now unified East/West); health/care ceiling €5,812.50/month (€69,750/yr). |
 | Greece | ~22% | ~14% | Ceiling on insurable earnings applies; verify at [EFKA](https://www.efka.gov.gr/) |
 | Hungary | ~13% (social contribution tax) | ~18.5% | No ceiling |
 | Ireland | ~11.15% (PRSI Class A) | ~4.1% (PRSI) | No ceiling for employer PRSI; PRSI rates rising in steps to 2028 |
 | Italy | ~30% | ~9-10% | Ceiling (massimale) applies to some components, mainly post-1996 entrants; verify at [INPS](https://www.inps.it/) |
-| Latvia | ~23.59% | ~10.50% | Annual cap on mandatory contributions; verify at [VID](https://www.vid.gov.lv/) |
+| Latvia | ~23.59% | ~10.50% | Annual cap on mandatory contributions; verify at [VID](https://www.vid.gov.lv/en) |
 | Lithuania | ~1.77% (employer; burden shifted to employee since 2019) | ~19.5% (incl. pension, health) | "Sodra ceiling" ~60× avg wage/year; verify at [sodra.lt](https://www.sodra.lt/) |
 | Luxembourg | ~12-15% | ~12-14% | Ceiling ~€13,518.70/month (5× social min wage, 2026); verify at [ccss.public.lu](https://ccss.public.lu/fr/parametres-sociaux.html) |
 | Malta | ~10% | ~10% | Weekly ceiling reset yearly; verify at [CFR](https://cfr.gov.mt/) |

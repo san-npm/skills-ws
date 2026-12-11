@@ -227,42 +227,10 @@ export async function POST(req: Request) {
     return new Response('Invalid signature', { status: 400 });
   }
 
-  // Idempotency: persist event.id and no-op if already processed.
-  // Stripe retries deliveries; the same event can arrive more than once.
-  if (await alreadyProcessed(event.id)) return new Response('OK', { status: 200 });
+  // The application supplies this durable inbox. Insert the verified event with
+  // a unique event.id and ignore an existing row. Let storage errors return 5xx.
+  await enqueueVerifiedEventOnce(event);
 
-  switch (event.type) {
-    case 'checkout.session.completed': {
-      const session = event.data.object as Stripe.Checkout.Session;
-      // Create subscription record, link to userId from metadata
-      break;
-    }
-    case 'invoice.paid': {
-      // Extend subscription period, grant/refresh entitlements, send receipt
-      break;
-    }
-    case 'invoice.payment_failed': {
-      // Dunning: Stripe Smart Retries will retry automatically.
-      // Read invoice.next_payment_attempt; email the customer a fix-card link.
-      // Revoke access only after the retry schedule is exhausted (see subscription status).
-      break;
-    }
-    case 'customer.subscription.trial_will_end': {
-      // Fires ~3 days before trial end — nudge the user to add/confirm payment.
-      break;
-    }
-    case 'customer.subscription.updated': {
-      // Plan changes + status transitions. Watch status:
-      // 'past_due' / 'unpaid' → in dunning; 'active' → recovered; 'canceled' → revoke.
-      break;
-    }
-    case 'customer.subscription.deleted': {
-      // Mark subscription canceled, revoke access at period end
-      break;
-    }
-  }
-
-  await markProcessed(event.id);  // commit idempotency record after handling
   return new Response('OK', { status: 200 });
 }
 ```
@@ -270,10 +238,10 @@ export async function POST(req: Request) {
 **Critical:** Never parse the body as JSON before passing to `constructEvent` — it needs the raw string for signature verification.
 
 **Production essentials this implies:**
-- **Idempotency store:** record every handled `event.id` (a unique-indexed table or KV row) and short-circuit duplicates. Stripe guarantees at-least-once, not exactly-once, delivery.
-- **Entitlements:** grant access on `invoice.paid` / `checkout.session.completed` and revoke on cancel/unpaid — drive feature access off subscription **status**, not just plan. Stripe also offers a managed **Entitlements** API that emits an active-entitlements summary you can cache.
+- **Worker processing.** Read pending inbox rows, reconcile current Stripe state, and commit entitlement changes and the processed marker in one database transaction. Queue email or other external work with a stable deduplication key. Retry pending rows after failure. Stripe can deliver duplicate or out-of-order events and retries live deliveries for up to three days. [Webhook delivery](https://docs.stripe.com/webhooks)
+- **Entitlements.** Link the Checkout Session to the customer, then verify subscription and payment state or reconcile Stripe’s active entitlements before granting access. Delayed payment methods can complete checkout before payment succeeds. Reconcile cancellations against their effective date.
 - **Dunning / recovery:** enable **Smart Retries** and the Customer Portal so customers can update a failed card (`invoice.payment_failed` → email a portal link). Most involuntary churn is recoverable here.
-- **Audit trail:** log raw event payloads + your handling outcome for reconciliation and dispute defense.
+- **Audit trail.** Record event type, identifier and handling outcome. Restrict access to any retained payload and set a retention period.
 
 ## 9. Subscription Patterns
 
@@ -442,7 +410,7 @@ await stripe.checkout.sessions.create({ /* ... */ }, { idempotencyKey: `co_${ord
 
 2. **Meter-event idempotency** — the meter event `identifier` (see §9) dedupes usage within a rolling 24h window; this is separate from the header above.
 
-3. **Webhook idempotency** — store each handled `event.id` and skip duplicates (see §8). Inbound delivery is at-least-once.
+3. **Webhook idempotency** — store each handled `event.id` and skip duplicates (see §8). Reconcile missed events after outages.
 
 **Testing checklist:**
 - [ ] Successful checkout → subscription created in DB

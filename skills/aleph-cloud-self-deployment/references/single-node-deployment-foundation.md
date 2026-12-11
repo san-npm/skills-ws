@@ -70,13 +70,9 @@ case "$choice" in
         echo "Importing an existing key..."
         # Documented import path is `account create` with a key source — there is
         # no `aleph account import-private-key` command.
-        read -rsp "Paste private key (hidden), or leave blank to use a file: " pk; echo
-        if [[ -n "$pk" ]]; then
-            aleph account create --private-key "$pk" --replace
-        else
-            read -rp "Path to private key file: " pkfile
-            aleph account create --private-key-file "$pkfile" --replace
-        fi
+        read -rp "Path to an existing protected key file: " pkfile
+        [[ -f "$pkfile" && -r "$pkfile" ]] || { echo "Unreadable key file"; exit 1; }
+        aleph account create --private-key-file "$pkfile"
         ;;
     *)
         echo "Invalid choice"; exit 1 ;;

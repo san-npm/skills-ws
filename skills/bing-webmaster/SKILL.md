@@ -139,7 +139,7 @@ Bing's updated webmaster guidelines now define **GEO** as *"focused on content e
 | Freshness | Regular updates + IndexNow notifications |
 | Authority | Deepen coverage in related areas |
 
-**Schema markup:** Not officially mandated for citation — clear, well-structured prose can be grounded without it — but JSON-LD helps engines disambiguate entities, prices, authorship, and dates, which is exactly what grounding relies on. Treat it as the de facto structured-data standard across Bing, Google, Perplexity, and ChatGPT; add it where it removes ambiguity rather than chasing a specific citation-rate multiplier (no public, methodologically sound study quantifies the lift as of Jun 2026).
+Use structured data to describe entities, dates and authors shown on the page. Measure citations separately in [Bing AI Performance](https://www.bing.com/webmasters/help/?topicid=9f8e7d6c).
 
 ### 5. Meta directives — effect on Copilot
 
@@ -173,21 +173,14 @@ curl -X POST "https://ssl.bing.com/webmaster/api.svc/json/SubmitUrl?apikey=$BING
   -d '{"siteUrl":"https://example.com","url":"https://example.com/new-page"}'
 ```
 
-**Daily quota:** 10,000 URLs/day for verified sites. Use for bulk migrations; prefer IndexNow for incremental updates.
+Check the verified site’s remaining submission quota in Bing Webmaster Tools. Use for bulk migrations; prefer IndexNow for incremental updates.
 
 ### 8. Bing vs Google — what still differs
 
 | Factor | Google | Bing |
 |---|---|---|
-| Social signals | Minimal | Moderate ranking factor |
-| Exact-match domains | Discounted | Mildly rewarded |
-| Multimedia weight | Moderate | Higher (images, video, transcripts) |
-| Keyword in URL | Minor | Moderate |
-| AI citation telemetry | Limited (Search Console partial) | **First-party AI Performance report** |
-| GEO in guidelines | Implicit | **Explicitly named** |
-| `llms.txt` stance | Not adopted for Search; says standard robots/meta govern Search surfaces | No official position |
-
-> `llms.txt` adoption is moving fast in 2026 — recheck both engines' current stance before relying on this row. Google has stated it does not use `llms.txt` for Search crawling and that standard `robots.txt`/meta-robots controls govern Search surfaces (this is "not adopted," not a formal ban). Bing has published no official position. Treat `llms.txt` as low-cost optional housekeeping, not a ranking or citation lever.
+| AI reporting | [Generative AI performance report](https://support.google.com/webmasters/answer/16984139) for clicks and impressions | AI Performance for citations and cited pages |
+| Submission | Submit sitemaps in Search Console | Submit sitemaps in Webmaster Tools and notify IndexNow of changed URLs |
 
 ### 9. Backlink analysis
 
@@ -202,7 +195,7 @@ Bing Webmaster provides free backlink data:
 - [ ] Monitor new + lost links weekly
 - [ ] Compare profile vs top 3 competitors
 
-**Disavow — guarded, not routine.** Disavowing is a high-risk action that can suppress legitimate links if misapplied; modern engines already ignore most low-quality links automatically. Only disavow when you have a **manual action / link spam notice** in Bing Webmaster Tools or Google Search Console, or a clear, audited pattern of paid/spam/negative-SEO links you cannot get removed at the source. Before submitting: export your full link profile and the disavow list as a backup, prefer disavowing at the `domain:` level over individual URLs, and keep the file under version control so changes are reversible. Do not disavow as a precautionary or recurring task.
+Bing retired its disavow tool and API in October 2023. Use the Backlinks report to investigate incoming links. [Bing announcement](https://blogs.bing.com/webmaster/2023/9/Bing-Webmaster-Tools-to-Remove-Disavow-Links-Feature-in-October-2023/)
 
 ### 10. Reporting cadence
 
@@ -222,4 +215,4 @@ URLs and policy wording shift fast in this area — confirm against the live pag
 - AI Performance expansion, Intents/Topics/Citation Share/Compare (Jun 16, 2026): https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare (retrieved Jul 2026)
 - Bing Webmaster Guidelines — GEO definition, per-directive AI behavior, and the updated abuse/scaled-content policies (the primary source for §4–§6, not third-party coverage): https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a (retrieved Jun 2026)
 - IndexNow protocol + endpoints, response codes, and key-file rules: https://www.indexnow.org/documentation (retrieved Jun 2026)
-- Bing URL Submission API reference: https://learn.microsoft.com/bingwebmaster/ (retrieved Jun 2026)
+- Bing URL Submission API reference: https://learn.microsoft.com/en-us/bingwebmaster/ (retrieved Jun 2026)

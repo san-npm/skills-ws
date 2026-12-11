@@ -232,13 +232,13 @@ Design for the user's genuine interest, not against it. **Banned in this skill:*
 - **Roach motel** — easy to subscribe, near-impossible to cancel. Cancellation must be as easy as signup.
 - **Hidden costs, pre-ticked consent boxes, forced continuity, disguised ads, nagging that can't be dismissed.**
 
-These aren't just unethical, they're regulated. **The EU Digital Services Act prohibits dark patterns on online platforms;** the **FTC** in the US enforces against deceptive design; its Click-to-Cancel Rule was vacated by the Eighth Circuit in July 2025 (replacement rulemaking pending), but ROSCA still requires a simple mechanism to stop recurring charges, and several US states mandate cancellation as easy as signup, so keep the easy-cancel bar; **GDPR/ePrivacy** make pre-ticked or coerced consent invalid. Treat "would I be embarrassed if this tactic were on the front page?" as the bar. *(Regulatory specifics evolve; as of Jun 2026 confirm current obligations for your jurisdictions; for EU specifics see `eu-legal-compliance`.)*
+Document what users are agreeing to and how they can change their choice. Article 25 of the EU Digital Services Act addresses deceptive design by online platforms and specifies exclusions for practices covered by other legislation. For applicable US online negative-option offers, ROSCA requires clear material terms, express informed consent and a simple way to stop recurring charges. [DSA Article 25](https://eur-lex.europa.eu/eli/reg/2022/2065/oj/eng) and [FTC ROSCA guidance](https://www.ftc.gov/legal-library/browse/statutes/restore-online-shoppers-confidence-act)
 
 ### 5.2 Consent, anti-spam & messaging compliance
 
 Any referral, email, push, SMS, or in-app messaging tactic must satisfy:
 
-| Channel | Non-negotiables (as of Jun 2026 — verify current rules per jurisdiction) |
+| Channel | Permission and delivery checks |
 |---------|---------------------------------------------------------------------------|
 | **Email** | Lawful basis/consent (GDPR/ePrivacy in EU; CAN-SPAM in US), one-click unsubscribe, honor opt-outs fast, valid physical address, no misleading subjects. Bulk senders must meet **Google/Yahoo bulk-sender requirements** (SPF, DKIM, DMARC, low spam-complaint rate, easy unsubscribe). |
 | **Push** | OS-level permission; don't dark-pattern the permission prompt; respect quiet hours; provide granular opt-outs. |

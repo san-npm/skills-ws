@@ -48,18 +48,18 @@ Where:
   Z_β   = 0.84 (for 80% power)
 ```
 
-**Quick reference table:**
+**Sample per arm for two equal groups, rounded up using the Z values above:**
 
 | Baseline rate | MDE (relative) | Sample per variant |
 |--------------|----------------|-------------------|
-| 2% | 10% | 78,000 |
-| 2% | 20% | 20,000 |
-| 5% | 10% | 30,000 |
-| 5% | 20% | 7,700 |
-| 10% | 10% | 14,300 |
-| 10% | 20% | 3,700 |
-| 20% | 10% | 6,300 |
-| 20% | 20% | 1,600 |
+| 2% | 10% | 80,591 |
+| 2% | 20% | 21,085 |
+| 5% | 10% | 31,199 |
+| 5% | 20% | 8,149 |
+| 10% | 10% | 14,735 |
+| 10% | 20% | 3,837 |
+| 20% | 10% | 6,503 |
+| 20% | 20% | 1,681 |
 
 **Test duration:**
 ```
@@ -70,7 +70,7 @@ Days needed = (Sample per variant × 2) / Daily traffic to test page
 
 **Run length is driven by power and cycles, not a fixed cap.** There is no universal "stop at 4 weeks" rule — B2B, marketplace, pricing, retention, and low-traffic tests routinely need 6–12+ weeks. The real risks in a long test are *exposure/sample drift* (the population changes — new acquisition channels, seasonality, holidays) and *novelty/primacy effects* (returning users react to the change for a few weeks, then revert). Mitigate by:
 - Decide the **fixed horizon up front** from the sample-size calc (or use a sequential design, below). Do not let "it's been a month" become the stopping rule.
-- Plot the **daily cumulative lift**; a stable, flattening curve signals novelty has worn off, a still-trending one means keep running.
+- Inspect effect estimates by exposure age to diagnose novelty. Complete the planned fixed horizon even if the cumulative curve changes shape. Pre-register a longer follow-up test if durability is uncertain.
 - For novelty-prone changes (UI redesigns, new features), report **new-user vs returning-user** segments separately (pre-registered — see segmentation in §6) and consider a long-running **holdback** to measure the durable effect.
 - If you must change the experiment design or population mid-flight, **stop and restart as a new test** rather than reinterpreting the old one.
 

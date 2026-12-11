@@ -1,6 +1,6 @@
 ---
 name: programmatic-seo
-description: "Build template-driven SEO pages at scale (Next.js/Astro) that survive Google's scaled-content-abuse and site-reputation-abuse policies: page patterns, data pipelines, canonical/index management, schema, indexing monitoring. Use when user mentions programmatic SEO, pSEO, or directory/location/comparison/integration pages at scale."
+description: "Build template-driven SEO pages at scale (Next.js/Astro) with checks for Google's scaled content abuse and site reputation abuse policies: page patterns, data pipelines, canonical/index management, schema, indexing monitoring. Use when user mentions programmatic SEO, pSEO, or directory/location/comparison/integration pages at scale."
 ---
 # Programmatic SEO — Build Thousands of High-Quality Pages at Scale
 

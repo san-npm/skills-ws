@@ -16,9 +16,9 @@ Consent Mode v2 sends **four** signals; the two added in v2 govern how Google ma
 
 Rules and 2026 notes:
 - For **EEA/UK/Switzerland traffic, default all four to `denied`** *before* any user interaction. A "granted" default prior to consent is a compliance defect — fix immediately.
-- You must use a **Google-certified CMP** to unlock conversion modeling. Without certification, modeling does not run.
-- **Basic vs Advanced.** *Basic*: Google tags are blocked entirely until consent — zero data (and no modeling) from non-consenters. *Advanced*: tags load with default-denied and send **cookieless pings**, enabling conversion/behavioral modeling that recovers a meaningful share of lost conversions. Advanced is generally preferred for ad performance; basic is simpler and more conservative.
-- **June 15 2026 change:** from this date the GA4 **Google Signals** toggle stops governing Google Ads data collection; **`ad_storage`** (your Consent Mode signal) becomes the authority for what reaches linked Ads accounts. Google Signals narrows to Analytics-only (associating signed-in sessions for GA4 reporting). Net effect: your CMP → Consent Mode wiring becomes the source of truth for Ads consent, so re-verify your CMP emits all four signals correctly. Details: see Google's "Updates to Google Analytics data controls" announcement in Analytics Help (the EU consent policy page, answer/14275483, covers the consent signal requirements but not this change).
+- Google supports CMP integrations and a custom consent banner wired to its consent APIs. Check any separate certification requirements for publisher ad products. [Analytics consent setup](https://support.google.com/analytics/answer/14546213)
+- **Basic vs Advanced.** Basic blocks Google tags before consent and can support general conversion modeling. Advanced loads tags with default-denied signals and can send cookieless pings. Modeling depends on eligibility and observed volume. Choose a mode that matches the consent policy. [Google consent mode overview](https://developers.google.com/tag-platform/security/concepts/consent-mode)
+- **Google Ads data controls.** From June 15, 2026 Google transitioned linked Ads data controls from the Analytics Google signals setting to Consent Mode. Verify that each signal reflects the visitor’s choice. [Google’s data controls update](https://support.google.com/analytics/answer/17016975)
 
 ### 4.1 Default + update (gtag) — set the default *first*, synchronously
 

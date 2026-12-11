@@ -6,7 +6,7 @@ description: "Web3 wallet integration for React/Next.js dApps — RainbowKit, Co
 
 > Stack: **wagmi v2 + viem v2 + @tanstack/react-query v5**. ethers-era patterns are out. RainbowKit and ConnectKit are wallet-UI layers on top of wagmi. Note: wagmi v3 is the latest major (it renames `useAccount` to `useConnection` and hook action functions to `mutate`/`mutateAsync`, and makes connector SDKs optional peer deps), but RainbowKit and ConnectKit still peer-require wagmi 2.x, so this skill targets wagmi v2: install `wagmi@2`, not latest. For kit-free builds you can adopt wagmi v3 via https://wagmi.sh/react/guides/migrate-from-v2-to-v3 (the hooks below need the v3 renames applied).
 
-> **Address typing rule (read first).** wagmi/viem use the template-literal type `` `0x${string}` `` for every address. A placeholder like `'0xRecipient...'` (with a literal `...`) is **not** assignable to that type — TypeScript will reject it and the example won't compile. Every address in this skill is a full 40-hex-char value. **None of these are real or safe to use on mainnet** — replace them with addresses you have verified for the correct chain. Centralize them so they're easy to swap:
+Viem's `Address` type constrains the prefix. Validate external input with `getAddress`, then confirm the address against the issuer or application registry on the selected chain. The example below distinguishes Ethereum mainnet USDC from local Anvil addresses. [Viem address validation](https://viem.sh/docs/utilities/getAddress)
 
 ```typescript
 // addresses.ts — verified per chain; replace before mainnet use.

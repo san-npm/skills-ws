@@ -1,4 +1,4 @@
 interface:
   display_name: "Testing Strategy"
-  short_description: "Test strategy for production codebases: testing pyramid, framewo"
+  short_description: "Choose test layers and plan reproducible test coverage"
   default_prompt: "Use $testing-strategy to help with this request."

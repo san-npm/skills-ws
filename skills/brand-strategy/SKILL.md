@@ -193,7 +193,7 @@ Ship the voice guide with 5-8 such real before/after rewrites; writers copy patt
 
 ### Visual Identity Audit & Accessibility Checklist
 
-Run this when building a new system or auditing an existing one. Accessibility is not optional polish in 2026 — WCAG 2.2 AA is the de facto baseline and is referenced by the EU Accessibility Act (in force June 28, 2025) and US ADA/Section 508 expectations.
+Use these design checks when creating a brand system or auditing one. WCAG defines contrast thresholds for text, controls and essential graphics. Check any legal obligations separately for the product, audience and jurisdiction. [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 
 **Color & contrast (WCAG 2.2 AA):**
 - [ ] Body text contrast ≥ **4.5:1** against its background.

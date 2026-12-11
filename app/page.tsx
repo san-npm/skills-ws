@@ -51,7 +51,7 @@ export default function Home() {
         </pre>
         <h1 className="relative z-10 font-sans text-lg text-text-dim mb-3">
           Agent skills built for{" "}
-          <strong className="text-text-main font-semibold">marketing, growth, web3, dev, design & operations</strong>
+          <strong className="text-text-main font-semibold">marketing, growth, web3, dev, design &amp; operations</strong>
         </h1>
         <div className="relative z-10">
           <InstallBox command="npx skills-ws" />
@@ -67,34 +67,16 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="relative z-10">
+      <div id="skills" className="relative z-10">
         <SkillsGrid skills={skillSummaries} categories={categories} />
       </div>
 
       <div className="bg-bg-card border border-border rounded-xl px-6 py-6 mt-12">
         <h2 className="text-sm font-semibold text-text-main font-sans mb-3">Security</h2>
         <p className="text-[13px] text-text-dim font-sans leading-relaxed mb-3">
-          Every skill is built in-house — no third-party code, no external dependencies at runtime.
-          All scripts read credentials from environment variables only. No eval(), no exec(), no child_process.
+          The skills-ws npm installer copies the selected files into your agent’s skills directory.
+          Review each skill’s instructions and optional scripts before granting access to accounts or credentials.
         </p>
-        <div className="flex flex-wrap gap-4 text-[12px] text-text-muted">
-          <span className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-            Security scanned
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-            No external dependencies
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-            Env-only credentials
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-            No code execution patterns
-          </span>
-        </div>
       </div>
 
       <div className="flex justify-center gap-10 py-8 mt-12 border-t border-border max-sm:gap-6">
@@ -159,7 +141,7 @@ export default function Home() {
             Commit Media
           </a>
         </p>
-        <p className="text-text-muted text-[13px]">Agent skills for humans & agents alike</p>
+        <p className="text-text-muted text-[13px]">Agent skills for humans &amp; agents alike</p>
         <div className="flex justify-center gap-6 mt-4 flex-wrap">
           {[
             ["GitHub", "https://github.com/san-npm/skills-ws"],

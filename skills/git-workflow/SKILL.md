@@ -60,7 +60,7 @@ develop ← integration branch
 | `feat!` or `BREAKING CHANGE:` | MAJOR | `feat(api)!: remove v1 endpoints` |
 | `chore`, `docs`, `ci`, `refactor`, `test`, `perf` | none | `ci: add Node 24 to matrix` |
 
-Enforce with **commitlint** — see the [Git Hooks](#git-hooks-husky--lint-staged--commitlint) section below for the correct Husky v9+ wiring (the old `npx husky add ...` command was removed in Husky v9).
+Enforce with **commitlint** — see the Git Hooks section below for the correct Husky v9+ wiring (the old `npx husky add ...` command was removed in Husky v9).
 
 ## Git Hooks (Husky + lint-staged + commitlint)
 
@@ -202,7 +202,7 @@ Automate instead of tagging by hand. Two mainstream choices:
 | **semantic-release** | Analyzes Conventional Commits on push → bumps, tags, publishes npm, writes changelog, creates GH release — all in CI | Libraries / npm packages, fully hands-off releasing |
 | **release-please** (Google) | Opens/maintains a "release PR" that accrues changelog + version bump; you merge it to cut the release | Apps & monorepos, teams that want a human gate before publishing |
 
-> **Runtime (as of Jul 2026):** semantic-release v25 (current) requires Node ^22.14.0 or >= 24.10.0; Node 18 and Node 20 are both end-of-life (Apr 2025 and Apr 2026). It must run against the **full git history**: set `fetch-depth: 0` in the checkout. Pin exact major versions and verify current support at https://github.com/semantic-release/semantic-release/releases and https://github.com/googleapis/release-please.
+> **Runtime (as of Jul 2026):** semantic-release v25 requires Node ^22.14.0 or >= 24.10.0; Node 18 and Node 20 are both end-of-life (Apr 2025 and Apr 2026). It must run against the **full git history**: set `fetch-depth: 0` in the checkout. Pin exact major versions and verify current support at https://github.com/semantic-release/semantic-release/releases and https://github.com/googleapis/release-please.
 
 **semantic-release config** — save as `.releaserc.json`:
 
@@ -265,7 +265,7 @@ Both `affected`/`--filter` compare against a base ref, so CI **must fetch git hi
 *.md                    @org/docs
 ```
 
-> **CI runner versions (as of Jun 2026):** target Node LTS: Node 22 (LTS "Jod") is the safe default; Node 24 entered LTS in Oct 2025. Node 18 is EOL, so drop it from the matrix. Pin the patch via `.nvmrc`/`actions/setup-node` `node-version-file`, and watch GitHub's runner-image changelog (https://github.com/actions/runner-images) since `ubuntu-latest` periodically moves to a newer default Node.
+Select maintained Node versions that match the project’s supported engines. Use a supported release for the CI tools themselves and pin the version through the lockfile or a version file. [Node.js release schedule](https://nodejs.org/en/about/previous-releases)
 
 ```yaml
 # .github/workflows/ci.yml — typical matrix

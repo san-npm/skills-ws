@@ -1,4 +1,4 @@
 interface:
   display_name: "Accounting Finance"
-  short_description: "Operator finance for SMEs/startups: GAAP/IFRS P&L, 13-week cash/"
+  short_description: "Build cash forecasts, budgets and financial statements"
   default_prompt: "Use $accounting-finance to help with this request."

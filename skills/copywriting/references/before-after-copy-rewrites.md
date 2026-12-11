@@ -52,7 +52,7 @@ Changes Made:
 - Results-focused language
 - Clear next steps with relevant CTAs
 
-⚠️ Substantiation: "Double Your Revenue" and "20% fewer hours" are claims. Ship them only with documented results; otherwise reframe qualitatively ("scale without burning out"). See [Claims & Compliance](#claims-compliance--ethical-guardrails).
+⚠️ Substantiation: "Double Your Revenue" and "20% fewer hours" are claims. Ship them only with documented results; otherwise reframe qualitatively ("scale without burning out"). See [Claims & Compliance](claims-compliance-ethical-guardrails.md).
 ```
 
 ### Email Subject Line Makeovers
@@ -113,7 +113,7 @@ Transformation Elements:
 - Action-oriented CTA with clear value
 - Credibility indicators with specific numbers
 
-⚠️ Substantiation: "300% More Leads in 90 Days", "$50M in revenue", "247% ROI", and "500+ businesses" are factual claims. Use these exact numbers ONLY if documented and current; a time-bound promise like "in 90 days" can be a deceptive guarantee if unconditional. If unproven, replace with `[METRIC — substantiate]` or qualitative copy. See [Claims & Compliance](#claims-compliance--ethical-guardrails).
+⚠️ Substantiation: "300% More Leads in 90 Days", "$50M in revenue", "247% ROI", and "500+ businesses" are factual claims. Use these exact numbers ONLY if documented and current; a time-bound promise like "in 90 days" can be a deceptive guarantee if unconditional. If unproven, replace with `[METRIC — substantiate]` or qualitative copy. See [Claims & Compliance](claims-compliance-ethical-guardrails.md).
 ```
 
 ---

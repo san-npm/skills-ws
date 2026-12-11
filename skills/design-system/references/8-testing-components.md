@@ -2,7 +2,7 @@
 
 - 8. Testing Components
 - Visual Regression with Chromatic
-- Component / Interaction Tests with Vitest (Storybook 10)
+- Component / Interaction Tests with Vitest (Storybook)
 - Unit Testing with Vitest + Testing Library
 
 ## 8. Testing Components
@@ -29,9 +29,9 @@ Add to CI so visual diffs **block the PR** until a reviewer accepts them. Do **n
     onlyChanged: true          # TurboSnap: snapshot only stories affected by the diff
 ```
 
-### Component / Interaction Tests with Vitest (Storybook 10)
+### Component / Interaction Tests with Vitest (Storybook)
 
-In SB10, stories run as Vitest browser tests via `@storybook/addon-vitest`. Run them in CI alongside Chromatic; `play` failures and `a11y: 'error'` violations turn the check red. Import test utilities from **`storybook/test`** (the `@storybook/test` package is deprecated).
+In Storybook, stories run as Vitest browser tests via `@storybook/addon-vitest`. Run them in CI alongside Chromatic; `play` failures and `a11y: 'error'` violations turn the check red. Import test utilities from **`storybook/test`** (the `@storybook/test` package is deprecated).
 
 ```yaml
 - name: Component + a11y tests (Storybook stories via Vitest)

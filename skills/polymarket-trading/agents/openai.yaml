@@ -1,4 +1,4 @@
 interface:
   display_name: "Polymarket Trading"
-  short_description: "Analyze sports prediction markets on Polymarket: scan bookmaker"
+  short_description: "Compare sports market prices and bookmaker odds"
   default_prompt: "Use $polymarket-trading to help with this request."

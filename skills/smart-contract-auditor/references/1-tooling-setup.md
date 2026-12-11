@@ -1,7 +1,7 @@
 ## Contents
 
 - 1. Tooling Setup
-- Slither (Static Analysis — first pass, fast, low false-negative)
+- Slither (static analysis)
 - Aderyn (Rust static analyzer — fast, great Markdown report)
 - Mythril (Symbolic Execution — narrow, slow, use selectively)
 - Foundry Fuzzing (primary dynamic tool)
@@ -12,7 +12,7 @@
 
 Version guidance below is **as of Jun 2026** — pin to the project's lockfile/CI and verify latest releases before shipping a report (Foundry: https://github.com/foundry-rs/foundry/releases, Slither: https://github.com/crytic/slither/releases, Aderyn: https://github.com/Cyfrin/aderyn/releases). Install Foundry tooling via `foundryup` so `forge`/`cast`/`anvil`/`chisel` match.
 
-### Slither (Static Analysis — first pass, fast, low false-negative)
+### Slither (static analysis)
 ```bash
 pipx install slither-analyzer   # pipx keeps it isolated; pip3 also works
 slither . --filter-paths "node_modules|lib|test"
@@ -93,3 +93,7 @@ halmos --function check_ --solver-timeout-assertion 0   # prove `check_*` tests 
 Halmos runs Foundry-style tests symbolically: a `check_*` test that passes is proven for the entire input domain (subject to loop unrolling limits), which is far stronger than fuzzing for bounded properties like access control and arithmetic bounds.
 
 ---
+
+### Verity formal verification
+
+For a supported Solidity function, pin a Verity revision, import the selected functions with the actual compiler settings, and inspect the importer diagnostics. Define the desired property and assumptions, then check the corresponding Lean theorem. Record the source commit, functions, theorem and remaining trust boundary. A successful import establishes compatibility. Explorer source verification matches compiler output. Neither establishes the contract's intended behavior. [Verity Solidity importer](https://github.com/lfglabs-dev/verity/blob/main/docs/SOLIDITY_IMPORT.md) · [Trust assumptions](https://github.com/lfglabs-dev/verity/blob/main/docs/TRUST_ASSUMPTIONS.md)

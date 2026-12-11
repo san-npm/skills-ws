@@ -15,7 +15,7 @@ Read only the references needed for the current request:
 - **3. Compound V3 (Comet)**: [references/3-compound-v3-comet.md](references/3-compound-v3-comet.md)
 - **4. Curve Finance**: [references/4-curve-finance.md](references/4-curve-finance.md)
 - **5. DEX Aggregator Integration**: [references/5-dex-aggregator-integration.md](references/5-dex-aggregator-integration.md)
-- **6. Flash Loan Arbitrage Template**: [references/6-flash-loan-arbitrage-template.md](references/6-flash-loan-arbitrage-template.md)
+- **6. Flash-loan strategy review**: [references/6-flash-loan-arbitrage-template.md](references/6-flash-loan-arbitrage-template.md)
 - **7. Slippage & MEV Protection**: [references/7-slippage-mev-protection.md](references/7-slippage-mev-protection.md)
 - **8. Yield Strategy Patterns**: [references/8-yield-strategy-patterns.md](references/8-yield-strategy-patterns.md)
 - **9. Protocol Fee Reference**: [references/9-protocol-fee-reference.md](references/9-protocol-fee-reference.md)

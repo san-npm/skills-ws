@@ -9,10 +9,10 @@
 - Tool failed? → check `result.isError` (not just exceptions).
 - Money (x402)? → handle the live `402` challenge with allowlist + spend cap + user confirm + testnet default; no hardcoded receiver.
 
-**Key facts (verify against current spec/SDK — Jun 2026)**
-- Latest spec revision: `2025-11-25` (https://modelcontextprotocol.io/specification).
+**Protocol and SDK versions**
+- [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog) uses per-request protocol metadata and capability discovery through `server/discover`.
 - Streamable HTTP replaced HTTP+SSE in `2025-03-26`; SSE is legacy-fallback only.
-- Send `MCP-Protocol-Version: <negotiated>` on every HTTP request after `initialize`; persist `Mcp-Session-Id`.
+- For a 2025-11-25 peer only, send `MCP-Protocol-Version: <negotiated>` on every HTTP request after `initialize`; persist `Mcp-Session-Id`.
 - TS package `@modelcontextprotocol/sdk` (subpath imports); Python package `mcp` (`pip install mcp`).
 - Default per-call timeout: 60s (override per call).
 

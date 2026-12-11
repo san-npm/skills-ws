@@ -105,7 +105,7 @@ Write for a satisfied reader first, the crawler second. Rules that hold up in 20
 - **One idea per paragraph; vary length.** Mostly 2–4 sentences, but don't mechanize it — a one-line paragraph for emphasis and an occasional longer one for nuance read more human and dodge the spun-content feel.
 - **Skip the formulaic filler.** Avoid manufactured "bucket brigades" ("Here's the thing:", "But wait — it gets better:") and AI throat-clearing ("In today's fast-paced world", "It's important to note that"). They pad word count, signal low-effort content, and don't help the reader. Earn engagement with specifics and a real point of view instead. (Genuine transitions are fine; canned hype lines are not.)
 - **Be concrete and original.** Replace "studies show" with the named study + number; replace "many businesses" with a real example or your own data. Specificity is the whole game for both readers and answer engines.
-- **Format for scannability and extraction.** Descriptive H2/H3s phrased like real questions; bulleted criteria; HTML `<table>` for any comparison; a 40–55 word definition block under a "What is X?" heading. Clean, self-contained chunks are what get lifted into AI Overviews and snippets.
+- **Make the answer easy to find.** Use meaningful headings, a comparison table when it helps, and enough words to explain the answer accurately. Google has no preferred passage length or special AI formatting requirement. [Search Central](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
 - **Insert images where they explain, not on a timer.** Add a diagram/screenshot/chart wherever it carries information (every ~300–500 words is typical, not a rule). Each needs a real alt text and ideally is original (your screenshot > stock).
 - **Readability ~grade 7–9** (Flesch-Kincaid ~60–70) for general audiences — but *don't* dumb down technical posts for technical readers. Match the audience in the brief.
 - **Voice & deeper headline/CTA craft** → `copywriting`. **Repurposing one post into many formats** → `content-strategy`.
@@ -131,10 +131,10 @@ Checklist — apply naturally, never stuff:
 
 | Schema type | Use it for | Visible rich result today? |
 |---|---|---|
-| `Article` / `BlogPosting` | Every post — author, dates, publisher, image | Helps machine understanding; powers Top Stories/Discover eligibility |
-| `BreadcrumbList` (items are `ListItem`) | Site hierarchy | Yes — breadcrumb trail in SERP |
-| `HowTo` | Genuine step-by-step procedures | Largely **removed** from Google rich results (2023); still aids comprehension/AI — don't expect the visual widget |
-| `FAQPage` | Real FAQ blocks | **Do not expect a rich result.** Google restricted FAQ rich results to authoritative gov/health sites in 2023 and has retired general FAQ visibility since. Keep `FAQPage` only as machine-readable context / possible AI-citation help when you have *genuine* Q&A — never add fake questions to chase a snippet. |
+| `Article` / `BlogPosting` | Describe the author, dates and image of an article | Helps Google understand the page. Article markup is optional for Top Stories. |
+| `BreadcrumbList` | Describe the page hierarchy | Eligible for breadcrumb display on desktop. |
+| `HowTo` | Describe a genuine procedure for Schema.org consumers | Google retired its how-to rich result. |
+| `FAQPage` | Describe visible questions and answers for Schema.org consumers | Google retired FAQ rich results on May 7, 2026. [Search Central changelog](https://developers.google.com/search/updates) |
 | `Product` / `Review` / `AggregateRating` | Product or review posts (only with real, verifiable ratings) | Yes — review stars (policy-gated; self-serving ratings are penalized) |
 
 Full engine-by-engine schema catalog and validation workflow: `seo-geo`. Validate any JSON-LD in Google's Rich Results Test and `schema.org` validator before publish.
@@ -225,7 +225,7 @@ Specs: WebP/AVIF, lazy-load below the fold, explicit width/height (CLS), descrip
 - [ ] One H1; heading hierarchy valid; ToC anchors resolve
 - [ ] All links work (no 404s); external links open authoritative, live sources
 - [ ] Images compressed (WebP/AVIF), sized, lazy-loaded, all with alt text; cover doubles as OG
-- [ ] JSON-LD (`BlogPosting` + breadcrumbs; `FAQPage` only if real) validates in Rich Results Test
+- [ ] Check JSON-LD syntax in the Schema.org validator and test supported Google features in the Rich Results Test.
 - [ ] **Open Graph + Twitter Card**: `og:title`, `og:description`, `og:image` (1200×630), `og:type=article`, `twitter:card=summary_large_image`
 - [ ] Title tag ≤ ~60 chars, meta description ~150–160 chars, slug clean
 - [ ] Canonical tag set; not accidentally `noindex`; in the sitemap (verify in `search-console`)

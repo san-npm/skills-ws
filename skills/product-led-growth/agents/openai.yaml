@@ -1,4 +1,4 @@
 interface:
   display_name: "Product Led Growth"
-  short_description: "Product-led growth playbooks"
+  short_description: "Plan activation, product-led sales and expansion experiments"
   default_prompt: "Use $product-led-growth to help with this request."

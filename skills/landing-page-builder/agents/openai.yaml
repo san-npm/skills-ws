@@ -1,4 +1,4 @@
 interface:
   display_name: "Landing Page Builder"
-  short_description: "Build and revise high-converting SaaS/product/service/lead-gen l"
+  short_description: "Build accessible landing pages with copy, CTAs and forms"
   default_prompt: "Use $landing-page-builder to help with this request."

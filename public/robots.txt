@@ -9,8 +9,7 @@ Allow: /
 
 # AI Crawlers (citation + training) — explicit per-bot directives
 User-agent: GPTBot
-Content-Signal: search=yes, ai-input=yes, ai-train=no
-Allow: /
+Disallow: /
 
 User-agent: OAI-SearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=no
@@ -21,8 +20,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 User-agent: ClaudeBot
-Content-Signal: search=yes, ai-input=yes, ai-train=no
-Allow: /
+Disallow: /
 
 User-agent: Claude-SearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=no

@@ -73,13 +73,16 @@ Prefer **keyless** signing in CI (see §4b) — no private key to store or rotat
 # Install cosign
 brew install cosign  # or: go install github.com/sigstore/cosign/v2/cmd/cosign@latest
 
-# Keyless (recommended) — signs against your OIDC identity:
-cosign sign --yes registry.example.com/myapp:1.0.0
+# Set IMAGE_DIGEST to the sha256 digest reported by the build.
+image="registry.example.com/myapp@${IMAGE_DIGEST:?set the image digest}"
+
+# Keyless signing with the publisher’s OIDC identity:
+cosign sign --yes "$image"
 
 # Keypair (offline) — guard the private key:
 cosign generate-key-pair                                   # creates cosign.key (KEEP SECRET) + cosign.pub
-cosign sign --key cosign.key registry.example.com/myapp:1.0.0
-cosign verify --key cosign.pub registry.example.com/myapp:1.0.0
+cosign sign --key cosign.key "$image"
+cosign verify --key cosign.pub "$image"
 ```
 
 ### Garbage collection (causes downtime — schedule it)

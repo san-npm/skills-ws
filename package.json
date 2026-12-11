@@ -3,7 +3,7 @@
   "version": "1.12.1",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "prebuild": "node scripts/build-agent-skills.mjs && node scripts/build-llms.mjs",
+    "prebuild": "node scripts/regen-catalog.mjs && node scripts/build-agent-skills.mjs && node scripts/build-llms.mjs",
     "build": "next build",
     "start": "next start",
     "indexnow": "node scripts/indexnow-submit.mjs",

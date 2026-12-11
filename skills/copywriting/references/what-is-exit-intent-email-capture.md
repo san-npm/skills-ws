@@ -5,14 +5,7 @@
 - FAQ block (machine-readable Q&A)
 
 ## What is exit-intent email capture?
-Exit-intent email capture is a popup technique that detects when a visitor is
-about to leave a website and shows a single offer (a discount or lead magnet)
-to capture their email before they go. Stores typically recover 2–5% of
-abandoning visitors this way.            <-- extractable, entity-first, factual
-
-Here's why that 2–5% is the difference between a store that grows and one that
-quietly leaks its ad spend...            <-- the human hook / persuasion continues
-```
+Exit-intent email capture shows an email signup offer when the site detects a signal associated with leaving. Measure confirmed signups per eligible visitor and compare them with a control group before claiming a lift.
 
 ### Lead patterns by intent
 
@@ -26,6 +19,4 @@ quietly leaks its ad spend...            <-- the human hook / persuasion continu
 
 ### FAQ block (machine-readable Q&A)
 
-Add an FAQ where each answer's **first sentence fully answers the question** (don't open with "Great question!"). This is the single highest-leverage AEO move for product/landing pages, and it doubles as schema-eligible content:
-
-```markdown
+Use an FAQ for recurring customer questions. Put the direct answer first and cite any limits or eligibility criteria.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Marketplace Launch"
-  short_description: "Launch and rank a SaaS/app/tool on marketplaces, review sites, a"
+  short_description: "Prepare product listings and marketplace launch campaigns"
   default_prompt: "Use $marketplace-launch to help with this request."

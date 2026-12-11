@@ -238,7 +238,7 @@ ALTER TABLE dim_customers MODIFY COLUMN email SET MASKING POLICY email_mask;
 
 **Lineage & catalog.** Know where every field comes from and who consumes it before you change anything.
 - dbt already produces column/model lineage via `ref()`/`source()` → expose it with **dbt docs** (`dbt docs generate`) or push the manifest to a catalog.
-- Catalog options (as of Jun 2026, verify current features): **DataHub** or **OpenMetadata** (open-source), **Unity Catalog** (Databricks), or **dbt Catalog/Explorer** if on dbt Cloud. Catalog stores: owner, classification, freshness SLA, description, lineage.
+- Record owner, classification, freshness expectations, description and lineage in your catalog. For dbt projects, [dbt Catalog](https://docs.getdbt.com/docs/explore/explore-projects) exposes project metadata and lineage.
 
 **Data contracts.** A contract is an enforced agreement on a producer's schema so upstream changes can't silently break you. dbt enforces this at build time:
 ```yaml
@@ -406,9 +406,9 @@ Weights are a business choice — document them next to the metric. Target `> 95
 - **International transfers** (Ch. V): for EU→non-adequate-country flows, use **SCCs** (Standard Contractual Clauses) + a **TIA** (Transfer Impact Assessment). EU↔US: rely on the **EU-US Data Privacy Framework** only if the vendor is certified. Pin your warehouse/processor *region* to keep data in-region where feasible.
 - **Audit log**: keep an immutable log of access to PII and of erasure/rectification actions.
 
-**EU AI Act — data-governance touchpoints (as of Jun 2026; phased obligations are rolling in — verify current status at https://artificialintelligenceact.eu).** If your pipelines feed model training or automated decisions:
+**EU AI Act — data-governance touchpoints (check the applicable provisions and effective dates in the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng)).** If your pipelines feed model training or automated decisions:
 - Training/validation data for high-risk AI must meet **data governance** requirements (Art. 10): relevance, representativeness, examination for bias, documented provenance.
-- **GDPR still applies** to personal data used for training — you need a lawful basis and must honor erasure; prefer anonymized/pseudonymized training sets and record data lineage so you can show provenance.
+- **GDPR still applies** to personal data used for training — document the lawful basis and assess erasure requests under Article 17, including its exceptions. Pseudonymized data remains personal data when reidentification is possible. Record provenance and retention decisions. [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng)
 - Keep dataset documentation (sources, classification tier, consent/lawful basis) in the catalog alongside the data — this doubles as AI-Act and GDPR evidence.
 
 > This section is engineering guidance, not legal advice. Retention periods, lawful bases, and AI-Act applicability depend on your jurisdiction and use case — confirm with a qualified DPO/legal counsel.

@@ -67,7 +67,7 @@ Saving never touches the repo (no PR). Changes apply on the next deploy. The wor
 
 ## Data ownership
 
-Project data is encrypted client-side and written as Aleph messages under the owner's address. The backend cannot read project names or repos. Deployments are content-addressed and pinned on IPFS, so a build survives independently of the dashboard record, and project history can be reconstructed from public Aleph messages with the owner's private key alone (see the docs' recovery guide and the Aleph storage schema reference).
+Project data is encrypted client-side and written as Aleph messages under the owner's address. The backend cannot read project names or repos. IPFS gateways can serve the build while at least one node retains the content, and project history can be reconstructed from public Aleph messages with the owner's private key alone (see the docs' recovery guide and the Aleph storage schema reference).
 
 Alpha caveat worth passing on before someone commits to it: alpha data has been reset before (the Aleph channel was renamed twice in May 2026) and further resets are not ruled out. Deployed sites are safer than dashboard data.
 
@@ -82,6 +82,9 @@ Alpha caveat worth passing on before someone commits to it: alpha data has been 
 
 - Drop page: `https://stasho.xyz/drop/`
 - Drop API reference: `https://docs.stasho.xyz/reference/drop-api.html`
+- Agent API reference (keyed publish, domains, rollback, delete): `https://docs.stasho.xyz/reference/agent-api.html`
+- CLI reference (`@stasho/cli`): `https://docs.stasho.xyz/reference/cli.html`
+- Drop guide as Markdown, for agents: `https://docs.stasho.xyz/guides/drop.md`
 - Docs index: `https://docs.stasho.xyz/`
 - Alpha status and limits: `https://docs.stasho.xyz/alpha.html`
 - App: `https://app.stasho.xyz`

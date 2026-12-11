@@ -31,6 +31,22 @@ async function markdownResources(skillName) {
   })));
 }
 
+// A relative link in a bundled reference resolves against that file, not /llms-full.txt.
+// Leave example code untouched when assembling the combined document.
+function resolveResourceLinks(markdown, source) {
+  let fence = "";
+  return markdown.split("\n").map((line) => {
+    const marker = line.match(/^\s*(`{3,}|~{3,})/u)?.[1];
+    if (marker && !fence) { fence = marker; return line; }
+    if (fence) {
+      if (marker?.startsWith(fence) && line.trim() === marker) fence = "";
+      return line;
+    }
+    return line.replace(/(\[[^\]\n]*\]\()((?:\.\.?\/|references\/|scripts\/|assets\/|reference\.md)[^\s)]*)(\))/gu,
+      (_, open, target, close) => open + new URL(target, source).href + close);
+  }).join("\n");
+}
+
 const { skills, revised } = JSON.parse(await fs.readFile(path.join(ROOT, 'skills.json'), 'utf-8'));
 const sorted = [...skills].sort((a, b) => a.name.localeCompare(b.name));
 // The catalog's own revision date, not the build clock: prebuild runs on every
@@ -45,10 +61,10 @@ short.push('Skills work with OpenClaw, Claude Code, Cursor, Codex, GitHub Copilo
 short.push(`Last updated: ${today}`, '');
 short.push('## Skills', '');
 for (const s of sorted) {
-  short.push(`- [${s.name}](${SITE}/skills/${s.name}): ${s.description}`);
+  short.push(`- [${s.name}](${SITE}/.well-known/agent-skills/${s.name}/SKILL.md): ${s.description}`);
 }
-short.push('', '## Optional', '');
-short.push(`- [llms-full.txt](${SITE}/llms-full.txt): Full content of every skill.`);
+short.push('', '## Catalog resources', '');
+short.push(`- [llms-full.txt](${SITE}/llms-full.txt): Instructions and Markdown references for every skill.`);
 short.push(`- [skills.json](${SITE}/skills.json): Machine-readable catalog.`);
 short.push(`- [sitemap.xml](${SITE}/sitemap.xml): All indexable URLs.`);
 short.push('');
@@ -60,6 +76,8 @@ full.push('# skills.ws — Full Skill Index', '');
 full.push(`> ${sorted.length} agent skills for AI coding assistants.`, '');
 for (const s of sorted) {
   full.push(`## ${s.name}`);
+  const source = `${SITE}/.well-known/agent-skills/${s.name}/SKILL.md`;
+  full.push(`Source: ${source}`);
   full.push(`Category: ${s.category}`);
   full.push(`Description: ${s.description}`);
   if (s.features?.length) {
@@ -71,10 +89,10 @@ for (const s of sorted) {
     for (const u of s.useCases) full.push(`  - ${u}`);
   }
   full.push('');
-  if (s.content) full.push(s.content.trim(), '');
+  if (s.content) full.push(resolveResourceLinks(s.content.trim(), source), '');
   const resources = await markdownResources(s.name);
   for (const resource of resources) {
-    full.push(`### Resource: ${resource.name}`, '', resource.content.trim(), '');
+    full.push(`### Resource: ${resource.name}`, '', resolveResourceLinks(resource.content.trim(), new URL(resource.name, source)), '');
   }
   full.push('---', '');
 }

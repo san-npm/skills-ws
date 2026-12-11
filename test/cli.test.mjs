@@ -5,7 +5,8 @@
  * Run: node test/cli.test.mjs
  */
 
-import { mkdtemp, readdir, readFile, rm, stat } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -74,6 +75,23 @@ try {
   assert(true, "frontend distribution includes scripts and references");
 } catch (err) {
   assert(false, `frontend distribution includes complete skill directories: ${err.message}`);
+}
+
+// Every discovery entry names the same skill and authenticates its entry-point bytes.
+const catalog = JSON.parse(await readFile(join(ROOT, "skills.json"), "utf8"));
+const publicCatalog = await readFile(join(ROOT, "public", "skills.json"), "utf8");
+const index = JSON.parse(await readFile(join(ROOT, "public", ".well-known", "agent-skills", "index.json"), "utf8"));
+const byName = new Map(catalog.skills.map((skill) => [skill.name, skill]));
+const shortIndex = await readFile(join(ROOT, "public", "llms.txt"), "utf8");
+assert(publicCatalog === await readFile(join(ROOT, "skills.json"), "utf8"), "public and canonical catalogs agree");
+assert(index.skills.length === byName.size && byName.size === skillDirs.length, "all skill directories are listed");
+for (const entry of index.skills) {
+  const skill = byName.get(entry.name);
+  const bytes = await readFile(join(SKILLS_DIR, entry.name, "SKILL.md"));
+  const digest = "sha256:" + createHash("sha256").update(bytes).digest("hex");
+  assert(entry.description === skill?.description && entry.digest === digest &&
+    shortIndex.includes(`[${entry.name}](https://www.skills.ws${entry.url})`),
+    `${entry.name} matches the discovery index and llms.txt`);
 }
 
 // ── Test 3: CLI bin exists and is valid JS ─────────────────
@@ -160,6 +178,25 @@ console.log("\nInstall:");
     assert(false, `install test: ${err.message}`);
   } finally {
     await rm(tmp, { recursive: true, force: true });
+  }
+}
+
+// A conflicting local resource must survive an attempted update, including its entry point.
+{
+  const cwd = await mkdtemp(join(tmpdir(), "skills-ws-reinstall-"));
+  try {
+    const dir = join(cwd, ".agents", "skills", "design-system");
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, "SKILL.md"), "existing instructions");
+    await writeFile(join(dir, "references"), "user file");
+    for (const args of [["install", "design-system", "--dir"], ["install", "design-system", "--dir", ".agents/skills"]]) {
+      const result = await exec("node", [CLI, ...args], { cwd }).then(() => 0, (error) => error.code);
+      assert(result !== 0 && await readFile(join(dir, "SKILL.md"), "utf8") === "existing instructions" &&
+        await readFile(join(dir, "references"), "utf8") === "user file",
+        `rejected install preserves existing files (${args.join(" ")})`);
+    }
+  } finally {
+    await rm(cwd, { recursive: true, force: true });
   }
 }
 
