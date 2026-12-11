@@ -71,8 +71,8 @@ const faqs: { q: string; a: string | React.ReactElement; schemaA: string }[] = [
   },
   {
     q: "How often are skills updated?",
-    a: "Skills are updated as frameworks evolve and based on real-world usage feedback. Each skill has a version number — check the skill page for the latest version.",
-    schemaA: "Skills are updated as frameworks evolve and based on real-world usage feedback. Each skill has a version number — check the skill page for the latest version.",
+    a: "Each skill page shows its last update, its skill version, and the npm package version used by its install command.",
+    schemaA: "Each skill page shows its last update, its skill version, and the npm package version used by its install command.",
   },
   {
     q: "Can I request a new skill?",

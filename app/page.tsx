@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { getSkills, getSkillSummaries, getCategories } from "@/lib/skills";
+import { getSkills, getSkillSummaries, getCategories, getCatalogVersion } from "@/lib/skills";
 import { skillDisplayName, categoryDisplayName } from "@/lib/display";
+import NpmReleaseLink from "@/components/NpmReleaseLink";
 import InstallBox from "@/components/InstallBox";
 import SkillsGrid from "@/components/SkillsGrid";
 import NpmDownloads from "@/components/NpmDownloads";
@@ -20,6 +21,7 @@ const platforms = ["OpenClaw", "Claude Code", "Cursor", "Codex"];
 
 export default function Home() {
   const skills = getSkills();
+  const packageVersion = getCatalogVersion();
   const skillSummaries = getSkillSummaries();
   const categories = getCategories();
 
@@ -54,7 +56,8 @@ export default function Home() {
           <strong className="text-text-main font-semibold">marketing, growth, web3, dev, design &amp; operations</strong>
         </h1>
         <div className="relative z-10">
-          <InstallBox command="npx skills-ws" />
+          <InstallBox command={`npx skills-ws@${packageVersion}`} />
+          <div><NpmReleaseLink version={packageVersion} /></div>
         </div>
 
         <div className="relative z-10 flex justify-center gap-5 mt-8 mb-12 flex-wrap">

@@ -96,12 +96,12 @@ export default function SkillsGrid({
               style={{ animationDelay: `${i * 30}ms` }}
             >
               <div className="min-w-0">
-                <div className="flex items-center gap-3 mb-1.5">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1.5">
                   <span className="text-base font-semibold text-text-main font-sans">
                     {skill.name}
                   </span>
-                  <span className="text-[11px] text-text-muted font-mono">
-                    v{skill.version}
+                  <span className="text-[11px] text-text-muted font-mono whitespace-nowrap">
+                    Skill v{skill.version}
                   </span>
                 </div>
                 <div className="text-[13px] text-text-dim leading-relaxed font-sans">
